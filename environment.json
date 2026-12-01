@@ -1,0 +1,81 @@
+{
+ "vllm_omni": {
+  "measured_commit": "fcd77ca202c683aefc516acf8357a82cf96abdec",
+  "final_commit": "1e8324956c2c334a5a041808a591c5e7605efa26",
+  "base_commit": "7680212cd9d58bd203bd60aa43bf831d4c05a6be",
+  "files_changed_between_measured_and_final": [
+   "docs/serving/video_depth_api.md",
+   "recipes/depth-anything/Depth-Anything-3-B300.md"
+  ]
+ },
+ "reference": {
+  "repository": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+  "commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+  "local_modifications": ""
+ },
+ "checkpoints": {
+  "depth-anything/DA3-SMALL": {
+   "snapshot_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+   "model_safetensors_sha256": "364492e38a3a06d221ac75da7f6621ada3f2361cd24fde11ba79091e9f40efcf",
+   "model_safetensors_bytes": 137248940,
+   "config_model_name": "da3-small"
+  },
+  "depth-anything/DA3-BASE": {
+   "snapshot_revision": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+   "model_safetensors_sha256": "e01067dc1659613083d9145a9a2547ccdbe6ccbbf83c4fe7b3e8a4e2bdae78b5",
+   "model_safetensors_bytes": 541518028,
+   "config_model_name": "da3-base"
+  },
+  "depth-anything/DA3-LARGE": {
+   "snapshot_revision": "c54c26b16ec04d218e8d584ecf4bce082a9fcc20",
+   "model_safetensors_sha256": "eaf2ae06df55889ad23eb245c82e2dd2a30c0cbf7e3d873a118fa5ed27a3e421",
+   "model_safetensors_bytes": 1643843860,
+   "config_model_name": "da3-large"
+  },
+  "depth-anything/DA3-LARGE-1.1": {
+   "snapshot_revision": "0e109ae307c5982f319a67cf6f9f99ccdc0ec97c",
+   "model_safetensors_sha256": "739905c423cf0d6ccaf9e61a8401d82ba1ac32d7f4d3ee6dca8f92b377633f64",
+   "model_safetensors_bytes": 1643843860,
+   "config_model_name": "da3-large"
+  },
+  "depth-anything/DA3-GIANT": {
+   "snapshot_revision": "7cd62ae9315b9dff094d2d300e4ad012640607dd",
+   "model_safetensors_sha256": "1e47a08338ca73a6d6a21d37fd060b26b993b672bc6ddf6295fe474df2592001",
+   "model_safetensors_bytes": 5422814644,
+   "config_model_name": "da3-giant"
+  },
+  "depth-anything/DA3-GIANT-1.1": {
+   "snapshot_revision": "72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19",
+   "model_safetensors_sha256": "1e47a08338ca73a6d6a21d37fd060b26b993b672bc6ddf6295fe474df2592001",
+   "model_safetensors_bytes": 5422814644,
+   "config_model_name": "da3-giant"
+  }
+ },
+ "inputs": {
+  "robot": {
+   "file": "inputs/robot_unitree.mp4",
+   "sha256": "99bc274f7613a665c6135085fe01691ebfaa9033101319071f37c550ab21d1ea",
+   "bytes": 1964268
+  },
+  "park": {
+   "file": "inputs/own-park-two-people-dog.mp4",
+   "sha256": "d8cca987c9822cc83878e17714216f1b4a50365ffd825d95e36a277dd5e5ed81",
+   "bytes": 6527392
+  }
+ },
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "os": "Ubuntu 24.04.4 LTS"
+}

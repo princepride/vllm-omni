@@ -1,0 +1,1 @@
+vllm serve depth-anything/DA3-SMALL --omni --host 127.0.0.1 --port 8341   (CUDA_VISIBLE_DEVICES=0, empty HF_HUB_CACHE, HF_HUB_OFFLINE unset)

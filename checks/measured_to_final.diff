@@ -1,0 +1,395 @@
+diff --git a/docs/serving/video_depth_api.md b/docs/serving/video_depth_api.md
+index 12bccb040..7201d48c7 100644
+--- a/docs/serving/video_depth_api.md
++++ b/docs/serving/video_depth_api.md
+@@ -97,22 +97,22 @@ model's limits answer 400.
+ 
+ ```json
+ {
+-  "created": 1793546102,
++  "created": 1796159081,
+   "model": "depth-anything/DA3-LARGE-1.1",
+-  "width": 1136,
+-  "height": 476,
+-  "num_frames": 31,
+-  "fps": 6.0,
+-  "frame_indices": [0, 4, 8, "..."],
++  "width": 1024,
++  "height": 576,
++  "num_frames": 87,
++  "fps": 24.72,
++  "frame_indices": [0, 2, 4, "..."],
+   "metric": false,
+   "inverse": false,
+-  "depth_min": 0.34,
+-  "depth_max": 1.67,
++  "depth_min": 0.47,
++  "depth_max": 1.5,
+   "video": "<base64 MP4>",
+   "depth": null,
+   "cameras": {
+     "convention": "opencv_world_to_camera",
+-    "intrinsics": [[[1511.5, 0.0, 568.0], [0.0, 1196.1, 238.0], [0.0, 0.0, 1.0]], "..."],
++    "intrinsics": [[[924.9, 0.0, 512.0], [0.0, 915.1, 288.0], [0.0, 0.0, 1.0]], "..."],
+     "extrinsics": [[[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]], "..."]
+   }
+ }
+@@ -139,7 +139,7 @@ model's limits answer 400.
+ - With `return_depth=true`, `depth` is a base64 NPZ archive whose `depth` entry
+   is a `[num_frames, height, width]` float16 array. Depth Anything 3 adds a
+   `conf` entry of the same shape and type: the model's confidence in each depth
+-  value, from 1 (lowest) upward.
++  value, from 1 (lowest) upward. Confidence is computed only for such requests.
+ - `cameras` is `null` for models that do not estimate cameras.
+ 
+ ## Cameras
+@@ -184,13 +184,13 @@ on a shorter clip instead.
+ 
+ !!! note
+     The two focal lengths come from two independently predicted fields of view
+-    and may disagree. On a 2.39:1 clip `fy / fx` was 0.77 to 0.82 across the
+-    four model sizes; on a 480x832 clip it was 1.14 to 1.16 for Small, Base and
+-    Giant and 0.98 for Large. Where it was checked (Base and Large on both
+-    clips), the focal length along the longer image side was the one that
+-    agreed, within 4%, with the reference implementation's ray-based pose head,
+-    which this endpoint does not run. If you need square pixels, use that focal
+-    length for both axes.
++    and may disagree. On a 16:9 clip they agreed within 2% for every model
++    size. On a 480x832 portrait clip `fy / fx` was 1.13 to 1.16 for Small,
++    Base, Large and Giant (0.98 for Large-1.1), while the reference
++    implementation's ray-based pose head, which this endpoint does not run,
++    gave 1.01 to 1.04: the focal length along the longer image side agreed
++    with it within 3%, the one along the shorter side was 7% to 10% lower. If
++    you need square pixels, use the longer side's focal length for both axes.
+ 
+ ## How videos are processed
+ 
+@@ -215,7 +215,7 @@ measurements). The result depends on which frames are sent together: the same
+ frame estimated within another set of views gets a different depth and pose.
+ The model anchors its estimate to one view that it picks itself; the pick
+ changes with the set of frames and even with rounding (FP32 or FP16), and
+-another pick moves depth by 1% to 15% in the recipe's measurements.
++another pick moved depth by 0.3% to 5% in the recipe's measurements.
+ 
+ Not supported for Depth Anything 3: the metric, monocular and nested
+ checkpoints (`DA3METRIC-LARGE`, `DA3MONO-LARGE`, `DA3NESTED-GIANT-LARGE`),
+@@ -227,9 +227,23 @@ reference implementation's export formats (GLB, PLY, COLMAP, ...).
+ 
+ The same pipelines run through `Omni.generate` with the video in
+ `multi_modal_data["video"]` (a file path, a `[T, H, W, 3]` uint8 RGB array or a
+-list of PIL images) and the options `input_size`, `max_res` and, for Depth
+-Anything 3, `frame_stride` in `OmniDiffusionSamplingParams.extra_args`. The
+-result's `multimodal_output["video_depth"]` holds `depth` (a `[T, H, W]` float16
+-array), `fps`, `width`, `height`, `num_frames`, `frame_indices`, `metric` and
+-`inverse`; Depth Anything 3 adds `conf` (float16, like `depth`) and `cameras`
+-(`convention`, and `intrinsics` and `extrinsics` as float64 arrays).
++list of uint8 RGB arrays or PIL images) and the options in
++`OmniDiffusionSamplingParams.extra_args`: `input_size` and `max_res` and, for
++Depth Anything 3, `frame_stride` and `return_confidence`. The result's
++`multimodal_output["video_depth"]` holds `depth` (a `[T, H, W]` float16 array),
++`fps`, `width`, `height`, `num_frames`, `frame_indices`, `metric` and `inverse`;
++Depth Anything 3 adds `cameras` (`convention`, and `intrinsics` and `extrinsics`
++as float64 arrays) and `conf` (float16, like `depth`). `return_confidence`
++defaults to `true`; the endpoint sets it from `return_depth`, so a request that
++does not ask for raw maps skips the confidence volume.
++
++```python
++from vllm_omni.entrypoints.omni import Omni
++from vllm_omni.inputs.data import OmniDiffusionSamplingParams
++
++omni = Omni(model="depth-anything/DA3-LARGE-1.1")
++prompt = {"prompt": "", "multi_modal_data": {"video": "walk.mp4"}}
++outputs = list(omni.generate(prompt, OmniDiffusionSamplingParams(extra_args={"frame_stride": 5})))
++payload = outputs[0].multimodal_output["video_depth"]
++depth, conf, cameras = payload["depth"], payload["conf"], payload["cameras"]
++```
+diff --git a/recipes/depth-anything/Depth-Anything-3-B300.md b/recipes/depth-anything/Depth-Anything-3-B300.md
+index 0a0103672..9204952ce 100644
+--- a/recipes/depth-anything/Depth-Anything-3-B300.md
++++ b/recipes/depth-anything/Depth-Anything-3-B300.md
+@@ -29,10 +29,10 @@ limit and its depth is smoother over time.
+ | Endpoint | `POST /v1/videos/depth` ([Video Depth API](../../docs/serving/video_depth_api.md)) |
+ | Input | One uploaded video (up to 512 MiB and 2048 frames, any container PyAV decodes) |
+ | Views | Frames `0, s, 2s, ...` for `frame_stride` `s`, at most 128 per request at `input_size` up to 504 (fewer above: 31 at 1022). Without `frame_stride`, the smallest stride that fits the clip |
+-| Options | `input_size` (network long side, multiple of 14, default 504, the reference `process_res`), `max_res` (bound on the returned long side, default 1280, `-1` keeps the input size), `frame_stride` |
+-| Output | Per view: depth and confidence `[H, W]` at the (possibly downscaled) input size, as an H.264 depth video and optional raw float16 maps (NPZ); a 3×3 intrinsics matrix in pixels of those maps and a 3×4 world-to-camera matrix (OpenCV axes), anchored to the first returned frame |
++| Options | `input_size` (network long side, multiple of 14, default 504, the reference `process_res`), `max_res` (bound on the returned long side, default 1280, `-1` keeps the input size), `frame_stride`, `return_depth` |
++| Output | Per view: depth `[H, W]` at the (possibly downscaled) input size as an H.264 depth video; a 3×3 intrinsics matrix in pixels of that size and a 3×4 world-to-camera matrix (OpenCV axes), anchored to the first returned frame. With `return_depth=true` also raw float16 depth and confidence (NPZ) |
+ | Depth type | z-depth growing with distance, in an arbitrary scale shared by all views of the request and by the camera translations (`metric: false`, `inverse: false`) |
+-| Checkpoints | The six any-view repositories above, each served from the Hub or from a local directory holding its `config.json` and `model.safetensors`. The size comes from `model_name` in `config.json` |
++| Checkpoints | The six any-view repositories above, each served from the Hub or from a local directory holding its `config.json` and `model.safetensors`. The size comes from `model_name` in `config.json`. `DA3-GIANT` and `DA3-GIANT-1.1` currently ship the same weights file |
+ | Licenses | Code Apache-2.0. `DA3-SMALL` and `DA3-BASE` weights Apache-2.0; `DA3-LARGE`, `DA3-GIANT` and `DA3-GIANT-1.1` weights CC BY-NC 4.0. For `DA3-LARGE-1.1` the Hugging Face model card says Apache-2.0 while the upstream README lists CC BY-NC 4.0: the two disagree, so check with the authors before commercial use |
+ | Not covered | `DA3METRIC-LARGE`, `DA3MONO-LARGE` and `DA3NESTED-GIANT-LARGE(-1.1)` (other heads, nested networks); pose-conditioned input (the camera encoder); the ray-based pose head (`use_ray_pose`); the Gaussian-splat head of the giant model; the reference's export formats. The checkpoint tensors of these parts are skipped at load |
+ 
+@@ -40,22 +40,24 @@ limit and its depth is smoother over time.
+ 
+ - Upstream: <https://github.com/ByteDance-Seed/Depth-Anything-3>, <https://huggingface.co/depth-anything>
+ - Paper: Depth Anything 3: Recovering the Visual Space from Any Views
+-- Reference implementation used for parity: `ByteDance-Seed/Depth-Anything-3@3d835ec`
++- Reference implementation used for parity and performance: `ByteDance-Seed/Depth-Anything-3@3d835ec`
++- Related example under `examples/`: none; the endpoint is used with `curl` as shown below
+ 
+ ## Hardware
+ 
+ - Accelerator model and per-device memory: NVIDIA B300, 288 GB
+ - Number of devices: 1
+ - Device interconnect: not used
+-- Qualification scope: single-request online serving
++- Host memory: not a constraint; the float16 outputs of one request are held in host memory
++- Qualification scope: single-request online serving of the four model sizes, and one offline run
+ 
+ ## Software environment
+ 
+ - OS: Ubuntu 24.04.4 LTS
+ - Python: 3.12.3
+-- Driver / runtime: NVIDIA 595.112.07, CUDA 13.2, PyTorch 2.14.0
++- Driver / runtime: NVIDIA 595.112.07, CUDA 13.0 runtime, PyTorch 2.14.0
+ - vLLM version: 0.34.0
+-- vLLM-Omni version or commit: `d896cbaea` plus this change
++- vLLM-Omni version or commit: `7680212cd` plus this change
+ 
+ ## Command
+ 
+@@ -65,108 +67,153 @@ vllm serve depth-anything/DA3-LARGE-1.1 --omni --port 8091
+ 
+ Swap in any of the other repositories to serve that size. Weights stay in
+ FP32. The encoder runs under FP16 autocast and the depth head and camera
+-decoder in FP32; add `--dtype float32` for full FP32 (about six times slower
+-on this GPU).
++decoder in FP32; add `--dtype float32` for full FP32 (six to seven times
++slower on this GPU).
+ 
+ ## Verification
+ 
++The clip is `assets/examples/robot_unitree.mp4` of the reference repository
++(1024x576, 175 frames in the header, 49.4 fps).
++
+ ```bash
+ curl -s http://localhost:8091/v1/videos/depth \
+-  -F "video=@clip.mp4" -F "frame_stride=4" -F "return_depth=true" \
++  -F "video=@robot_unitree.mp4" -F "frame_stride=25" -F "return_depth=true" \
+   | tee result.json | jq '{width, height, num_frames, fps, metric, inverse, frame_indices, first: .cameras.extrinsics[0]}'
+ jq -r .video result.json | base64 -d > depth.mp4
+ ```
+ 
+-Expected for a 124-frame 1136x476 clip at 24 fps: `1136x476`, 31 frames at
+-6 fps, `metric: false`, `inverse: false`, `frame_indices` `[0, 4, ..., 120]`
+-and the first camera `[[1,0,0,0],[0,1,0,0],[0,0,1,0]]`.
++Expected: `1024x576`, 7 frames at 1.98 fps, `metric: false`,
++`inverse: false`, `frame_indices` `[0, 25, 50, 75, 100, 125, 150]` and the
++first camera `[[1,0,0,0],[0,1,0,0],[0,0,1,0]]`. Without `frame_stride` the
++same clip is sampled every second frame: 87 frames at 24.72 fps.
+ 
+ ## Notes
+ 
++All numbers below are for two clips: `robot_unitree.mp4` (see Verification;
++174 decodable frames, sampled every second frame by default: 87 views of
++504x280) and a 124-frame 480x832 clip with a static camera (124 views of
++294x504).
++
+ - Speed (FP16 autocast, warm server, end to end over HTTP on the same host,
+   including upload, decoding, the forward pass, the H.264 encode and, with
+-  `return_depth=true`, packing depth and confidence):
+-
+-  | Model | Video | Views | Depth video only | With raw depth and confidence |
+-  | ----- | ----- | ----- | ---------------- | ----------------------------- |
+-  | Large-1.1 | 124 frames 1136x476 | 124 (default stride 1) | 2.5 s | 6.4 s (151 MiB response) |
+-  | Large-1.1 | 124 frames 1136x476 | 31 (`frame_stride=4`) | 0.8 s | 1.7 s (36 MiB) |
+-  | Large-1.1 | 124 frames 480x832 | 124 | 2.5 s | 5.0 s (96 MiB) |
+-  | Large-1.1 | 124 frames 480x832 | 31 | 0.5 s | 1.1 s (24 MiB) |
+-  | Base | 124 frames 1136x476 | 124 | 2.5 s | 4.4 s |
+-  | Base | 124 frames 1136x476 | 31 | 0.8 s | 1.3 s |
+-
+-  The first request after startup took 10 to 33 s.
+-- Forward pass alone, and peak GPU memory allocated by PyTorch during it
+-  (including the weights: 1.3 GiB for Large, 4.5 GiB for Giant), at
+-  `input_size` 504 under FP16 autocast. Memory grows linearly and time
+-  quadratically with views × patches:
+-
+-  | Model | Views | 2.39:1 (504x210) | 16:9 (504x280) | 1:1 (504x504) |
+-  | ----- | ----- | ---------------- | -------------- | ------------- |
+-  | Large-1.1 | 31 | 3.6 GiB, 0.09 s | 4.3 GiB, 0.13 s | 6.7 GiB, 0.30 s |
+-  | Large-1.1 | 62 | 4.7 GiB, 0.23 s | 5.8 GiB, 0.34 s | 9.4 GiB, 0.86 s |
+-  | Large-1.1 | 124 | 6.9 GiB, 0.64 s | 8.8 GiB, 1.0 s | 14.7 GiB, 2.8 s |
+-  | Large-1.1 | 248 | 12.0 GiB, 2.0 s | 15.6 GiB, 3.4 s | 27.0 GiB, 9.9 s |
+-  | Large-1.1 | 496 | 22.8 GiB, 7.1 s | 29.9 GiB, 12.1 s | 52.7 GiB, 37.3 s |
+-  | Giant-1.1 | 31 | 7.3 GiB, 0.21 s | 8.2 GiB, 0.31 s | 11.1 GiB, 0.71 s |
+-  | Giant-1.1 | 62 | 8.9 GiB, 0.54 s | 10.4 GiB, 0.82 s | 15.0 GiB, 2.1 s |
+-  | Giant-1.1 | 124 | 12.4 GiB, 1.6 s | 15.1 GiB, 2.5 s | 23.5 GiB, 7.1 s |
+-  | Giant-1.1 | 248 | 20.3 GiB, 5.1 s | 25.6 GiB, 8.5 s | 42.5 GiB, 25.6 s |
+-  | Giant-1.1 | 496 | 36.2 GiB, 18.1 s | not measured | not measured |
+-
+-  The 128-view request limit follows from this table: at the limit, Large
+-  peaks at 9.0 GiB for 16:9 video and 15.1 GiB for square frames, the worst
+-  case, so it fits a 24 GiB GPU at any aspect ratio; Giant peaks at 15.4 GiB
+-  and 24.1 GiB and needs a 32 GiB or larger GPU for square frames. Above
+-  `input_size` 504 the limit shrinks with the patch count (32 views at 1008)
+-  and the peak stays there: 15.2 GiB for Large on 32 square 1008x1008 views.
+-  PyTorch's allocator reserves more than it allocates: `nvidia-smi` showed
+-  18.1 GiB for the Large server after the 124-view requests above. With
+-  `--dtype float32` memory is unchanged and the forward pass is about six times
+-  slower (Large, 124 views of 504x210: 3.7 s; Giant: 10.2 s).
++  `return_depth=true`, resizing and packing depth and confidence; median of 5
++  and 3 requests):
++
++  | Model | Clip | Views | Depth video and cameras | With raw depth and confidence |
++  | ----- | ---- | ----- | ----------------------- | ----------------------------- |
++  | Small | 1024x576 | 87 | 1.9 s | 5.3 s (117 MiB response) |
++  | Small | 480x832 | 124 | 1.6 s | 4.7 s (106 MiB) |
++  | Base | 1024x576 | 87 | 1.9 s | 5.1 s (114 MiB) |
++  | Base | 480x832 | 124 | 1.8 s | 4.7 s (108 MiB) |
++  | Large-1.1 | 1024x576 | 87 | 2.2 s | 5.3 s (107 MiB) |
++  | Large-1.1 | 480x832 | 124 | 2.3 s | 5.2 s (96 MiB) |
++  | Giant-1.1 | 1024x576 | 87 | 2.9 s | 6.2 s (105 MiB) |
++  | Giant-1.1 | 480x832 | 124 | 3.9 s | 6.7 s (95 MiB) |
++
++  A request for 7 or 8 views with raw maps took 0.3 to 0.8 s for every size.
++  The first request after startup took 9 to 27 s.
++- Against the reference (same input tensors, same autocast precision, one
++  process per side, 7 timed forwards after 2 warm-up ones): one forward of
++  this port takes 83% to 95% of the reference's time and 1% to 6% less peak
++  memory, because the auxiliary ray branch is not built; the outputs of the
++  two are byte-identical.
++
++  | Model | Views | This port | Reference | Peak memory (port / reference) |
++  | ----- | ----- | --------- | --------- | ------------------------------ |
++  | Small | 87 of 504x280 | 0.116 s | 0.141 s | 2.4 / 2.4 GiB |
++  | Small | 124 of 294x504 | 0.224 s | 0.257 s | 3.3 / 3.4 GiB |
++  | Base | 87 of 504x280 | 0.223 s | 0.262 s | 4.4 / 4.6 GiB |
++  | Base | 124 of 294x504 | 0.426 s | 0.487 s | 6.1 / 6.3 GiB |
++  | Large-1.1 | 87 of 504x280 | 0.561 s | 0.643 s | 7.0 / 7.4 GiB |
++  | Large-1.1 | 124 of 294x504 | 1.083 s | 1.210 s | 9.1 / 9.6 GiB |
++  | Giant-1.1 | 87 of 504x280 | 1.384 s | 1.469 s | 12.1 / 12.8 GiB |
++  | Giant-1.1 | 124 of 294x504 | 2.721 s | 2.851 s | 15.6 / 16.0 GiB |
++
++  Medians under FP16 autocast; the spread of the 7 forwards is below 1% except
++  for Small (up to 6%). BF16 autocast gives the same times within 1%.
++- Memory usage: peak GPU memory allocated by PyTorch during one forward
++  (including the weights: 0.1 GiB Small, 0.4 GiB Base, 1.3 GiB Large, 4.5 GiB
++  Giant) and its median time, at `input_size` 504 under FP16 autocast, on
++  synthetic inputs. Memory grows linearly and time quadratically with
++  views × patches:
++
++  | Model | Views | 16:9 (504x280) | 1:1 (504x504) |
++  | ----- | ----- | -------------- | ------------- |
++  | Large-1.1 | 31 | 4.3 GiB, 0.13 s | 6.7 GiB, 0.30 s |
++  | Large-1.1 | 62 | 5.8 GiB, 0.34 s | 9.4 GiB, 0.86 s |
++  | Large-1.1 | 124 | 8.8 GiB, 1.0 s | 14.7 GiB, 2.8 s |
++  | Large-1.1 | 248 | 15.6 GiB, 3.4 s | 27.0 GiB, 9.9 s |
++  | Large-1.1 | 496 | 29.9 GiB, 12.1 s | 52.7 GiB, 37.3 s |
++  | Giant-1.1 | 31 | 8.2 GiB, 0.31 s | 11.1 GiB, 0.71 s |
++  | Giant-1.1 | 62 | 10.4 GiB, 0.82 s | 15.0 GiB, 2.1 s |
++  | Giant-1.1 | 124 | 15.1 GiB, 2.5 s | 23.5 GiB, 7.1 s |
++  | Giant-1.1 | 248 | 25.6 GiB, 8.5 s | 42.5 GiB, 25.6 s |
++  | Giant-1.1 | 496 | 46.7 GiB, 31.2 s | not measured |
++
++  The 128-view request limit follows from this table. At the limit the peak
++  is, for 16:9 video and for square frames (the worst case): Small 3.2 and
++  5.7 GiB, Base 6.0 and 10.5 GiB, Large 9.0 and 15.1 GiB, Giant 15.4 and
++  24.1 GiB. Large therefore fits a 24 GiB GPU at any aspect ratio; Giant needs
++  a 32 GiB or larger GPU for square frames. Above `input_size` 504 the limit
++  shrinks with the patch count (32 views at 1008) and the peak stays there:
++  15.2 GiB for Large on 32 square 1008x1008 views. PyTorch's allocator
++  reserves more than it allocates: over the server runs above `nvidia-smi`
++  showed at most 6.6 GiB (Small), 12.0 GiB (Base), 18.0 GiB (Large) and
++  26.9 GiB (Giant).
++- Key flags: none are required. `--dtype float32` runs the encoder in FP32
++  too: memory stays within 6% and the forward pass takes six to seven times as
++  long (124 views of 504x280: Large 6.1 s against 1.0 s, Giant 16.8 s against
++  2.5 s).
+ - Accuracy: on identical preprocessed inputs the network is bit-identical to
+   the reference (`max |difference| = 0` for depth, confidence, extrinsics and
+-  intrinsics) in FP32 and under BF16 and FP16 autocast, for Small, Base,
+-  Large-1.1 and Giant-1.1 on 31 frames of a 1136x476 and of a 480x832 clip. The
+-  preprocessing is byte-identical to the reference `InputProcessor` for those
+-  frames. Over HTTP, the Large-1.1 and Base responses for both clips (124 and
+-  31 views) equal the reference run under FP16 autocast on the same decoded
+-  frames up to float16 storage: intrinsics identical, extrinsics within 1e-7
+-  after re-anchoring, depth within 4.9e-4 relative (2e-4 relative L2).
++  intrinsics) in FP32 and under BF16 and FP16 autocast, for all six
++  repositories on 31 to 124 views of the two clips. The preprocessing is
++  byte-identical to the reference `InputProcessor` for those frames. Over
++  HTTP, the responses of the four served sizes equal the reference run under
++  FP16 autocast on the same decoded frames up to float16 storage: intrinsics
++  and extrinsics identical (the first view is set to exactly `[I | 0]`, which
++  the reference reaches within 1e-7), depth and confidence equal to the
++  float16-rounded reference, that is within 4.9e-4 relative.
+   Above `input_size` 504 the depth head decodes fewer views at a time than the
+-  reference, which changes depth by cuDNN's TF32 convolution rounding (mean
+-  relative 3e-5 to 6e-5 at 1008); cameras stay identical.
++  reference's eight, which keeps its memory flat. Cameras stay identical and
++  depth then differs by TF32 convolution rounding (mean relative 2e-5 to 6e-5,
++  largest 4e-3, at 1008 with Large-1.1). With TF32 disabled the reference's
++  eight-view chunk itself departs from every other chunk size at that
++  resolution, by up to 35% in single pixels; the port's chunks agree with
++  single-view decoding within 3e-5.
+ - Precision: the reference autocasts to BF16 where the GPU supports it. With
+-  the reference view held fixed, relative L2 error of depth against FP32:
++  the reference view held fixed, relative L2 error of depth against FP32 on
++  the two clips:
+ 
+   | Model | FP16 autocast | BF16 autocast |
+   | ----- | ------------- | ------------- |
+-  | Small | 3.8e-4 to 6.1e-4 | 2.5e-3 to 3.0e-3 |
+-  | Base | 3.2e-4 to 5.6e-4 | 1.6e-3 to 4.2e-3 |
+-  | Large-1.1 | 1.7e-4 to 2.7e-4 | 2.0e-3 to 2.1e-3 |
+-  | Giant-1.1 | 1.9e-4 to 4.3e-4 | 4.0e-3 to 4.5e-3 |
++  | Small | 1.1e-4, 3.8e-4 | 8.8e-4, 3.0e-3 |
++  | Base | 1.5e-4, 3.2e-4 | 7.8e-4, 1.6e-3 |
++  | Large-1.1 | 9.9e-5, 2.7e-4 | 8.6e-4, 2.1e-3 |
++  | Giant-1.1 | 9.3e-5, 4.3e-4 | 1.1e-3, 4.5e-3 |
+ 
+-  BF16 drifts about ten times more, so the pipeline computes in FP16 for any
++  BF16 drifts 5 to 12 times more, so the pipeline computes in FP16 for any
+   `--dtype` except `float32`.
+ - Reference view: the encoder picks one view as the origin of its coordinate
+   system from near-tied statistics of the views' class tokens, and rounding
+-  noise changes the pick. On the eight runs above BF16 autocast picked another
+-  view than FP32 six times and FP16 twice; for Base on one clip the reference's
+-  own BF16 run picked view 8 or view 18 depending on the attention kernel
+-  PyTorch dispatched to. A different reference view moves depth by 1% to 15%
+-  (up to 3% for Large-1.1) and the focal length by up to 20%, because the
++  noise changes the pick. On those eight runs BF16 autocast picked another
++  view than FP32 seven times and FP16 five times. A different reference view
++  moved depth by 0.3% to 5% and the focal length by up to 4%, because the
+   estimate itself depends on it. Poses are re-anchored to the first returned
+   frame either way. Expect differences of this size against a reference run
+   made at another precision, and between requests that send different sets of
+-  frames (the mean `fx` of the 124-view and the 31-view request on the first
+-  clip differ by 3.5%).
+-- Focal lengths: `fy / fx` was 0.77 to 0.82 on the 2.39:1 clip for all four
+-  sizes, and 1.14 to 1.16 on the 480x832 clip for Small, Base and Giant (0.98
+-  for Large-1.1). For Base and Large-1.1 the focal length along the longer side
+-  agreed within 4% with the reference's ray-based pose head, which is not
+-  served. Use the longer side's focal length for both axes if you need square
++  frames.
++- Focal lengths: on the 16:9 clip `fy / fx` was 0.98 to 1.00 for every size.
++  On the 480x832 clip it was 1.13 to 1.16 for Small, Base, Large and Giant
++  (0.98 for Large-1.1), while the reference's ray-based pose head, which is
++  not served, gave 1.01 to 1.04: for those four the focal length along the
++  longer side agreed with the ray head within 3% and the one along the shorter
++  side was 7% to 10% lower. Use the longer side's focal length for both axes if you need square
+   pixels.
++- Offline: `Omni.generate` with Large-1.1 on the 1024x576 clip and
++  `frame_stride=5` returned the same payload as the server builds its response
++  from: float16 depth and confidence for 35 views and their cameras, the first
++  one `[I | 0]`.
+ - Startup logs two `Error parsing config ... Should have a model_type key`
+   lines: vLLM's generic config probe does not know the repository's
+   `config.json`. They are harmless.
+@@ -174,3 +221,15 @@ and the first camera `[[1,0,0,0],[0,1,0,0],[0,0,1,0]]`.
+   longer clips are sampled (`frame_stride`) or must be split, and separate
+   requests do not share a scale or a coordinate system; the whole output is
+   returned at once, so `return_depth=true` produces large responses.
++  `DA3-LARGE` and `DA3-GIANT` were loaded and compared with the reference but
++  not served over HTTP.
++
++## Supported features
++
++| Feature | Status |
++| ------- | ------ |
++| Online serving, `POST /v1/videos/depth` | Supported; Small, Base, Large-1.1 and Giant-1.1 were served on this hardware |
++| Offline `Omni.generate` | Supported; run once with Large-1.1 ([offline inference](../../docs/serving/video_depth_api.md#offline-inference)) |
++| Precision | FP16 autocast for the encoder by default, FP32 with `--dtype float32`; weights are always FP32 |
++| Several videos per request, batching across requests | Not supported: one video per request, all sampled frames in one forward |
++| Step caches, CFG and sequence parallelism, LoRA, quantization, CPU offload ([diffusion features](../../docs/user_guide/diffusion_features.md)) | Not applicable: a single forward estimator without a denoising loop; none was tested |

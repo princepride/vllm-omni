@@ -1,0 +1,669 @@
+{
+ "repo": "depth-anything/DA3-BASE",
+ "snapshot": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+ "input_size": 504,
+ "load": {
+  "checkpoint_tensors": 437,
+  "loaded": 279,
+  "skipped": 158,
+  "served_parameters": 103022955
+ },
+ "reference_parameters": 135366599,
+ "vllm_omni_file": "$HOME/vo-worktrees/da3/vllm_omni/__init__.py",
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "clips": {
+  "robot": {
+   "frame_stride": 5,
+   "views": 35,
+   "source_hw": [
+    576,
+    1024
+   ],
+   "resize_steps": [
+    [
+     284,
+     504
+    ],
+    [
+     280,
+     504
+    ]
+   ],
+   "preprocessing_identical": true,
+   "port_vs_reference": {
+    "fp32": {
+     "depth": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "conf": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": true,
+     "reference_view": {
+      "port": 25,
+      "reference": 25
+     }
+    },
+    "bf16": {
+     "depth": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "conf": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": true,
+     "reference_view": {
+      "port": 18,
+      "reference": 18
+     }
+    },
+    "fp16": {
+     "depth": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "conf": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": true,
+     "reference_view": {
+      "port": 3,
+      "reference": 3
+     }
+    }
+   },
+   "reference_api_default_equals_reference_bf16": true,
+   "port_fp16_repeat_identical": true,
+   "nonfinite_values_port_fp16": 0,
+   "drift_vs_fp32_free_reference_view": {
+    "reference_bf16": {
+     "depth_rel_l2": 0.011233669982525495,
+     "depth": {
+      "max_abs": 0.3233203887939453,
+      "mean_abs": 0.008743289463797654,
+      "max_rel": 0.5730294653253051,
+      "mean_rel": 0.009131429031036675
+     },
+     "conf_rel_l2": 0.11654653348512704,
+     "extrinsics_anchored_max_abs": 0.008327314189998056,
+     "intrinsics_max_rel": 0.025904951867070772,
+     "fx_max_rel": 0.020618831417183084,
+     "reference_view": [
+      18,
+      25
+     ]
+    },
+    "port_fp16": {
+     "depth_rel_l2": 0.011369780094918042,
+     "depth": {
+      "max_abs": 0.4636564254760742,
+      "mean_abs": 0.008398781902454541,
+      "max_rel": 0.6965485571586049,
+      "mean_rel": 0.009301463742642336
+     },
+     "conf_rel_l2": 0.07475909023516203,
+     "extrinsics_anchored_max_abs": 0.015953717905622975,
+     "intrinsics_max_rel": 0.024017545984024186,
+     "fx_max_rel": 0.01979164520534744,
+     "reference_view": [
+      3,
+      25
+     ]
+    }
+   },
+   "forced_fp32_equals_free_fp32": true,
+   "drift_vs_fp32_fixed_reference_view": {
+    "port_bf16": {
+     "depth_rel_l2": 0.0007793079126520724,
+     "depth": {
+      "max_abs": 0.04774761199951172,
+      "mean_abs": 0.00043739111282493757,
+      "max_rel": 0.051681237138598506,
+      "mean_rel": 0.0004982618153875844
+     },
+     "conf_rel_l2": 0.004332834547933,
+     "extrinsics_anchored_max_abs": 0.0008495533812521855,
+     "intrinsics_max_rel": 0.0028903136708316795,
+     "fx_max_rel": 0.0028903136708316795,
+     "reference_view": [
+      25,
+      25
+     ]
+    },
+    "port_fp16": {
+     "depth_rel_l2": 0.0001500982988067482,
+     "depth": {
+      "max_abs": 0.005649209022521973,
+      "mean_abs": 0.00011210205058160244,
+      "max_rel": 0.0068150821741877615,
+      "mean_rel": 0.00011849913873560835
+     },
+     "conf_rel_l2": 0.0014486705197729148,
+     "extrinsics_anchored_max_abs": 6.867602792863525e-05,
+     "intrinsics_max_rel": 0.00021153251495103289,
+     "fx_max_rel": 0.00015638292338746889,
+     "reference_view": [
+      25,
+      25
+     ]
+    }
+   },
+   "focal_camera_decoder": {
+    "fp32": {
+     "fx_mean": 468.14418247767856,
+     "fy_mean": 467.0599879673549,
+     "fy_over_fx_min": 0.9899142556609454,
+     "fy_over_fx_mean": 0.9977033927334592,
+     "fy_over_fx_max": 1.000806044806803
+    },
+    "bf16": {
+     "fx_mean": 470.86971871512276,
+     "fy_mean": 469.69838779994416,
+     "fy_over_fx_min": 0.9940867157311523,
+     "fy_over_fx_mean": 0.9975387028503628,
+     "fy_over_fx_max": 1.0007372896084277
+    },
+    "fp16": {
+     "fx_mean": 463.3228969029018,
+     "fy_mean": 461.3377493722098,
+     "fy_over_fx_min": 0.9936667785193034,
+     "fy_over_fx_mean": 0.9957228063103274,
+     "fy_over_fx_max": 0.99814334507476
+    }
+   },
+   "focal_reference_ray_head_fp32": {
+    "fx_mean": 465.87079467773435,
+    "fy_mean": 463.52420915876115,
+    "fy_over_fx_min": 0.9911617559484655,
+    "fy_over_fx_mean": 0.9949885724030993,
+    "fy_over_fx_max": 0.9996909360415499
+   },
+   "default_view_set": {
+    "frame_stride": 2,
+    "views": 87,
+    "preprocessing_identical": true,
+    "port_vs_reference": {
+     "fp32": {
+      "depth": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "conf": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "extrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "intrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "bit_identical": true,
+      "reference_view": {
+       "port": 78,
+       "reference": 78
+      }
+     },
+     "bf16": {
+      "depth": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "conf": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "extrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "intrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "bit_identical": true,
+      "reference_view": {
+       "port": 58,
+       "reference": 58
+      }
+     },
+     "fp16": {
+      "depth": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "conf": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "extrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "intrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "bit_identical": true,
+      "reference_view": {
+       "port": 28,
+       "reference": 28
+      }
+     }
+    }
+   }
+  },
+  "park": {
+   "frame_stride": 4,
+   "views": 31,
+   "source_hw": [
+    832,
+    480
+   ],
+   "resize_steps": [
+    [
+     504,
+     291
+    ],
+    [
+     504,
+     294
+    ]
+   ],
+   "preprocessing_identical": true,
+   "port_vs_reference": {
+    "fp32": {
+     "depth": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "conf": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": true,
+     "reference_view": {
+      "port": 30,
+      "reference": 30
+     }
+    },
+    "bf16": {
+     "depth": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "conf": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": true,
+     "reference_view": {
+      "port": 22,
+      "reference": 22
+     }
+    },
+    "fp16": {
+     "depth": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "conf": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": true,
+     "reference_view": {
+      "port": 18,
+      "reference": 18
+     }
+    }
+   },
+   "reference_api_default_equals_reference_bf16": true,
+   "port_fp16_repeat_identical": true,
+   "nonfinite_values_port_fp16": 0,
+   "drift_vs_fp32_free_reference_view": {
+    "reference_bf16": {
+     "depth_rel_l2": 0.050727022696265625,
+     "depth": {
+      "max_abs": 1.588766872882843,
+      "mean_abs": 0.06045844356968078,
+      "max_rel": 0.8920823030158329,
+      "mean_rel": 0.04174571390618845
+     },
+     "conf_rel_l2": 0.0731538862271996,
+     "extrinsics_anchored_max_abs": 0.004100453752281819,
+     "intrinsics_max_rel": 0.012649889345477056,
+     "fx_max_rel": 0.011363194595690775,
+     "reference_view": [
+      22,
+      30
+     ]
+    },
+    "port_fp16": {
+     "depth_rel_l2": 0.037318350572626766,
+     "depth": {
+      "max_abs": 1.6147655248641968,
+      "mean_abs": 0.042126229830470985,
+      "max_rel": 0.9307564734223492,
+      "mean_rel": 0.029844757466879403
+     },
+     "conf_rel_l2": 0.12338009678647285,
+     "extrinsics_anchored_max_abs": 0.00446945151626313,
+     "intrinsics_max_rel": 0.016024918203820012,
+     "fx_max_rel": 0.013818838671217136,
+     "reference_view": [
+      18,
+      30
+     ]
+    }
+   },
+   "forced_fp32_equals_free_fp32": true,
+   "drift_vs_fp32_fixed_reference_view": {
+    "port_bf16": {
+     "depth_rel_l2": 0.001610735414930477,
+     "depth": {
+      "max_abs": 0.1447896957397461,
+      "mean_abs": 0.0014260757863411085,
+      "max_rel": 0.1391547400985464,
+      "mean_rel": 0.0011252319867097562
+     },
+     "conf_rel_l2": 0.0026390498182015908,
+     "extrinsics_anchored_max_abs": 0.0005363204065592288,
+     "intrinsics_max_rel": 0.0010239978214237086,
+     "fx_max_rel": 0.0009141732872128792,
+     "reference_view": [
+      30,
+      30
+     ]
+    },
+    "port_fp16": {
+     "depth_rel_l2": 0.000323208054589086,
+     "depth": {
+      "max_abs": 0.020586252212524414,
+      "mean_abs": 0.0002846827472418043,
+      "max_rel": 0.008183322838846516,
+      "mean_rel": 0.000199017691940577
+     },
+     "conf_rel_l2": 0.0006786951545927476,
+     "extrinsics_anchored_max_abs": 4.328103521959422e-05,
+     "intrinsics_max_rel": 0.00014026578932540683,
+     "fx_max_rel": 0.00012847582927730887,
+     "reference_view": [
+      30,
+      30
+     ]
+    }
+   },
+   "focal_camera_decoder": {
+    "fp32": {
+     "fx_mean": 334.3100960023941,
+     "fy_mean": 382.29388033959174,
+     "fy_over_fx_min": 1.1428207873935479,
+     "fy_over_fx_mean": 1.1435310058846,
+     "fy_over_fx_max": 1.144467654540024
+    },
+    "bf16": {
+     "fx_mean": 333.94105185231854,
+     "fy_mean": 381.6341306624874,
+     "fy_over_fx_min": 1.141596288038762,
+     "fy_over_fx_mean": 1.1428166839151965,
+     "fy_over_fx_max": 1.1434061775470363
+    },
+    "fp16": {
+     "fx_mean": 332.2352895429057,
+     "fy_mean": 379.5651382938508,
+     "fy_over_fx_min": 1.1409278849483113,
+     "fy_over_fx_mean": 1.142455176815449,
+     "fy_over_fx_max": 1.1431980889453548
+    }
+   },
+   "focal_reference_ray_head_fp32": {
+    "fx_mean": 365.92362040858114,
+    "fy_mean": 374.9016349546371,
+    "fy_over_fx_min": 1.0204893166586648,
+    "fy_over_fx_mean": 1.0245396207213777,
+    "fy_over_fx_max": 1.0311186184736312
+   },
+   "default_view_set": {
+    "frame_stride": 1,
+    "views": 124,
+    "preprocessing_identical": true,
+    "port_vs_reference": {
+     "fp32": {
+      "depth": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "conf": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "extrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "intrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "bit_identical": true,
+      "reference_view": {
+       "port": 104,
+       "reference": 104
+      }
+     },
+     "bf16": {
+      "depth": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "conf": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "extrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "intrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "bit_identical": true,
+      "reference_view": {
+       "port": 69,
+       "reference": 69
+      }
+     },
+     "fp16": {
+      "depth": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "conf": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "extrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "intrinsics": {
+       "max_abs": 0.0,
+       "mean_abs": 0.0,
+       "max_rel": 0.0,
+       "mean_rel": 0.0
+      },
+      "bit_identical": true,
+      "reference_view": {
+       "port": 122,
+       "reference": 122
+      }
+     }
+    }
+   }
+  }
+ }
+}

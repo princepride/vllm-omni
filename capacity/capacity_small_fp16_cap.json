@@ -1,0 +1,69 @@
+{
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "weights_allocated_gib": 0.09784841537475586,
+ "rows": [
+  {
+   "repo": "depth-anything/DA3-SMALL",
+   "precision": "fp16",
+   "network_hw": [
+    280,
+    504
+   ],
+   "patches_per_view": 720,
+   "views": 128,
+   "tokens": 92288,
+   "warmup_seconds": 3.112999142613262,
+   "seconds": [
+    0.2501065693795681,
+    0.24527881620451808,
+    0.2442446299828589,
+    0.24532176787033677,
+    0.2428966243751347
+   ],
+   "seconds_median": 0.24527881620451808,
+   "seconds_min": 0.2428966243751347,
+   "seconds_max": 0.2501065693795681,
+   "peak_allocated_gib": 3.202972412109375,
+   "peak_reserved_gib": 4.205078125,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-SMALL",
+   "precision": "fp16",
+   "network_hw": [
+    504,
+    504
+   ],
+   "patches_per_view": 1296,
+   "views": 128,
+   "tokens": 166016,
+   "warmup_seconds": 0.6458281599916518,
+   "seconds": [
+    0.6252920399419963,
+    0.6232144101522863,
+    0.6215416840277612,
+    0.621625293046236,
+    0.625972340349108
+   ],
+   "seconds_median": 0.6232144101522863,
+   "seconds_min": 0.6215416840277612,
+   "seconds_max": 0.625972340349108,
+   "peak_allocated_gib": 5.656615257263184,
+   "peak_reserved_gib": 7.375,
+   "all_finite": true
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+W1201 21:07:06.751000 48404 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 21:07:06.751000 48404 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 21:07:06.753000 48404 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=48404) INFO 12-01 21:08:21 [serve.py:387] Detected diffusion model: depth-anything/DA3-GIANT-1.1
+(MainProcess pid=48404) INFO 12-01 21:08:21 [logo.py:52]        █     █     █▄   ▄█       ▄▀▀▀▀▄ █▄   ▄█ █▄    █ ▀█▀ 
+(MainProcess pid=48404) INFO 12-01 21:08:21 [logo.py:52]  ▄▄ ▄█ █     █     █ ▀▄▀ █  ▄▄▄  █    █ █ ▀▄▀ █ █ ▀▄  █  █  
+(MainProcess pid=48404) INFO 12-01 21:08:21 [logo.py:52]   █▄█▀ █     █     █     █       █    █ █     █ █   ▀▄█  █  
+(MainProcess pid=48404) INFO 12-01 21:08:21 [logo.py:52]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀        ▀▀▀▀  ▀     ▀ ▀     ▀ ▀▀▀ 
+(MainProcess pid=48404) INFO 12-01 21:08:21 [logo.py:52] 
+(APIServer pid=48404) INFO 12-01 21:08:21 [startup.py:38] vLLM server version 0.34.0, serving model depth-anything/DA3-GIANT-1.1
+(APIServer pid=48404) INFO 12-01 21:08:21 [startup.py:96] non-default args: {'model_tag': 'depth-anything/DA3-GIANT-1.1', 'host': '127.0.0.1', 'port': 8344, 'model': 'depth-anything/DA3-GIANT-1.1'}
+(APIServer pid=48404) ERROR 12-01 21:08:21 [repo_utils.py:126] Error parsing config for depth-anything/DA3-GIANT-1.1: Unrecognized model in depth-anything/DA3-GIANT-1.1. Should have a `model_type` key in its config.json., retrying 1 of 2
+(APIServer pid=48404) ERROR 12-01 21:08:23 [repo_utils.py:124] Error parsing config for depth-anything/DA3-GIANT-1.1: Unrecognized model in depth-anything/DA3-GIANT-1.1. Should have a `model_type` key in its config.json.
+(APIServer pid=48404) INFO 12-01 21:08:23 [weight_utils.py:58] Using model weights format ['*']
+(APIServer pid=48404) INFO 12-01 21:08:23 [omni_base.py:220] [AsyncOmni] Initializing with model depth-anything/DA3-GIANT-1.1
+(APIServer pid=48404) INFO 12-01 21:08:23 [omni_engine_base.py:207] [OmniEngine] Initializing with model depth-anything/DA3-GIANT-1.1
+(APIServer pid=48404) INFO 12-01 21:08:23 [config_factory.py:711] Resolved generic diffusion final_output_type='image' for model_class_name='DepthAnything3Pipeline'.
+(APIServer pid=48404) INFO 12-01 21:08:23 [omni_engine_base.py:388] [OmniEngine] Launching Orchestrator thread with 1 stages
+(APIServer pid=48404) INFO 12-01 21:08:23 [stage_utils.py:178] Stage 0 logical-to-physical device mapping: 0->0
+(APIServer pid=48404) INFO 12-01 21:08:23 [data.py:1760] HF_HUB_OFFLINE is True, replace model_id [depth-anything/DA3-GIANT-1.1] to model_path [$HF_HUB_CACHE/models--depth-anything--DA3-GIANT-1.1/snapshots/72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19]
+(APIServer pid=48404) INFO 12-01 21:08:24 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=48404) INFO 12-01 21:08:24 [diffusion_worker.py:600] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=48404) INFO 12-01 21:08:25 [diffusion_worker.py:617] Worker 0: Initialized device and distributed environment.
+(APIServer pid=48404) INFO 12-01 21:08:25 [parallel_state.py:759] Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+(APIServer pid=48404) INFO 12-01 21:08:25 [parallel_state.py:801] SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  1.16it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  1.16it/s]
+
+(DiffusionWorker pid=48404) INFO 12-01 21:08:27 [diffusers_loader.py:1267] Loading weights took 0.98 seconds
+(DiffusionWorker pid=48404) INFO 12-01 21:08:27 [diffusion_model_runner.py:463] Model loading took 4.4804 GiB and 2.630434 seconds
+(DiffusionWorker pid=48404) INFO 12-01 21:08:27 [diffusion_model_runner.py:469] Model runner: Model loaded successfully.
+(DiffusionWorker pid=48404) INFO 12-01 21:08:27 [diffusion_model_runner.py:553] Model runner: Initialization complete.
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [diffusion_worker.py:860] Worker 0: Process-scoped GPU memory after model loading: 5.41 GiB.
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [manager.py:233] Initializing LoRAManager: device=cuda:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [diffusion_worker.py:545] Worker 0: Initialization complete.
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [uniproc_executor.py:76] Diffusion worker initialized in-process (uniproc executor)
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [diffusion_engine.py:531] [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [diffusion_engine.py:2072] Skipping dummy warmup run (num_frames=0)
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [inline_stage_diffusion_client.py:83] [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [stage_runtime.py:1484] [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [orchestrator.py:663] [Orchestrator] Starting event loop
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [omni_engine_base.py:421] [OmniEngine] Orchestrator ready with 1 stages
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [orchestrator.py:1787] [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [omni_base.py:241] [AsyncOmni] AsyncOmniEngine initialized in 4.92 seconds
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [omni_base.py:259] [AsyncOmni] Initialized with 1 stages for model depth-anything/DA3-GIANT-1.1
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [api_server.py:1098] Detected diffusion mode (1 diffusion stage(s))
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [api_server.py:1104] Supported tasks: {'x2i'}
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [serving.py:109] Robot OpenPI serving disabled for model depth-anything/DA3-GIANT-1.1
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [api_server.py:1222] Pure diffusion API server initialized for model: depth-anything/DA3-GIANT-1.1
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [api_server.py:573] Starting vLLM API server without a frontend LLM configuration on http://127.0.0.1:8344
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:188] Available routes are:
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /openapi.json, Methods: HEAD, GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /docs, Methods: HEAD, GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /redoc, Methods: HEAD, GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /load, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /version, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /metrics, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /ping, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /ping, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /invocations, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/audio/speech, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/audio/speech/batch, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/audio/generate, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/audio/voices, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/audio/voices, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/audio/voices/{name}, Methods: DELETE
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/realtime/sessions, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /health, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/models, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/images/generations, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/images/edits, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/images/segmentations, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/videos/segmentations, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/videos/depth, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/videos, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/videos/sync, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/videos, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/videos/{video_id}, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/videos/{video_id}, Methods: DELETE
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/videos/{video_id}/content, Methods: GET
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/omni/sleep, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/omni/wakeup, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:197] Route: /v1/run, Methods: POST
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:208] Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:208] Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:208] Route: /v1/realtime/video, Endpoint: streaming_video_output
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:208] Route: /v1/realtime, Endpoint: realtime_websocket
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:208] Route: /v1/duplex, Endpoint: duplex_websocket
+(DiffusionWorker pid=48404) INFO 12-01 21:08:28 [launcher.py:208] Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [48404]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+(DiffusionWorker pid=48404) INFO 12-01 21:08:44 [stats.py:1058] [OmniTiming] req=vid_depth-80bbf70d8895e24d-bc882cdc total=11.87s engine=11.87s stages=[0:11.87s]
+INFO:     127.0.0.1:56350 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:08:47 [stats.py:1058] [OmniTiming] req=vid_depth-9f6aef743014dd8c-b3b2210d total=2.30s engine=2.30s stages=[0:2.30s]
+INFO:     127.0.0.1:43176 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:08:50 [stats.py:1058] [OmniTiming] req=vid_depth-9daf1b76a58ba9f2-822a8e64 total=2.28s engine=2.28s stages=[0:2.28s]
+INFO:     127.0.0.1:43188 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:08:53 [stats.py:1058] [OmniTiming] req=vid_depth-bfa514509c1b5d03-81814128 total=2.15s engine=2.15s stages=[0:2.15s]
+INFO:     127.0.0.1:42948 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:08:56 [stats.py:1058] [OmniTiming] req=vid_depth-bb75bfc6c22b7f18-9deacd20 total=2.14s engine=2.14s stages=[0:2.14s]
+INFO:     127.0.0.1:42960 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:08:58 [stats.py:1058] [OmniTiming] req=vid_depth-a0762eb2ab4e2e7d-8ac14cf9 total=2.14s engine=2.14s stages=[0:2.14s]
+INFO:     127.0.0.1:42966 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:01 [stats.py:1058] [OmniTiming] req=vid_depth-a68af40f25aaa024-b0552e8f total=2.15s engine=2.15s stages=[0:2.15s]
+INFO:     127.0.0.1:58078 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:03 [stats.py:1058] [OmniTiming] req=vid_depth-9427a92057a40ea4-b355a0f8 total=0.46s engine=0.46s stages=[0:0.46s]
+INFO:     127.0.0.1:58080 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:03 [stats.py:1058] [OmniTiming] req=vid_depth-a134278a2764937a-bcbc6805 total=0.46s engine=0.46s stages=[0:0.46s]
+INFO:     127.0.0.1:58094 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:04 [stats.py:1058] [OmniTiming] req=vid_depth-af211b054d87fa87-a2062f6f total=0.46s engine=0.46s stages=[0:0.46s]
+INFO:     127.0.0.1:58104 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:05 [stats.py:1058] [OmniTiming] req=vid_depth-a0e36b2b9619f7be-a4fa0424 total=0.46s engine=0.46s stages=[0:0.46s]
+INFO:     127.0.0.1:58110 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:06 [stats.py:1058] [OmniTiming] req=vid_depth-8a693b5472a3befa-817b4e0a total=0.46s engine=0.46s stages=[0:0.46s]
+INFO:     127.0.0.1:58116 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:06 [stats.py:1058] [OmniTiming] req=vid_depth-94b518a369dce997-bda8a7a1 total=0.46s engine=0.46s stages=[0:0.46s]
+INFO:     127.0.0.1:58122 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:09 [stats.py:1058] [OmniTiming] req=vid_depth-9ded990df2d3ac44-80764e4c total=2.51s engine=2.51s stages=[0:2.51s]
+INFO:     127.0.0.1:58136 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:15 [stats.py:1058] [OmniTiming] req=vid_depth-a8f44611a2c5c4ee-920575f0 total=2.52s engine=2.52s stages=[0:2.52s]
+INFO:     127.0.0.1:49526 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:21 [stats.py:1058] [OmniTiming] req=vid_depth-9125f763251020d0-925d34bb total=2.53s engine=2.53s stages=[0:2.53s]
+INFO:     127.0.0.1:49540 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:28 [stats.py:1058] [OmniTiming] req=vid_depth-8a5b918db5237d73-918cf902 total=2.53s engine=2.53s stages=[0:2.53s]
+INFO:     127.0.0.1:56286 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:35 [stats.py:1058] [OmniTiming] req=vid_depth-9e1243a9073a4893-8cb88051 total=3.40s engine=3.40s stages=[0:3.39s]
+INFO:     127.0.0.1:42276 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:39 [stats.py:1058] [OmniTiming] req=vid_depth-a0a6aa3e4903b678-b61aac65 total=3.29s engine=3.29s stages=[0:3.29s]
+INFO:     127.0.0.1:42286 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:43 [stats.py:1058] [OmniTiming] req=vid_depth-92766f81d3c04a50-8845abf1 total=3.25s engine=3.25s stages=[0:3.25s]
+INFO:     127.0.0.1:50528 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:47 [stats.py:1058] [OmniTiming] req=vid_depth-8d23c3eb005ac71e-86e93e40 total=3.22s engine=3.22s stages=[0:3.22s]
+INFO:     127.0.0.1:50532 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:51 [stats.py:1058] [OmniTiming] req=vid_depth-a13fb19f80802efe-bb3f572c total=3.20s engine=3.20s stages=[0:3.20s]
+INFO:     127.0.0.1:50534 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:55 [stats.py:1058] [OmniTiming] req=vid_depth-b6c1f4b9125485a6-8e3ae2e9 total=3.22s engine=3.22s stages=[0:3.22s]
+INFO:     127.0.0.1:55094 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:56 [stats.py:1058] [OmniTiming] req=vid_depth-b21fe5bd45ce86f7-adb5d586 total=0.15s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:55104 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:56 [stats.py:1058] [OmniTiming] req=vid_depth-bf2cad37c02635af-96bd4a6f total=0.14s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:55114 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:56 [stats.py:1058] [OmniTiming] req=vid_depth-a20d2556935b6c87-94562aad total=0.14s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:55128 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:57 [stats.py:1058] [OmniTiming] req=vid_depth-972181dafe83e160-b05d8b1b total=0.14s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:55138 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:57 [stats.py:1058] [OmniTiming] req=vid_depth-83c9579d1b8b1d57-bf18bc37 total=0.15s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:55152 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:09:57 [stats.py:1058] [OmniTiming] req=vid_depth-982ea9c016e1437c-bdb24f47 total=0.14s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:55166 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:10:01 [stats.py:1058] [OmniTiming] req=vid_depth-bd7602c71aabe377-a8cf2f8e total=3.38s engine=3.38s stages=[0:3.38s]
+INFO:     127.0.0.1:55174 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:10:08 [stats.py:1058] [OmniTiming] req=vid_depth-b9cb4e4fc4a7cbff-8c3065cc total=3.39s engine=3.39s stages=[0:3.39s]
+INFO:     127.0.0.1:47066 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:10:14 [stats.py:1058] [OmniTiming] req=vid_depth-b48ade4413b3eb25-9ced91c4 total=3.40s engine=3.40s stages=[0:3.40s]
+INFO:     127.0.0.1:53936 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:10:21 [stats.py:1058] [OmniTiming] req=vid_depth-8a1e17b9dcba6d6f-881d723e total=3.42s engine=3.42s stages=[0:3.42s]
+INFO:     127.0.0.1:53946 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Diffusion request vid_depth-b960a6a913450fd5-926f1af6 failed: Depth Anything 3 frame_stride must be at least 1, got 0
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Traceback (most recent call last):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 168, in _dispatch_request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     async for results in self._engine.step_streaming(request):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 580, in step_streaming
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     formatted_outputs = self.postprocess_output(request, output)
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 645, in postprocess_output
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     raise client_error_from_metadata(
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] vllm_omni.errors.OmniClientError: Depth Anything 3 frame_stride must be at least 1, got 0
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [async_omni_base.py:350] [AsyncOmni] Orchestrator error for req=vid_depth-b960a6a913450fd5-926f1af6 stage-0: Depth Anything 3 frame_stride must be at least 1, got 0
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [orchestrator.py:953] [Orchestrator] Aborted request(s) ['vid_depth-b960a6a913450fd5-926f1af6']
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) vid_depth-b960a6a913450fd5-926f1af6
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni.py:594] [AsyncOmni] Request vid_depth-b960a6a913450fd5-926f1af6 failed (input error): Depth Anything 3 frame_stride must be at least 1, got 0
+INFO:     127.0.0.1:55002 - "POST /v1/videos/depth HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Diffusion request vid_depth-8ed81dfba99f4bae-84dac104 failed: Depth Anything 3 input_size must be a multiple of 14 in [14, 1022], got 500
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Traceback (most recent call last):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 168, in _dispatch_request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     async for results in self._engine.step_streaming(request):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 580, in step_streaming
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     formatted_outputs = self.postprocess_output(request, output)
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 645, in postprocess_output
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     raise client_error_from_metadata(
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] vllm_omni.errors.OmniClientError: Depth Anything 3 input_size must be a multiple of 14 in [14, 1022], got 500
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [async_omni_base.py:350] [AsyncOmni] Orchestrator error for req=vid_depth-8ed81dfba99f4bae-84dac104 stage-0: Depth Anything 3 input_size must be a multiple of 14 in [14, 1022], got 500
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [orchestrator.py:953] [Orchestrator] Aborted request(s) ['vid_depth-8ed81dfba99f4bae-84dac104']
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) vid_depth-8ed81dfba99f4bae-84dac104
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni.py:594] [AsyncOmni] Request vid_depth-8ed81dfba99f4bae-84dac104 failed (input error): Depth Anything 3 input_size must be a multiple of 14 in [14, 1022], got 500
+INFO:     127.0.0.1:55006 - "POST /v1/videos/depth HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Diffusion request vid_depth-945d627b6452edeb-9ef4ede5 failed: Depth Anything 3 processes at most 32 views in one request at this input_size; 175 frames at frame_stride 1 exceed it. Raise frame_stride or split the video.
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Traceback (most recent call last):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 168, in _dispatch_request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     async for results in self._engine.step_streaming(request):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 580, in step_streaming
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     formatted_outputs = self.postprocess_output(request, output)
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 645, in postprocess_output
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     raise client_error_from_metadata(
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] vllm_omni.errors.OmniClientError: Depth Anything 3 processes at most 32 views in one request at this input_size; 175 frames at frame_stride 1 exceed it. Raise frame_stride or split the video.
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [async_omni_base.py:350] [AsyncOmni] Orchestrator error for req=vid_depth-945d627b6452edeb-9ef4ede5 stage-0: Depth Anything 3 processes at most 32 views in one request at this input_size; 175 frames at frame_stride 1 exceed it. Raise frame_stride or split the video.
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [orchestrator.py:953] [Orchestrator] Aborted request(s) ['vid_depth-945d627b6452edeb-9ef4ede5']
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) vid_depth-945d627b6452edeb-9ef4ede5
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni.py:594] [AsyncOmni] Request vid_depth-945d627b6452edeb-9ef4ede5 failed (input error): Depth Anything 3 processes at most 32 views in one request at this input_size; 175 frames at frame_stride 1 exceed it. Raise frame_stride or split the video.
+INFO:     127.0.0.1:55012 - "POST /v1/videos/depth HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Diffusion request vid_depth-9244a50d4ca43723-82a5576f failed: Depth Anything 3 max_res must be -1 or at least 2, got 1
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Traceback (most recent call last):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 168, in _dispatch_request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     async for results in self._engine.step_streaming(request):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 580, in step_streaming
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     formatted_outputs = self.postprocess_output(request, output)
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 645, in postprocess_output
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     raise client_error_from_metadata(
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] vllm_omni.errors.OmniClientError: Depth Anything 3 max_res must be -1 or at least 2, got 1
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [async_omni_base.py:350] [AsyncOmni] Orchestrator error for req=vid_depth-9244a50d4ca43723-82a5576f stage-0: Depth Anything 3 max_res must be -1 or at least 2, got 1
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [orchestrator.py:953] [Orchestrator] Aborted request(s) ['vid_depth-9244a50d4ca43723-82a5576f']
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) vid_depth-9244a50d4ca43723-82a5576f
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni.py:594] [AsyncOmni] Request vid_depth-9244a50d4ca43723-82a5576f failed (input error): Depth Anything 3 max_res must be -1 or at least 2, got 1
+INFO:     127.0.0.1:55024 - "POST /v1/videos/depth HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Diffusion request vid_depth-9ff88dc4cac96f83-9dd8b344 failed: [Errno 1094995529] Invalid data found when processing input: '/tmp/vllm_omni_video_z5qvs6gy.mp4'
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] Traceback (most recent call last):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 168, in _dispatch_request
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     async for results in self._engine.step_streaming(request):
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 580, in step_streaming
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     formatted_outputs = self.postprocess_output(request, output)
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]   File "$HOME/vo-worktrees/da3/vllm_omni/diffusion/diffusion_engine.py", line 645, in postprocess_output
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193]     raise client_error_from_metadata(
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [inline_stage_diffusion_client.py:193] vllm_omni.errors.OmniClientError: [Errno 1094995529] Invalid data found when processing input: '/tmp/vllm_omni_video_z5qvs6gy.mp4'
+(DiffusionWorker pid=48404) ERROR 12-01 21:10:25 [async_omni_base.py:350] [AsyncOmni] Orchestrator error for req=vid_depth-9ff88dc4cac96f83-9dd8b344 stage-0: [Errno 1094995529] Invalid data found when processing input: '/tmp/vllm_omni_video_z5qvs6gy.mp4'
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [orchestrator.py:953] [Orchestrator] Aborted request(s) ['vid_depth-9ff88dc4cac96f83-9dd8b344']
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) vid_depth-9ff88dc4cac96f83-9dd8b344
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [async_omni.py:594] [AsyncOmni] Request vid_depth-9ff88dc4cac96f83-9dd8b344 failed (input error): [Errno 1094995529] Invalid data found when processing input: '/tmp/vllm_omni_video_z5qvs6gy.mp4'
+INFO:     127.0.0.1:55030 - "POST /v1/videos/depth HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [stats.py:1058] [OmniTiming] req=vid_depth-b920de43fdd4f8f4-a51eb721 total=0.44s engine=0.44s stages=[0:0.44s]
+INFO:     127.0.0.1:55032 - "POST /v1/videos/depth HTTP/1.1" 200 OK
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [launcher.py:256] [shutdown] API server: shutdown triggered
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0.0s
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [omni_base.py:796] [AsyncOmni] Shutting down
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [omni_engine_base.py:1010] [OmniEngine] Shutting down Orchestrator
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [orchestrator.py:860] [Orchestrator] Received shutdown signal
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [orchestrator.py:4265] [Orchestrator] Shutting down all 1 client(s)
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [stage_pool.py:2362] [StagePool] Stage 0 replica 0 shut down
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [launcher.py:278] [shutdown] API server: engine client stopped
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(DiffusionWorker pid=48404) INFO 12-01 21:10:25 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+(DiffusionWorker pid=48404) INFO 12-01 21:10:26 [omni_base.py:796] [AsyncOmni] Shutting down

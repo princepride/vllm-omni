@@ -1,0 +1,169 @@
+{
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "weights_allocated_gib": 1.2880778312683105,
+ "rows": [
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    574,
+    1008
+   ],
+   "patches_per_view": 2952,
+   "views": 8,
+   "tokens": 23624,
+   "warmup_seconds": 3.1643570200540125,
+   "seconds": [
+    0.1566676995716989,
+    0.150728905107826,
+    0.1497217109426856,
+    0.14954007510095835,
+    0.14947631303220987
+   ],
+   "seconds_median": 0.1497217109426856,
+   "seconds_min": 0.14947631303220987,
+   "seconds_max": 0.1566676995716989,
+   "peak_allocated_gib": 5.251214504241943,
+   "peak_reserved_gib": 7.333984375,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    574,
+    1008
+   ],
+   "patches_per_view": 2952,
+   "views": 16,
+   "tokens": 47248,
+   "warmup_seconds": 0.41775066498667,
+   "seconds": [
+    0.39698668010532856,
+    0.38957823999226093,
+    0.3896046280860901,
+    0.3894441439770162,
+    0.3894563680514693
+   ],
+   "seconds_median": 0.38957823999226093,
+   "seconds_min": 0.3894441439770162,
+   "seconds_max": 0.39698668010532856,
+   "peak_allocated_gib": 6.825480937957764,
+   "peak_reserved_gib": 9.21875,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    574,
+    1008
+   ],
+   "patches_per_view": 2952,
+   "views": 32,
+   "tokens": 94496,
+   "warmup_seconds": 1.2081849640235305,
+   "seconds": [
+    1.1507494440302253,
+    1.1477044052444398,
+    1.150684431195259,
+    1.1473840838298202,
+    1.1477429866790771
+   ],
+   "seconds_median": 1.1477429866790771,
+   "seconds_min": 1.1473840838298202,
+   "seconds_max": 1.1507494440302253,
+   "peak_allocated_gib": 9.939176559448242,
+   "peak_reserved_gib": 13.689453125,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    1008,
+    1008
+   ],
+   "patches_per_view": 5184,
+   "views": 8,
+   "tokens": 41480,
+   "warmup_seconds": 0.34812801610678434,
+   "seconds": [
+    0.34346239920705557,
+    0.33976140432059765,
+    0.33975157560780644,
+    0.3397918683476746,
+    0.33973449002951384
+   ],
+   "seconds_median": 0.33976140432059765,
+   "seconds_min": 0.33973449002951384,
+   "seconds_max": 0.34346239920705557,
+   "peak_allocated_gib": 7.007538318634033,
+   "peak_reserved_gib": 9.04296875,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    1008,
+    1008
+   ],
+   "patches_per_view": 5184,
+   "views": 16,
+   "tokens": 82960,
+   "warmup_seconds": 0.9706021142192185,
+   "seconds": [
+    0.9694492630660534,
+    0.9646855220198631,
+    0.9649328859522939,
+    0.9643229679204524,
+    0.964677345007658
+   ],
+   "seconds_median": 0.9646855220198631,
+   "seconds_min": 0.9643229679204524,
+   "seconds_max": 0.9694492630660534,
+   "peak_allocated_gib": 9.751050472259521,
+   "peak_reserved_gib": 13.7890625,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    1008,
+    1008
+   ],
+   "patches_per_view": 5184,
+   "views": 32,
+   "tokens": 165920,
+   "warmup_seconds": 3.0864081871695817,
+   "seconds": [
+    3.0833659418858588,
+    3.104609228204936,
+    3.083842878229916,
+    3.079316728748381,
+    3.0797169962897897
+   ],
+   "seconds_median": 3.0833659418858588,
+   "seconds_min": 3.079316728748381,
+   "seconds_max": 3.104609228204936,
+   "peak_allocated_gib": 15.238338947296143,
+   "peak_reserved_gib": 21.55859375,
+   "all_finite": true
+  }
+ ]
+}

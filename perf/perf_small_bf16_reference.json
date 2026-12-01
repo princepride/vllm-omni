@@ -1,0 +1,84 @@
+{
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "records": [
+  {
+   "side": "reference",
+   "repo": "depth-anything/DA3-SMALL",
+   "snapshot": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+   "precision": "bf16",
+   "clip": "robot",
+   "frame_stride": 2,
+   "views": 87,
+   "network_hw": [
+    280,
+    504
+   ],
+   "input_size": 504,
+   "warmup": 2,
+   "repetitions": 7,
+   "seconds": [
+    0.1408241237513721,
+    0.16176865808665752,
+    0.14445433486253023,
+    0.14083214802667499,
+    0.14074071077629924,
+    0.14095384115353227,
+    0.14109613094478846
+   ],
+   "seconds_median": 0.14095384115353227,
+   "seconds_min": 0.14074071077629924,
+   "seconds_max": 0.16176865808665752,
+   "peak_allocated_gib": 2.3891730308532715,
+   "peak_reserved_gib": 2.99609375,
+   "weights_allocated_gib": 0.12865447998046875,
+   "depth_sha256": "0b2c93bd81fb2ca90fc6067e23276e30f2eccb9102d4fcc0e7769a6242a032eb",
+   "extrinsics_sha256": "7409ad3a398af676a16907baf74a8490986205a7afca19c6cf7bcbf7155b30aa"
+  },
+  {
+   "side": "reference",
+   "repo": "depth-anything/DA3-SMALL",
+   "snapshot": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+   "precision": "bf16",
+   "clip": "park",
+   "frame_stride": 1,
+   "views": 124,
+   "network_hw": [
+    504,
+    294
+   ],
+   "input_size": 504,
+   "warmup": 2,
+   "repetitions": 7,
+   "seconds": [
+    0.26367549877613783,
+    0.25772066367790103,
+    0.2575229867361486,
+    0.25745704025030136,
+    0.25728256022557616,
+    0.25727363768965006,
+    0.2572975899092853
+   ],
+   "seconds_median": 0.25745704025030136,
+   "seconds_min": 0.25727363768965006,
+   "seconds_max": 0.26367549877613783,
+   "peak_allocated_gib": 3.347665309906006,
+   "peak_reserved_gib": 3.97265625,
+   "weights_allocated_gib": 0.12865447998046875,
+   "depth_sha256": "2df909f29f2bb93b9cefdc9cafecd4dfb981b8f12c2a624860507c67ea338849",
+   "extrinsics_sha256": "60919fa7e09a9729098178d54cfdf6926706d2e7dac00392222e4b853b7b9d1c"
+  }
+ ]
+}

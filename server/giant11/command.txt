@@ -1,0 +1,1 @@
+vllm serve depth-anything/DA3-GIANT-1.1 --omni --host 127.0.0.1 --port 8344   (CUDA_VISIBLE_DEVICES=0, HF_HUB_OFFLINE=1 with the checkpoint in the Hub cache)

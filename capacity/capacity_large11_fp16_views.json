@@ -1,0 +1,316 @@
+{
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "weights_allocated_gib": 1.2880778312683105,
+ "rows": [
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    280,
+    504
+   ],
+   "patches_per_view": 720,
+   "views": 31,
+   "tokens": 22351,
+   "warmup_seconds": 3.969594699330628,
+   "seconds": [
+    0.13968333089724183,
+    0.13137680990621448,
+    0.13018245389685035,
+    0.12986915791407228,
+    0.1298831789754331
+   ],
+   "seconds_median": 0.13018245389685035,
+   "seconds_min": 0.12986915791407228,
+   "seconds_max": 0.13968333089724183,
+   "peak_allocated_gib": 4.317743301391602,
+   "peak_reserved_gib": 5.90234375,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    280,
+    504
+   ],
+   "patches_per_view": 720,
+   "views": 62,
+   "tokens": 44702,
+   "warmup_seconds": 0.3647129973396659,
+   "seconds": [
+    0.34603467117995024,
+    0.33994075329974294,
+    0.3398262383416295,
+    0.33977533085271716,
+    0.3399877492338419
+   ],
+   "seconds_median": 0.33994075329974294,
+   "seconds_min": 0.33977533085271716,
+   "seconds_max": 0.34603467117995024,
+   "peak_allocated_gib": 5.79928731918335,
+   "peak_reserved_gib": 7.931640625,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    280,
+    504
+   ],
+   "patches_per_view": 720,
+   "views": 124,
+   "tokens": 89404,
+   "warmup_seconds": 1.0436097523197532,
+   "seconds": [
+    1.0211875373497605,
+    1.0159752839244902,
+    1.0161333931609988,
+    1.0164029961451888,
+    1.0164386960677803
+   ],
+   "seconds_median": 1.0164029961451888,
+   "seconds_min": 1.0159752839244902,
+   "seconds_max": 1.0211875373497605,
+   "peak_allocated_gib": 8.756936073303223,
+   "peak_reserved_gib": 12.0234375,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    280,
+    504
+   ],
+   "patches_per_view": 720,
+   "views": 128,
+   "tokens": 92288,
+   "warmup_seconds": 1.0893833390437067,
+   "seconds": [
+    1.0853268508799374,
+    1.0805753022432327,
+    1.0794403720647097,
+    1.0802229372784495,
+    1.0804682318121195
+   ],
+   "seconds_median": 1.0804682318121195,
+   "seconds_min": 1.0794403720647097,
+   "seconds_max": 1.0853268508799374,
+   "peak_allocated_gib": 8.953903198242188,
+   "peak_reserved_gib": 12.5078125,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    280,
+    504
+   ],
+   "patches_per_view": 720,
+   "views": 248,
+   "tokens": 178808,
+   "warmup_seconds": 3.384197252802551,
+   "seconds": [
+    3.381082931999117,
+    3.3766603488475084,
+    3.3754644519649446,
+    3.3750252472236753,
+    3.3749759369529784
+   ],
+   "seconds_median": 3.3754644519649446,
+   "seconds_min": 3.3749759369529784,
+   "seconds_max": 3.381082931999117,
+   "peak_allocated_gib": 15.610302925109863,
+   "peak_reserved_gib": 20.53515625,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    280,
+    504
+   ],
+   "patches_per_view": 720,
+   "views": 496,
+   "tokens": 357616,
+   "warmup_seconds": 12.122906474862248,
+   "seconds": [
+    12.123720136936754,
+    12.118577676825225,
+    12.116955901030451,
+    12.11707208910957,
+    12.1201848317869
+   ],
+   "seconds_median": 12.118577676825225,
+   "seconds_min": 12.116955901030451,
+   "seconds_max": 12.123720136936754,
+   "peak_allocated_gib": 29.89682674407959,
+   "peak_reserved_gib": 40.67578125,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    504,
+    504
+   ],
+   "patches_per_view": 1296,
+   "views": 31,
+   "tokens": 40207,
+   "warmup_seconds": 0.3147571128793061,
+   "seconds": [
+    0.3040460697375238,
+    0.2970213461667299,
+    0.2971581229940057,
+    0.2972481632605195,
+    0.2971957139670849
+   ],
+   "seconds_median": 0.2971957139670849,
+   "seconds_min": 0.2970213461667299,
+   "seconds_max": 0.3040460697375238,
+   "peak_allocated_gib": 6.714067459106445,
+   "peak_reserved_gib": 9.5546875,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    504,
+    504
+   ],
+   "patches_per_view": 1296,
+   "views": 62,
+   "tokens": 80414,
+   "warmup_seconds": 0.8667134740389884,
+   "seconds": [
+    0.8611957998946309,
+    0.8593003661371768,
+    0.8597015310078859,
+    0.8607100853696465,
+    0.8582613719627261
+   ],
+   "seconds_median": 0.8597015310078859,
+   "seconds_min": 0.8582613719627261,
+   "seconds_max": 0.8611957998946309,
+   "peak_allocated_gib": 9.37403392791748,
+   "peak_reserved_gib": 13.197265625,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    504,
+    504
+   ],
+   "patches_per_view": 1296,
+   "views": 124,
+   "tokens": 160828,
+   "warmup_seconds": 2.7987157609313726,
+   "seconds": [
+    2.7975411121733487,
+    2.791909944266081,
+    2.7945514041930437,
+    2.7942926390096545,
+    2.793569788802415
+   ],
+   "seconds_median": 2.7942926390096545,
+   "seconds_min": 2.791909944266081,
+   "seconds_max": 2.7975411121733487,
+   "peak_allocated_gib": 14.694307327270508,
+   "peak_reserved_gib": 20.994140625,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    504,
+    504
+   ],
+   "patches_per_view": 1296,
+   "views": 128,
+   "tokens": 166016,
+   "warmup_seconds": 3.013772299978882,
+   "seconds": [
+    3.010868125129491,
+    3.0069940742105246,
+    3.0071562309749424,
+    3.007596620824188,
+    3.0084694661200047
+   ],
+   "seconds_median": 3.007596620824188,
+   "seconds_min": 3.0069940742105246,
+   "seconds_max": 3.010868125129491,
+   "peak_allocated_gib": 15.047266006469727,
+   "peak_reserved_gib": 21.55859375,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    504,
+    504
+   ],
+   "patches_per_view": 1296,
+   "views": 248,
+   "tokens": 321656,
+   "warmup_seconds": 9.931924717966467,
+   "seconds": [
+    10.011995803099126,
+    9.931001019198447,
+    9.924964371137321,
+    9.92577689094469,
+    9.927756391931325
+   ],
+   "seconds_median": 9.927756391931325,
+   "seconds_min": 9.924964371137321,
+   "seconds_max": 10.011995803099126,
+   "peak_allocated_gib": 27.032384872436523,
+   "peak_reserved_gib": 36.48046875,
+   "all_finite": true
+  },
+  {
+   "repo": "depth-anything/DA3-LARGE-1.1",
+   "precision": "fp16",
+   "network_hw": [
+    504,
+    504
+   ],
+   "patches_per_view": 1296,
+   "views": 496,
+   "tokens": 643312,
+   "warmup_seconds": 37.25644602673128,
+   "seconds": [
+    37.260041213128716,
+    37.26156567875296
+   ],
+   "seconds_median": 37.26080344594084,
+   "seconds_min": 37.260041213128716,
+   "seconds_max": 37.26156567875296,
+   "peak_allocated_gib": 52.74017333984375,
+   "peak_reserved_gib": 72.10546875,
+   "all_finite": true
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "records": [
+  {
+   "side": "reference",
+   "repo": "depth-anything/DA3-GIANT-1.1",
+   "snapshot": "72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19",
+   "precision": "fp16",
+   "clip": "robot",
+   "frame_stride": 2,
+   "views": 87,
+   "network_hw": [
+    280,
+    504
+   ],
+   "input_size": 504,
+   "warmup": 2,
+   "repetitions": 7,
+   "seconds": [
+    1.468545800074935,
+    1.470824376679957,
+    1.4690341977402568,
+    1.4689915059134364,
+    1.4690048722550273,
+    1.4699018471874297,
+    1.4703361191786826
+   ],
+   "seconds_median": 1.4690341977402568,
+   "seconds_min": 1.468545800074935,
+   "seconds_max": 1.470824376679957,
+   "peak_allocated_gib": 12.83723258972168,
+   "peak_reserved_gib": 16.875,
+   "weights_allocated_gib": 5.1128411293029785,
+   "depth_sha256": "c308067944cc630a94f8309d3a721b9ac07d0527d05e5af7d953a1963e70358c",
+   "extrinsics_sha256": "d87637a58946ae2590429369a8cee9003b24eaa6e04508a16ae5cec461dbf9eb"
+  },
+  {
+   "side": "reference",
+   "repo": "depth-anything/DA3-GIANT-1.1",
+   "snapshot": "72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19",
+   "precision": "fp16",
+   "clip": "park",
+   "frame_stride": 1,
+   "views": 124,
+   "network_hw": [
+    504,
+    294
+   ],
+   "input_size": 504,
+   "warmup": 2,
+   "repetitions": 7,
+   "seconds": [
+    2.8501792829483747,
+    2.8513529133051634,
+    2.852001216262579,
+    2.850804127752781,
+    2.8507004347629845,
+    2.85163581604138,
+    2.851943487301469
+   ],
+   "seconds_median": 2.8513529133051634,
+   "seconds_min": 2.8501792829483747,
+   "seconds_max": 2.852001216262579,
+   "peak_allocated_gib": 15.98676872253418,
+   "peak_reserved_gib": 21.9453125,
+   "weights_allocated_gib": 5.1128411293029785,
+   "depth_sha256": "0b6ff45dddadefda974336cf7ef4910714c819ed9a655ec730de183d1b1d0baa",
+   "extrinsics_sha256": "4a684af9a47bdbdcd97ae7ac10b0042cb9096a2a40e166c7f8b822e1c01952c1"
+  }
+ ]
+}

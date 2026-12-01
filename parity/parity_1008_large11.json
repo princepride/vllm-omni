@@ -1,0 +1,469 @@
+{
+ "repo": "depth-anything/DA3-LARGE-1.1",
+ "snapshot": "0e109ae307c5982f319a67cf6f9f99ccdc0ec97c",
+ "input_size": 1008,
+ "load": {
+  "checkpoint_tensors": 637,
+  "loaded": 479,
+  "skipped": 158,
+  "served_parameters": 345439467
+ },
+ "reference_parameters": 410941767,
+ "vllm_omni_file": "$HOME/vo-worktrees/da3/vllm_omni/__init__.py",
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "clips": {
+  "robot": {
+   "frame_stride": 5,
+   "views": 35,
+   "source_hw": [
+    576,
+    1024
+   ],
+   "resize_steps": [
+    [
+     567,
+     1008
+    ],
+    [
+     574,
+     1008
+    ]
+   ],
+   "preprocessing_identical": true,
+   "port_vs_reference": {
+    "fp32": {
+     "depth": {
+      "max_abs": 0.0012888908386230469,
+      "mean_abs": 1.7147290584968845e-05,
+      "max_rel": 0.0011481175662651482,
+      "mean_rel": 1.8714084117858198e-05
+     },
+     "conf": {
+      "max_abs": 0.004373908042907715,
+      "mean_abs": 0.00015100532300023914,
+      "max_rel": 0.0033192248260756406,
+      "mean_rel": 7.231218590982183e-05
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": false,
+     "reference_view": {
+      "port": 7,
+      "reference": 7
+     }
+    },
+    "bf16": {
+     "depth": {
+      "max_abs": 0.0014008283615112305,
+      "mean_abs": 1.716392715390066e-05,
+      "max_rel": 0.0012274197295329783,
+      "mean_rel": 1.874127881812888e-05
+     },
+     "conf": {
+      "max_abs": 0.004476785659790039,
+      "mean_abs": 0.0001522545323690747,
+      "max_rel": 0.00249781205364774,
+      "mean_rel": 7.275850666990449e-05
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": false,
+     "reference_view": {
+      "port": 7,
+      "reference": 7
+     }
+    },
+    "fp16": {
+     "depth": {
+      "max_abs": 0.0013730525970458984,
+      "mean_abs": 1.7197295567505175e-05,
+      "max_rel": 0.001257778120426522,
+      "mean_rel": 1.8774667569433896e-05
+     },
+     "conf": {
+      "max_abs": 0.005260944366455078,
+      "mean_abs": 0.00015242079706080953,
+      "max_rel": 0.0028566375607372704,
+      "mean_rel": 7.289284372636482e-05
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": false,
+     "reference_view": {
+      "port": 7,
+      "reference": 7
+     }
+    }
+   },
+   "reference_api_default_equals_reference_bf16": true,
+   "port_fp16_repeat_identical": true,
+   "nonfinite_values_port_fp16": 0,
+   "drift_vs_fp32_free_reference_view": {
+    "reference_bf16": {
+     "depth_rel_l2": 0.0007643561960271148,
+     "depth": {
+      "max_abs": 0.18868482112884521,
+      "mean_abs": 0.0003845859672554419,
+      "max_rel": 0.18078235161895154,
+      "mean_rel": 0.0003965582008983064
+     },
+     "conf_rel_l2": 0.0026592141832935154,
+     "extrinsics_anchored_max_abs": 0.0005104709177629878,
+     "intrinsics_max_rel": 0.0013070569646561642,
+     "fx_max_rel": 0.001149406403621997,
+     "reference_view": [
+      7,
+      7
+     ]
+    },
+    "port_fp16": {
+     "depth_rel_l2": 9.352108484069624e-05,
+     "depth": {
+      "max_abs": 0.014443457126617432,
+      "mean_abs": 5.872764458423067e-05,
+      "max_rel": 0.015440271214336936,
+      "mean_rel": 6.164603933240273e-05
+     },
+     "conf_rel_l2": 0.0003372573369974669,
+     "extrinsics_anchored_max_abs": 0.00010742376732461589,
+     "intrinsics_max_rel": 0.0002967926123832099,
+     "fx_max_rel": 0.0001948110270316921,
+     "reference_view": [
+      7,
+      7
+     ]
+    }
+   },
+   "forced_fp32_equals_free_fp32": true,
+   "drift_vs_fp32_fixed_reference_view": {
+    "port_bf16": {
+     "depth_rel_l2": 0.0007642963942696564,
+     "depth": {
+      "max_abs": 0.18864083290100098,
+      "mean_abs": 0.00038458202906197875,
+      "max_rel": 0.18074024698656607,
+      "mean_rel": 0.0003965314228172024
+     },
+     "conf_rel_l2": 0.002659275550152172,
+     "extrinsics_anchored_max_abs": 0.0005104709177629878,
+     "intrinsics_max_rel": 0.0013070569646561642,
+     "fx_max_rel": 0.001149406403621997,
+     "reference_view": [
+      7,
+      7
+     ]
+    },
+    "port_fp16": {
+     "depth_rel_l2": 9.313165774611545e-05,
+     "depth": {
+      "max_abs": 0.014605522155761719,
+      "mean_abs": 5.837085668146208e-05,
+      "max_rel": 0.015338911087745108,
+      "mean_rel": 6.131353472127033e-05
+     },
+     "conf_rel_l2": 0.00033456706079889855,
+     "extrinsics_anchored_max_abs": 0.00010742376732461589,
+     "intrinsics_max_rel": 0.0002967926123832099,
+     "fx_max_rel": 0.0001948110270316921,
+     "reference_view": [
+      7,
+      7
+     ]
+    }
+   },
+   "focal_camera_decoder": {
+    "fp32": {
+     "fx_mean": 980.4492623465402,
+     "fy_mean": 1026.0818620954242,
+     "fy_over_fx_min": 1.041656540408463,
+     "fy_over_fx_mean": 1.046530819709752,
+     "fy_over_fx_max": 1.0506319123908876
+    },
+    "bf16": {
+     "fx_mean": 980.6405709402901,
+     "fy_mean": 1026.2459908621652,
+     "fy_over_fx_min": 1.0416747701579163,
+     "fy_over_fx_mean": 1.0464945865335598,
+     "fy_over_fx_max": 1.0506014043103833
+    },
+    "fp16": {
+     "fx_mean": 980.363494001116,
+     "fy_mean": 1025.9305385044643,
+     "fy_over_fx_min": 1.041612938801659,
+     "fy_over_fx_mean": 1.046467952694141,
+     "fy_over_fx_max": 1.0506117418262724
+    }
+   },
+   "focal_reference_ray_head_fp32": {
+    "fx_mean": 998.2144897460937,
+    "fy_mean": 990.5325334821429,
+    "fy_over_fx_min": 0.9894026890064321,
+    "fy_over_fx_mean": 0.9922911890159075,
+    "fy_over_fx_max": 1.0104564921129258
+   }
+  },
+  "park": {
+   "frame_stride": 4,
+   "views": 31,
+   "source_hw": [
+    832,
+    480
+   ],
+   "resize_steps": [
+    [
+     1008,
+     582
+    ],
+    [
+     1008,
+     588
+    ]
+   ],
+   "preprocessing_identical": true,
+   "port_vs_reference": {
+    "fp32": {
+     "depth": {
+      "max_abs": 0.010648727416992188,
+      "mean_abs": 7.908126062478461e-05,
+      "max_rel": 0.0038489581509256725,
+      "mean_rel": 5.940851695872268e-05
+     },
+     "conf": {
+      "max_abs": 0.02564239501953125,
+      "mean_abs": 0.00046053042026429717,
+      "max_rel": 0.007462059821268743,
+      "mean_rel": 9.608475535968765e-05
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": false,
+     "reference_view": {
+      "port": 20,
+      "reference": 20
+     }
+    },
+    "bf16": {
+     "depth": {
+      "max_abs": 0.01006174087524414,
+      "mean_abs": 7.920813677672665e-05,
+      "max_rel": 0.0036911258745671843,
+      "mean_rel": 5.942761166598525e-05
+     },
+     "conf": {
+      "max_abs": 0.028159141540527344,
+      "mean_abs": 0.00045750660339030196,
+      "max_rel": 0.00860110906676288,
+      "mean_rel": 9.567397533634914e-05
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": false,
+     "reference_view": {
+      "port": 20,
+      "reference": 20
+     }
+    },
+    "fp16": {
+     "depth": {
+      "max_abs": 0.00971841812133789,
+      "mean_abs": 7.901969031400512e-05,
+      "max_rel": 0.0038708048500890645,
+      "mean_rel": 5.937118704132532e-05
+     },
+     "conf": {
+      "max_abs": 0.023550033569335938,
+      "mean_abs": 0.00045825897847520154,
+      "max_rel": 0.0064722088285460696,
+      "mean_rel": 9.575986425368872e-05
+     },
+     "extrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "intrinsics": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+     },
+     "bit_identical": false,
+     "reference_view": {
+      "port": 20,
+      "reference": 20
+     }
+    }
+   },
+   "reference_api_default_equals_reference_bf16": true,
+   "port_fp16_repeat_identical": true,
+   "nonfinite_values_port_fp16": 0,
+   "drift_vs_fp32_free_reference_view": {
+    "reference_bf16": {
+     "depth_rel_l2": 0.0026041001937962232,
+     "depth": {
+      "max_abs": 0.2526419162750244,
+      "mean_abs": 0.0012962658112032994,
+      "max_rel": 0.12282150183283497,
+      "mean_rel": 0.0008714925483348878
+     },
+     "conf_rel_l2": 0.002501037814321285,
+     "extrinsics_anchored_max_abs": 0.0006041906453298947,
+     "intrinsics_max_rel": 0.0012592849002108387,
+     "fx_max_rel": 0.0012592849002108387,
+     "reference_view": [
+      20,
+      20
+     ]
+    },
+    "port_fp16": {
+     "depth_rel_l2": 0.00026206459982160217,
+     "depth": {
+      "max_abs": 0.03416907787322998,
+      "mean_abs": 0.00018366046644062502,
+      "max_rel": 0.02447818470422389,
+      "mean_rel": 0.00014652361457222524
+     },
+     "conf_rel_l2": 0.0006610903383862461,
+     "extrinsics_anchored_max_abs": 5.092077174387354e-05,
+     "intrinsics_max_rel": 0.00016559669354341777,
+     "fx_max_rel": 0.00016559669354341777,
+     "reference_view": [
+      20,
+      20
+     ]
+    }
+   },
+   "forced_fp32_equals_free_fp32": true,
+   "drift_vs_fp32_fixed_reference_view": {
+    "port_bf16": {
+     "depth_rel_l2": 0.0026035493896043446,
+     "depth": {
+      "max_abs": 0.2515847682952881,
+      "mean_abs": 0.001295899873987136,
+      "max_rel": 0.12227641933501247,
+      "mean_rel": 0.0008713465918161748
+     },
+     "conf_rel_l2": 0.0025018300056531685,
+     "extrinsics_anchored_max_abs": 0.0006041906453298947,
+     "intrinsics_max_rel": 0.0012592849002108387,
+     "fx_max_rel": 0.0012592849002108387,
+     "reference_view": [
+      20,
+      20
+     ]
+    },
+    "port_fp16": {
+     "depth_rel_l2": 0.0002626166641086987,
+     "depth": {
+      "max_abs": 0.03381001949310303,
+      "mean_abs": 0.0001832189754117496,
+      "max_rel": 0.024374984586703896,
+      "mean_rel": 0.00014452003994745616
+     },
+     "conf_rel_l2": 0.0006476994735012502,
+     "extrinsics_anchored_max_abs": 5.092077174387354e-05,
+     "intrinsics_max_rel": 0.00016559669354341777,
+     "fx_max_rel": 0.00016559669354341777,
+     "reference_view": [
+      20,
+      20
+     ]
+    }
+   },
+   "focal_camera_decoder": {
+    "fp32": {
+     "fx_mean": 668.5911609280494,
+     "fy_mean": 894.1255571919103,
+     "fy_over_fx_min": 1.328489546658562,
+     "fy_over_fx_mean": 1.337330399267048,
+     "fy_over_fx_max": 1.3431579435610372
+    },
+    "bf16": {
+     "fx_mean": 668.2555463237147,
+     "fy_mean": 894.1143838205645,
+     "fy_over_fx_min": 1.3282682463930744,
+     "fy_over_fx_mean": 1.3379851241763272,
+     "fy_over_fx_max": 1.3439018723043736
+    },
+    "fp16": {
+     "fx_mean": 668.6191603137601,
+     "fy_mean": 894.144293016003,
+     "fy_over_fx_min": 1.3284716508551047,
+     "fy_over_fx_mean": 1.337302435460003,
+     "fy_over_fx_max": 1.3431827749611314
+    }
+   },
+   "focal_reference_ray_head_fp32": {
+    "fx_mean": 702.5240891979587,
+    "fy_mean": 798.9423532793598,
+    "fy_over_fx_min": 1.1318375252410657,
+    "fy_over_fx_mean": 1.1372427215697227,
+    "fy_over_fx_max": 1.1734409400087205
+   }
+  }
+ }
+}
