@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "commit": "802e15e8176595bae31692f9cce9e86ebe10546c",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.22.2",
+  "vllm": "0.34.0",
+  "gpu": "NVIDIA B300 SXM6 AC, 595.112.07, 275040 MiB",
+  "checkpoint_snapshot": "/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d",
+  "cudnn_sdp_enabled_in_process": false
+ },
+ "boxes_default": {
+  "bodies": 211,
+  "production estimate (chunks of 64) vs single crops": {
+   "keypoints_3d_max_mm": 0.002905726432800293,
+   "camera_translation_max_mm": 0.003814697265625,
+   "keypoints_2d_max_px": 0.0018310546875,
+   "keypoints_3d_max_mm_per_forward": {
+    "crops 0-63": 0.0005960464477539062,
+    "crops 64-127": 0.0007450580596923828,
+    "crops 128-191": 0.00095367431640625,
+    "crops 192-210": 0.002905726432800293
+   }
+  },
+  "same request repeated": {
+   "keypoints_3d_max_mm": 0.0007152557373046875,
+   "camera_translation_max_mm": 0.003814697265625,
+   "keypoints_2d_max_px": 0.0006103515625
+  },
+  "chunks of 8 vs single crops": {
+   "keypoints_3d_max_mm": 0.003606081008911133,
+   "camera_translation_max_mm": 0.00476837158203125,
+   "keypoints_2d_max_px": 0.0025634765625
+  },
+  "chunks of 128 vs single crops": {
+   "keypoints_3d_max_mm": 0.0015050172805786133,
+   "camera_translation_max_mm": 0.00476837158203125,
+   "keypoints_2d_max_px": 0.0009765625
+  }
+ },
+ "masks_default": {
+  "bodies": 211,
+  "production estimate (chunks of 64) vs single crops": {
+   "keypoints_3d_max_mm": 0.019356608390808105,
+   "camera_translation_max_mm": 0.031232833862304688,
+   "keypoints_2d_max_px": 0.0133056640625,
+   "keypoints_3d_max_mm_per_forward": {
+    "crops 0-63": 0.005245208740234375,
+    "crops 64-127": 0.004433095455169678,
+    "crops 128-191": 0.019356608390808105,
+    "crops 192-210": 0.002637505531311035
+   }
+  },
+  "same request repeated": {
+   "keypoints_3d_max_mm": 0.0007245689630508423,
+   "camera_translation_max_mm": 0.003814697265625,
+   "keypoints_2d_max_px": 0.000732421875
+  },
+  "chunks of 8 vs single crops": {
+   "keypoints_3d_max_mm": 0.0023990869522094727,
+   "camera_translation_max_mm": 0.003814697265625,
+   "keypoints_2d_max_px": 0.0010986328125
+  },
+  "chunks of 128 vs single crops": {
+   "keypoints_3d_max_mm": 0.0038444995880126953,
+   "camera_translation_max_mm": 0.00476837158203125,
+   "keypoints_2d_max_px": 0.00201416015625
+  }
+ }
+}

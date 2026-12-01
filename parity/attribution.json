@@ -1,0 +1,344 @@
+{
+ "meta": {
+  "commit": "6fd05d9ee40ebe8c9f354967beecdb97d76271b8",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.22.2",
+  "vllm": "0.34.0",
+  "gpu": "NVIDIA B300 SXM6 AC, 595.112.07, 275040 MiB",
+  "checkpoint_snapshot": "/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d",
+  "cudnn_sdp_enabled_in_process": false
+ },
+ "boxes_default: production pipeline (BF16, default kernels) vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 0.0029206275939941406,
+   "mean": 9.59271752222438e-05,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.001953125,
+   "mean": 5.0681494504273865e-05,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.00476837158203125,
+   "mean": 0.0003963638255946444,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 4.947185516357422e-06,
+   "mean": 1.1317104933927598e-07,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 2.864748239517212e-06,
+   "mean": 1.0002485296352011e-07,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 1.0207295417785645e-06,
+   "mean": 1.3696180619525008e-07,
+   "unit": ""
+  },
+  "shape": {
+   "max": 3.933906555175781e-06,
+   "mean": 3.8476189546455766e-07,
+   "unit": ""
+  },
+  "scale": {
+   "max": 1.1324882507324219e-05,
+   "mean": 4.536304840034274e-07,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "boxes_default: network under vLLM's attention setting (BF16) vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 11.132955551147461,
+   "mean": 0.25519297834974286,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 6.528076171875,
+   "mean": 0.07484985589173974,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 16.80755615234375,
+   "mean": 0.5709051962288635,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 0.08387947082519531,
+   "mean": 0.000823210333016963,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 0.034005165100097656,
+   "mean": 0.00028117841189477185,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 0.024099379777908325,
+   "mean": 0.0005405701358185074,
+   "unit": ""
+  },
+  "shape": {
+   "max": 0.07621479034423828,
+   "mean": 0.001751563706525502,
+   "unit": ""
+  },
+  "scale": {
+   "max": 0.13651275634765625,
+   "mean": 0.002458252211203926,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "masks_default: production pipeline (BF16, default kernels) vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 0.01955777406692505,
+   "mean": 0.0007645327825045055,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.013427734375,
+   "mean": 0.0001977660967517561,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.030994415283203125,
+   "mean": 0.0010536715835568276,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 1.2516975402832031e-05,
+   "mean": 1.0743594672915262e-06,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 4.273653030395508e-05,
+   "mean": 8.706814866375946e-07,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 1.3217329978942871e-05,
+   "mean": 1.4876647308721878e-06,
+   "unit": ""
+  },
+  "shape": {
+   "max": 3.787875175476074e-05,
+   "mean": 4.206330472777051e-06,
+   "unit": ""
+  },
+  "scale": {
+   "max": 5.4642558097839355e-05,
+   "mean": 5.765488518171199e-06,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "masks_default: network under vLLM's attention setting (BF16) vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 11.180441826581955,
+   "mean": 0.23779311628568733,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 5.7061767578125,
+   "mean": 0.06277442859812371,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 14.818191528320312,
+   "mean": 0.5208995769986232,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 0.03323566913604736,
+   "mean": 0.0006595313016437053,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 0.02947896718978882,
+   "mean": 0.00027219196264483464,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 0.023873448371887207,
+   "mean": 0.0005328848623602686,
+   "unit": ""
+  },
+  "shape": {
+   "max": 0.07683342695236206,
+   "mean": 0.0017066352869449708,
+   "unit": ""
+  },
+  "scale": {
+   "max": 0.13438886404037476,
+   "mean": 0.0024349565528123214,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "backbone: Transformers DINOv3 vs reference torch.hub DINOv3 (BF16)": {
+  "pytorch_default_kernels": {
+   "crops": 211,
+   "feature_values": 276561920,
+   "differing_values": 0,
+   "max_abs_difference": 0.0
+  },
+  "vllm_process_setting": {
+   "crops": 211,
+   "feature_values": 276561920,
+   "differing_values": 0,
+   "max_abs_difference": 0.0
+  }
+ },
+ "boxes_default: pipeline with FP32 backbone vs BF16 reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 32.660797238349915,
+   "mean": 0.38002501064827404,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 12.41705322265625,
+   "mean": 0.12432016903432383,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 17.923831939697266,
+   "mean": 0.844632921296085,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 0.054173827171325684,
+   "mean": 0.0010709729399158928,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 0.039740800857543945,
+   "mean": 0.00040070845417796607,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 0.033608853816986084,
+   "mean": 0.0007565569931401335,
+   "unit": ""
+  },
+  "shape": {
+   "max": 0.09714999794960022,
+   "mean": 0.0026040207547659306,
+   "unit": ""
+  },
+  "scale": {
+   "max": 0.1844962239265442,
+   "mean": 0.0037081253305294992,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "masks_default: pipeline with FP32 backbone vs BF16 reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 12.065056711435318,
+   "mean": 0.3577914974488406,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 6.146240234375,
+   "mean": 0.09747551263952546,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 22.237777709960938,
+   "mean": 0.7934819798075003,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 0.04813823103904724,
+   "mean": 0.0010694095156799375,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 0.0393638014793396,
+   "mean": 0.00038730729032356633,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 0.03212270140647888,
+   "mean": 0.0007431675366269415,
+   "unit": ""
+  },
+  "shape": {
+   "max": 0.09975925087928772,
+   "mean": 0.0025590188616152073,
+   "unit": ""
+  },
+  "scale": {
+   "max": 0.1828661561012268,
+   "mean": 0.003626745656458929,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ }
+}

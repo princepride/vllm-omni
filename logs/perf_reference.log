@@ -1,0 +1,44 @@
+~/deploy/experiments/2026-12-01-sam3dbody-probe/sam-3d-body/sam_3d_body/models/heads/mhr_head.py:29: UserWarning: Momentum is not enabled
+  warnings.warn("Momentum is not enabled")
+~/deploy/experiments/2026-12-01-sam3dbody-probe/sam-3d-body/sam_3d_body/models/heads/mhr_head.py:33: UserWarning: Momentum is not enabled
+  warnings.warn("Momentum is not enabled")
+Using cache found in ~/deploy/experiments/2026-12-01-sam3dbody-probe/torch_home/hub/facebookresearch_dinov3_main
+Ignored kwargs: {'drop_path': 0.1}
+~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{
+ "end_to_end": {
+  "bodies": 211,
+  "forwards_per_repetition": 113,
+  "repetitions": 5,
+  "seconds_all_bodies_median": 26.64320042775944,
+  "seconds_all_bodies_min": 26.607886959798634,
+  "seconds_all_bodies_max": 28.919738589785993,
+  "ms_per_body_median": 126.27109207468928,
+  "ms_per_body_min": 126.10372966729211,
+  "ms_per_body_max": 137.06037246344073,
+  "ms_per_call_median": 238.27232606709003,
+  "ms_per_call_min": 190.74818911030889,
+  "ms_per_call_max": 599.707841873169
+ },
+ "network": {
+  "bodies": 211,
+  "forwards_per_repetition": 113,
+  "repetitions": 5,
+  "seconds_all_bodies_median": 15.456295902840793,
+  "seconds_all_bodies_min": 15.412436911836267,
+  "seconds_all_bodies_max": 15.485703453887254,
+  "ms_per_body_median": 73.25258721725494,
+  "ms_per_body_min": 73.04472470064582,
+  "ms_per_body_max": 73.391959497096,
+  "ms_per_call_median": 135.99572889506817,
+  "ms_per_call_min": 130.21575286984444,
+  "ms_per_call_max": 253.55835864320397
+ },
+ "memory_gib": {
+  "allocated_after_load": 3.2953128814697266,
+  "peak_allocated_end_to_end": 3.4543046951293945,
+  "allocated_before_network_runs_with_113_prepared_batches": 4.566011905670166,
+  "peak_allocated_network": 4.692392349243164
+ }
+}

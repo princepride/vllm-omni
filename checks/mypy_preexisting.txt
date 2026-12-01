@@ -1,0 +1,22 @@
+The six mypy-3.10 errors are on lines that this commit does not touch (git blame -s, HEAD = 6fd05d9ee); the hook itself is skipped in CI (.pre-commit-config.yaml: 'CI SKIPs it because --all-files is not clean yet').
+50b6216302 55)         return dict(self.default_attention_backends).get(capability_major)
+1a4a042a83 66)         metadata = _metadata_from_legacy_payload(outputs)
+aff0af9754 156)     is_audio_output = supports_audio_output(od_config.model_class_name)
+aff0af9754 179)         metrics=metrics,
+1a4a042a83 391)                 trajectory[target_key] = value
+1a4a042a83 401)             trajectory[key] = value
+
+Lines of these files changed by the commit:
+--- a/vllm_omni/diffusion/model_metadata.py
++++ b/vllm_omni/diffusion/model_metadata.py
+@@ -46,0 +47 @@ class DiffusionModelMetadata:
++    supports_video_bodies: bool = False
+@@ -89,0 +91 @@ _DIFFUSION_MODEL_METADATA: dict[str, DiffusionModelMetadata] = {
++    "Sam3DBodyPipeline": DiffusionModelMetadata(supports_video_bodies=True),
+--- a/vllm_omni/diffusion/output_formatter.py
++++ b/vllm_omni/diffusion/output_formatter.py
+@@ -95 +95,3 @@ def _metadata_from_legacy_payload(payload: dict[str, DiffusionPayloadValue]) ->
+-STRUCTURED_PAYLOAD_KEYS = frozenset({"actions", "trajectory", "segmentation", "video_segmentation", "video_depth"})
++STRUCTURED_PAYLOAD_KEYS = frozenset(
++    {"actions", "trajectory", "segmentation", "video_segmentation", "video_depth", "video_bodies"}
++)

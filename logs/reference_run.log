@@ -1,0 +1,13 @@
+~/deploy/experiments/2026-12-01-sam3dbody-probe/sam-3d-body/sam_3d_body/models/heads/mhr_head.py:29: UserWarning: Momentum is not enabled
+  warnings.warn("Momentum is not enabled")
+~/deploy/experiments/2026-12-01-sam3dbody-probe/sam-3d-body/sam_3d_body/models/heads/mhr_head.py:33: UserWarning: Momentum is not enabled
+  warnings.warn("Momentum is not enabled")
+Using cache found in ~/deploy/experiments/2026-12-01-sam3dbody-probe/torch_home/hub/facebookresearch_dinov3_main
+Ignored kwargs: {'drop_path': 0.1}
+~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+boxes_default {'pred_keypoints_3d': (211, 70, 3), 'id': (211,)}
+masks_default {'pred_keypoints_3d': (211, 70, 3), 'id': (211,)}
+masks_intrinsics {'pred_keypoints_3d': (211, 70, 3), 'id': (211,), 'pred_vertices': (211, 18439, 3)}
+boxes_single_intrinsics {'pred_keypoints_3d': (211, 70, 3), 'id': (211,)}
+still (2, 70, 3) faces (36874, 3)

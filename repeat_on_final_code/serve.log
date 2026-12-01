@@ -1,0 +1,245 @@
+W1201 22:33:04.007000 141793 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 22:33:04.008000 141793 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 22:33:04.009000 141793 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=141793) INFO 12-01 22:34:12 [serve.py:387] Detected diffusion model: /mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d
+(MainProcess pid=141793) INFO 12-01 22:34:12 [logo.py:52]        █     █     █▄   ▄█       ▄▀▀▀▀▄ █▄   ▄█ █▄    █ ▀█▀ 
+(MainProcess pid=141793) INFO 12-01 22:34:12 [logo.py:52]  ▄▄ ▄█ █     █     █ ▀▄▀ █  ▄▄▄  █    █ █ ▀▄▀ █ █ ▀▄  █  █  
+(MainProcess pid=141793) INFO 12-01 22:34:12 [logo.py:52]   █▄█▀ █     █     █     █       █    █ █     █ █   ▀▄█  █  
+(MainProcess pid=141793) INFO 12-01 22:34:12 [logo.py:52]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀        ▀▀▀▀  ▀     ▀ ▀     ▀ ▀▀▀ 
+(MainProcess pid=141793) INFO 12-01 22:34:12 [logo.py:52] 
+(APIServer pid=141793) INFO 12-01 22:34:12 [startup.py:38] vLLM server version 0.34.0, serving model /mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d
+(APIServer pid=141793) INFO 12-01 22:34:12 [startup.py:96] non-default args: {'model_tag': '/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d', 'host': '127.0.0.1', 'port': 8432, 'model': '/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d', 'served_model_name': ['sam-3d-body-dinov3']}
+(APIServer pid=141793) INFO 12-01 22:34:12 [omni_base.py:220] [AsyncOmni] Initializing with model /mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d
+(APIServer pid=141793) INFO 12-01 22:34:12 [omni_engine_base.py:207] [OmniEngine] Initializing with model /mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d
+(APIServer pid=141793) INFO 12-01 22:34:12 [config_factory.py:711] Resolved generic diffusion final_output_type='image' for model_class_name='Sam3DBodyPipeline'.
+(APIServer pid=141793) INFO 12-01 22:34:12 [omni_engine_base.py:388] [OmniEngine] Launching Orchestrator thread with 1 stages
+(APIServer pid=141793) INFO 12-01 22:34:13 [stage_utils.py:178] Stage 0 logical-to-physical device mapping: 0->1
+(APIServer pid=141793) INFO 12-01 22:34:14 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=141793) INFO 12-01 22:34:14 [diffusion_worker.py:600] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=141793) INFO 12-01 22:34:14 [diffusion_worker.py:617] Worker 0: Initialized device and distributed environment.
+(APIServer pid=141793) INFO 12-01 22:34:14 [parallel_state.py:759] Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+(APIServer pid=141793) INFO 12-01 22:34:14 [parallel_state.py:801] SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading pt checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading pt checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.37s/it]
+Loading pt checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.37s/it]
+
+(DiffusionWorker pid=141793) INFO 12-01 22:34:18 [diffusers_loader.py:1267] Loading weights took 1.60 seconds
+(DiffusionWorker pid=141793) INFO 12-01 22:34:20 [diffusion_model_runner.py:463] Model loading took 2.4489 GiB and 5.372517 seconds
+(DiffusionWorker pid=141793) INFO 12-01 22:34:20 [diffusion_model_runner.py:469] Model runner: Model loaded successfully.
+(DiffusionWorker pid=141793) INFO 12-01 22:34:40 [pipeline_sam3d_body.py:431] SAM 3D Body warm-up done for batches of 1 and 64 crops
+(DiffusionWorker pid=141793) INFO 12-01 22:34:40 [diffusion_model_runner.py:553] Model runner: Initialization complete.
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [diffusion_worker.py:860] Worker 0: Process-scoped GPU memory after model loading: 9.91 GiB.
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [manager.py:233] Initializing LoRAManager: device=cuda:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [diffusion_worker.py:545] Worker 0: Initialization complete.
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [uniproc_executor.py:76] Diffusion worker initialized in-process (uniproc executor)
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [diffusion_engine.py:531] [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [diffusion_engine.py:2072] Skipping dummy warmup run (num_frames=0)
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [inline_stage_diffusion_client.py:83] [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [stage_runtime.py:1484] [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [orchestrator.py:663] [Orchestrator] Starting event loop
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [omni_engine_base.py:421] [OmniEngine] Orchestrator ready with 1 stages
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [orchestrator.py:1787] [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [omni_base.py:241] [AsyncOmni] AsyncOmniEngine initialized in 28.69 seconds
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [omni_base.py:259] [AsyncOmni] Initialized with 1 stages for model /mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [api_server.py:1107] Detected diffusion mode (1 diffusion stage(s))
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [api_server.py:1113] Supported tasks: {'x2i'}
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [serving.py:109] Robot OpenPI serving disabled for model sam-3d-body-dinov3
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [api_server.py:1231] Pure diffusion API server initialized for model: sam-3d-body-dinov3
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [api_server.py:582] Starting vLLM API server without a frontend LLM configuration on http://127.0.0.1:8432
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:188] Available routes are:
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /openapi.json, Methods: HEAD, GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /docs, Methods: HEAD, GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /redoc, Methods: HEAD, GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /load, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /version, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /metrics, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /ping, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /ping, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /invocations, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/audio/speech, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/audio/speech/batch, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/audio/generate, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/audio/voices, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/audio/voices, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/audio/voices/{name}, Methods: DELETE
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/realtime/sessions, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /health, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/models, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/images/generations, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/images/edits, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/images/segmentations, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos/segmentations, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos/depth, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos/bodies, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos/sync, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos/{video_id}, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos/{video_id}, Methods: DELETE
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/videos/{video_id}/content, Methods: GET
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/omni/sleep, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/omni/wakeup, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:197] Route: /v1/run, Methods: POST
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:208] Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:208] Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:208] Route: /v1/realtime/video, Endpoint: streaming_video_output
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:208] Route: /v1/realtime, Endpoint: realtime_websocket
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:208] Route: /v1/duplex, Endpoint: duplex_websocket
+(DiffusionWorker pid=141793) INFO 12-01 22:34:41 [launcher.py:208] Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [141793]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57180 - "GET /health HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:34:46 [stats.py:1058] [OmniTiming] req=vid_bodies-9b08964845f1fe12-aac49113 total=2.90s engine=2.90s stages=[0:2.93s]
+INFO:     127.0.0.1:57194 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:34:48 [stats.py:1058] [OmniTiming] req=vid_bodies-beda9a5ed434766b-8eb69ac4 total=1.67s engine=1.67s stages=[0:1.70s]
+INFO:     127.0.0.1:57196 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:34:50 [stats.py:1058] [OmniTiming] req=vid_bodies-9604fb220d861f72-9c2ed7d1 total=1.73s engine=1.73s stages=[0:1.75s]
+INFO:     127.0.0.1:57200 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:34:52 [stats.py:1058] [OmniTiming] req=vid_bodies-aee98d59e6925d10-84396351 total=1.71s engine=1.71s stages=[0:1.74s]
+INFO:     127.0.0.1:47360 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:34:54 [stats.py:1058] [OmniTiming] req=vid_bodies-9bc6c61504bccfe4-bd820159 total=1.67s engine=1.67s stages=[0:1.70s]
+INFO:     127.0.0.1:47372 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:34:56 [stats.py:1058] [OmniTiming] req=vid_bodies-bdf04612f0e70b58-835d426e total=1.79s engine=1.79s stages=[0:1.82s]
+INFO:     127.0.0.1:47374 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:34:57 [stats.py:1058] [OmniTiming] req=vid_bodies-aa0b7d614f37799c-90c28ff5 total=0.19s engine=0.19s stages=[0:0.19s]
+INFO:     127.0.0.1:47382 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:34:59 [stats.py:1058] [OmniTiming] req=vid_bodies-a5dbbf1c1db6feca-b0beb3d1 total=1.67s engine=1.67s stages=[0:1.70s]
+INFO:     127.0.0.1:47398 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:01 [stats.py:1058] [OmniTiming] req=vid_bodies-a8cf08c3382a84fb-8c8923ca total=1.71s engine=1.71s stages=[0:1.75s]
+INFO:     127.0.0.1:47402 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:03 [stats.py:1058] [OmniTiming] req=vid_bodies-94613ddf85a3ba89-adc3556c total=1.73s engine=1.73s stages=[0:1.76s]
+INFO:     127.0.0.1:48678 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:04 [stats.py:1058] [OmniTiming] req=vid_bodies-9de2f1cfb538589f-882d76bc total=1.65s engine=1.65s stages=[0:1.68s]
+INFO:     127.0.0.1:48694 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:06 [stats.py:1058] [OmniTiming] req=vid_bodies-b4198c17894ca652-a10cc5e6 total=1.77s engine=1.77s stages=[0:1.80s]
+INFO:     127.0.0.1:48708 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:07 [stats.py:1058] [OmniTiming] req=vid_bodies-b8f88b54aaa4ffd0-926e4544 total=0.11s engine=0.11s stages=[0:0.10s]
+INFO:     127.0.0.1:48722 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:09 [stats.py:1058] [OmniTiming] req=vid_bodies-adbfebb915ab4155-a95d9412 total=1.66s engine=1.66s stages=[0:1.69s]
+INFO:     127.0.0.1:48732 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:11 [stats.py:1058] [OmniTiming] req=vid_bodies-8b87973513547aee-a8cae79b total=1.71s engine=1.71s stages=[0:1.75s]
+INFO:     127.0.0.1:43050 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:13 [stats.py:1058] [OmniTiming] req=vid_bodies-b740864d75e7e695-af6dd8d5 total=1.71s engine=1.71s stages=[0:1.75s]
+INFO:     127.0.0.1:43060 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:15 [stats.py:1058] [OmniTiming] req=vid_bodies-b9ce9a29fd484d22-ae476ed3 total=1.67s engine=1.67s stages=[0:1.70s]
+INFO:     127.0.0.1:43062 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:17 [stats.py:1058] [OmniTiming] req=vid_bodies-8db021f759189ac8-8538f9a9 total=1.78s engine=1.78s stages=[0:1.81s]
+INFO:     127.0.0.1:43068 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:18 [stats.py:1058] [OmniTiming] req=vid_bodies-82059eded958e74c-8334b82c total=0.11s engine=0.11s stages=[0:0.11s]
+INFO:     127.0.0.1:43070 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:19 [stats.py:1058] [OmniTiming] req=vid_bodies-9403e974d311e2fc-afaf92fc total=1.68s engine=1.68s stages=[0:1.71s]
+INFO:     127.0.0.1:43084 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:21 [stats.py:1058] [OmniTiming] req=vid_bodies-bab2f6887fa53cab-a17ed43d total=1.73s engine=1.73s stages=[0:1.76s]
+INFO:     127.0.0.1:36050 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:23 [stats.py:1058] [OmniTiming] req=vid_bodies-bf630733c12aea7b-b15689b6 total=1.71s engine=1.71s stages=[0:1.75s]
+INFO:     127.0.0.1:36054 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:25 [stats.py:1058] [OmniTiming] req=vid_bodies-a4bbd9f9f4cc25e8-affeb6f2 total=1.68s engine=1.68s stages=[0:1.71s]
+INFO:     127.0.0.1:36058 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:27 [stats.py:1058] [OmniTiming] req=vid_bodies-97f63f8251ade964-bff27852 total=1.77s engine=1.77s stages=[0:1.81s]
+INFO:     127.0.0.1:36062 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:28 [stats.py:1058] [OmniTiming] req=vid_bodies-b70c586da4bd1bad-8569debd total=0.10s engine=0.10s stages=[0:0.10s]
+INFO:     127.0.0.1:36076 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:30 [stats.py:1058] [OmniTiming] req=vid_bodies-aac0cc08bf1843f7-a64d5153 total=1.65s engine=1.65s stages=[0:1.69s]
+INFO:     127.0.0.1:36080 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:32 [stats.py:1058] [OmniTiming] req=vid_bodies-bc295f6e552e569c-bba0c1bc total=1.71s engine=1.71s stages=[0:1.74s]
+INFO:     127.0.0.1:38554 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:34 [stats.py:1058] [OmniTiming] req=vid_bodies-b58312cec43e1d21-9e76fb73 total=1.73s engine=1.73s stages=[0:1.75s]
+INFO:     127.0.0.1:38556 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:36 [stats.py:1058] [OmniTiming] req=vid_bodies-b102621117aae4ff-9d39c81d total=1.66s engine=1.66s stages=[0:1.69s]
+INFO:     127.0.0.1:38558 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:38 [stats.py:1058] [OmniTiming] req=vid_bodies-953875034872761e-8f153a30 total=1.78s engine=1.78s stages=[0:1.82s]
+INFO:     127.0.0.1:38562 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:38 [stats.py:1058] [OmniTiming] req=vid_bodies-8cc2ff5a17fe4161-a2a10a34 total=0.10s engine=0.10s stages=[0:0.10s]
+INFO:     127.0.0.1:38570 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:40 [stats.py:1058] [OmniTiming] req=vid_bodies-97ce46cad308255e-8e9b88bc total=1.74s engine=1.74s stages=[0:1.77s]
+INFO:     127.0.0.1:38580 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:42 [stats.py:1058] [OmniTiming] req=vid_bodies-8edd4a4bbc76219d-84eb3c19 total=3.53s engine=3.53s stages=[0:1.92s]
+INFO:     127.0.0.1:38588 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:44 [stats.py:1058] [OmniTiming] req=vid_bodies-8d43e57200ad0d9f-bdad5066 total=1.81s engine=1.81s stages=[0:1.84s]
+INFO:     127.0.0.1:41546 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:46 [stats.py:1058] [OmniTiming] req=vid_bodies-84eb63f7e6db479d-98234d4e total=3.50s engine=3.50s stages=[0:1.80s]
+INFO:     127.0.0.1:41534 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:48 [stats.py:1058] [OmniTiming] req=vid_bodies-9f090bb940e0e6ca-afb89ecb total=1.81s engine=1.81s stages=[0:1.84s]
+INFO:     127.0.0.1:41550 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [stats.py:1058] [OmniTiming] req=vid_bodies-83f3dad412962900-981c1392 total=3.58s engine=3.58s stages=[0:1.87s]
+INFO:     127.0.0.1:41552 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40368 - "POST /v1/videos/bodies HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] Diffusion request vid_bodies-bf3be30f388f3a41-bcee853b failed: SAM 3D Body frame_index 124 is outside the 124-frame video
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] Traceback (most recent call last):
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 168, in _dispatch_request
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     async for results in self._engine.step_streaming(request):
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 580, in step_streaming
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     formatted_outputs = self.postprocess_output(request, output)
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 645, in postprocess_output
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     raise client_error_from_metadata(
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] vllm_omni.errors.OmniClientError: SAM 3D Body frame_index 124 is outside the 124-frame video
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [async_omni_base.py:350] [AsyncOmni] Orchestrator error for req=vid_bodies-bf3be30f388f3a41-bcee853b stage-0: SAM 3D Body frame_index 124 is outside the 124-frame video
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [orchestrator.py:953] [Orchestrator] Aborted request(s) ['vid_bodies-bf3be30f388f3a41-bcee853b']
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) vid_bodies-bf3be30f388f3a41-bcee853b
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [async_omni.py:594] [AsyncOmni] Request vid_bodies-bf3be30f388f3a41-bcee853b failed (input error): SAM 3D Body frame_index 124 is outside the 124-frame video
+INFO:     127.0.0.1:40376 - "POST /v1/videos/bodies HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] Diffusion request vid_bodies-91e0c6b8bf2e93f1-925bea21 failed: SAM 3D Body frame 0: mask size [2, 2] does not match the 480x832 video (expected [832, 480])
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] Traceback (most recent call last):
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 168, in _dispatch_request
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     async for results in self._engine.step_streaming(request):
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 580, in step_streaming
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     formatted_outputs = self.postprocess_output(request, output)
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 645, in postprocess_output
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     raise client_error_from_metadata(
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] vllm_omni.errors.OmniClientError: SAM 3D Body frame 0: mask size [2, 2] does not match the 480x832 video (expected [832, 480])
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [async_omni_base.py:350] [AsyncOmni] Orchestrator error for req=vid_bodies-91e0c6b8bf2e93f1-925bea21 stage-0: SAM 3D Body frame 0: mask size [2, 2] does not match the 480x832 video (expected [832, 480])
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [orchestrator.py:953] [Orchestrator] Aborted request(s) ['vid_bodies-91e0c6b8bf2e93f1-925bea21']
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) vid_bodies-91e0c6b8bf2e93f1-925bea21
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [async_omni.py:594] [AsyncOmni] Request vid_bodies-91e0c6b8bf2e93f1-925bea21 failed (input error): SAM 3D Body frame 0: mask size [2, 2] does not match the 480x832 video (expected [832, 480])
+INFO:     127.0.0.1:40384 - "POST /v1/videos/bodies HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] Diffusion request vid_bodies-b1dac4eab84f99b2-b0879af5 failed: SAM 3D Body input has no video stream
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] Traceback (most recent call last):
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 168, in _dispatch_request
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     async for results in self._engine.step_streaming(request):
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 580, in step_streaming
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     formatted_outputs = self.postprocess_output(request, output)
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 645, in postprocess_output
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193]     raise client_error_from_metadata(
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [inline_stage_diffusion_client.py:193] vllm_omni.errors.OmniClientError: SAM 3D Body input has no video stream
+(DiffusionWorker pid=141793) ERROR 12-01 22:35:50 [async_omni_base.py:350] [AsyncOmni] Orchestrator error for req=vid_bodies-b1dac4eab84f99b2-b0879af5 stage-0: SAM 3D Body input has no video stream
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [orchestrator.py:953] [Orchestrator] Aborted request(s) ['vid_bodies-b1dac4eab84f99b2-b0879af5']
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) vid_bodies-b1dac4eab84f99b2-b0879af5
+(DiffusionWorker pid=141793) INFO 12-01 22:35:50 [async_omni.py:594] [AsyncOmni] Request vid_bodies-b1dac4eab84f99b2-b0879af5 failed (input error): SAM 3D Body input has no video stream
+INFO:     127.0.0.1:40388 - "POST /v1/videos/bodies HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:40398 - "POST /v1/videos/bodies HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:40406 - "POST /v1/videos/bodies HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:40410 - "POST /v1/videos/bodies HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:40420 - "POST /v1/videos/bodies HTTP/1.1" 400 Bad Request
+(DiffusionWorker pid=141793) INFO 12-01 22:35:51 [stats.py:1058] [OmniTiming] req=vid_bodies-9d11e28ffda6b389-b13bf36e total=0.12s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:40426 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [launcher.py:256] [shutdown] API server: shutdown triggered
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0.0s
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [omni_base.py:796] [AsyncOmni] Shutting down
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [omni_engine_base.py:1010] [OmniEngine] Shutting down Orchestrator
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [orchestrator.py:860] [Orchestrator] Received shutdown signal
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [orchestrator.py:4265] [Orchestrator] Shutting down all 1 client(s)
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [stage_pool.py:2362] [StagePool] Stage 0 replica 0 shut down
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [launcher.py:278] [shutdown] API server: engine client stopped
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+(DiffusionWorker pid=141793) INFO 12-01 22:35:57 [omni_base.py:796] [AsyncOmni] Shutting down

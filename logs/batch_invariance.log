@@ -1,0 +1,64 @@
+W1201 21:53:09.157000 97491 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 21:53:09.157000 97491 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 21:53:09.158000 97491 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+boxes_default {
+ "bodies": 211,
+ "production estimate (chunks of 64) vs single crops": {
+  "keypoints_3d_max_mm": 0.0027865171432495117,
+  "camera_translation_max_mm": 0.0057220458984375,
+  "keypoints_2d_max_px": 0.0018310546875,
+  "keypoints_3d_max_mm_per_forward": {
+   "crops 0-63": 0.0007934868335723877,
+   "crops 64-127": 0.0007450580596923828,
+   "crops 128-191": 0.0011622905731201172,
+   "crops 192-210": 0.0027865171432495117
+  }
+ },
+ "same request repeated": {
+  "keypoints_3d_max_mm": 0.0008791685104370117,
+  "camera_translation_max_mm": 0.00476837158203125,
+  "keypoints_2d_max_px": 0.000732421875
+ },
+ "chunks of 8 vs single crops": {
+  "keypoints_3d_max_mm": 0.003516674041748047,
+  "camera_translation_max_mm": 0.0054836273193359375,
+  "keypoints_2d_max_px": 0.0028076171875
+ },
+ "chunks of 128 vs single crops": {
+  "keypoints_3d_max_mm": 0.001389533281326294,
+  "camera_translation_max_mm": 0.0057220458984375,
+  "keypoints_2d_max_px": 0.0009765625
+ }
+}
+masks_default {
+ "bodies": 211,
+ "production estimate (chunks of 64) vs single crops": {
+  "keypoints_3d_max_mm": 0.01934915781021118,
+  "camera_translation_max_mm": 0.031232833862304688,
+  "keypoints_2d_max_px": 0.01318359375,
+  "keypoints_3d_max_mm_per_forward": {
+   "crops 0-63": 0.00521540641784668,
+   "crops 64-127": 0.004291534423828125,
+   "crops 128-191": 0.01934915781021118,
+   "crops 192-210": 0.00216066837310791
+  }
+ },
+ "same request repeated": {
+  "keypoints_3d_max_mm": 0.0007525086402893066,
+  "camera_translation_max_mm": 0.00286102294921875,
+  "keypoints_2d_max_px": 0.0008544921875
+ },
+ "chunks of 8 vs single crops": {
+  "keypoints_3d_max_mm": 0.0022649765014648438,
+  "camera_translation_max_mm": 0.00286102294921875,
+  "keypoints_2d_max_px": 0.0009765625
+ },
+ "chunks of 128 vs single crops": {
+  "keypoints_3d_max_mm": 0.003337860107421875,
+  "camera_translation_max_mm": 0.004291534423828125,
+  "keypoints_2d_max_px": 0.0015869140625
+ }
+}

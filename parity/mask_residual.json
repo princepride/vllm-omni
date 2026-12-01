@@ -1,0 +1,832 @@
+{
+ "meta": {
+  "commit": "6fd05d9ee40ebe8c9f354967beecdb97d76271b8",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.22.2",
+  "vllm": "0.34.0",
+  "gpu": "NVIDIA B300 SXM6 AC, 595.112.07, 275040 MiB",
+  "checkpoint_snapshot": "/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d",
+  "cudnn_sdp_enabled_in_process": false
+ },
+ "layers": [
+  "0:Conv2d",
+  "1:LayerNorm2d",
+  "2:GELU",
+  "3:Conv2d",
+  "4:LayerNorm2d",
+  "5:GELU",
+  "6:Conv2d",
+  "7:LayerNorm2d",
+  "8:GELU",
+  "9:Conv2d",
+  "10:LayerNorm2d",
+  "11:GELU",
+  "12:Conv2d"
+ ],
+ "cudnn_enabled": {
+  "batch 8 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 10.868308067321777
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 11.562846183776855
+   },
+   "11:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.019550323486328
+   },
+   "12:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 276561920,
+    "reference_abs_max": 0.2621726095676422
+   }
+  },
+  "batch 19 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 10.868308067321777
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 11.562846183776855
+   },
+   "11:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.019550323486328
+   },
+   "12:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 276561920,
+    "reference_abs_max": 0.2621726095676422
+   }
+  },
+  "batch 60 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0005050897598266602,
+    "differing_values": 47185282,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0011789798736572266,
+    "differing_values": 47185667,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0012876391410827637,
+    "differing_values": 47185280,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0013561248779296875,
+    "differing_values": 47185638,
+    "values": 55312384,
+    "reference_abs_max": 10.868308067321777
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0020383596420288086,
+    "differing_values": 47185635,
+    "values": 55312384,
+    "reference_abs_max": 11.562846183776855
+   },
+   "11:GELU": {
+    "max_abs": 0.001845717430114746,
+    "differing_values": 46752041,
+    "values": 55312384,
+    "reference_abs_max": 2.019550323486328
+   },
+   "12:Conv2d": {
+    "max_abs": 8.99285078048706e-05,
+    "differing_values": 235912416,
+    "values": 276561920,
+    "reference_abs_max": 0.2621726095676422
+   }
+  },
+  "batch 64 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0005050897598266602,
+    "differing_values": 50330988,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0011789798736572266,
+    "differing_values": 50331385,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0012876391410827637,
+    "differing_values": 50330982,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0013561248779296875,
+    "differing_values": 50331351,
+    "values": 55312384,
+    "reference_abs_max": 10.868308067321777
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0020383596420288086,
+    "differing_values": 50331344,
+    "values": 55312384,
+    "reference_abs_max": 11.562846183776855
+   },
+   "11:GELU": {
+    "max_abs": 0.001845717430114746,
+    "differing_values": 49870474,
+    "values": 55312384,
+    "reference_abs_max": 2.019550323486328
+   },
+   "12:Conv2d": {
+    "max_abs": 8.99285078048706e-05,
+    "differing_values": 251640356,
+    "values": 276561920,
+    "reference_abs_max": 0.2621726095676422
+   }
+  },
+  "batch 128 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 10.868308067321777
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 11.562846183776855
+   },
+   "11:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.019550323486328
+   },
+   "12:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 276561920,
+    "reference_abs_max": 0.2621726095676422
+   }
+  }
+ },
+ "cudnn_disabled": {
+  "batch 8 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 10.867534637451172
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 11.562407493591309
+   },
+   "11:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.019886016845703
+   },
+   "12:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 276561920,
+    "reference_abs_max": 0.26218822598457336
+   }
+  },
+  "batch 19 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 10.867534637451172
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 11.562407493591309
+   },
+   "11:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.019886016845703
+   },
+   "12:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 276561920,
+    "reference_abs_max": 0.26218822598457336
+   }
+  },
+  "batch 60 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 10.867534637451172
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 11.562407493591309
+   },
+   "11:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.019886016845703
+   },
+   "12:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 276561920,
+    "reference_abs_max": 0.26218822598457336
+   }
+  },
+  "batch 64 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 10.867534637451172
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 11.562407493591309
+   },
+   "11:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.019886016845703
+   },
+   "12:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 276561920,
+    "reference_abs_max": 0.26218822598457336
+   }
+  },
+  "batch 128 vs 1": {
+   "0:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 0.8855136632919312
+   },
+   "1:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.8001186847686768
+   },
+   "2:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.7354567050933838
+   },
+   "3:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.259966254234314
+   },
+   "4:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.8386526107788086
+   },
+   "5:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.4720988273620605
+   },
+   "6:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 1.5161495208740234
+   },
+   "7:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.5692665576934814
+   },
+   "8:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 3.154963493347168
+   },
+   "9:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 10.867534637451172
+   },
+   "10:LayerNorm2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 11.562407493591309
+   },
+   "11:GELU": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 55312384,
+    "reference_abs_max": 2.019886016845703
+   },
+   "12:Conv2d": {
+    "max_abs": 0.0,
+    "differing_values": 0,
+    "values": 276561920,
+    "reference_abs_max": 0.26218822598457336
+   }
+  }
+ },
+ "cudnn single vs native single, final layer max abs": 6.972998380661011e-05
+}

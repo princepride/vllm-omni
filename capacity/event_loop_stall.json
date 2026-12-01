@@ -1,0 +1,131 @@
+[
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 6.871953964233398,
+  "kb_per_instance": 1.75922021484375,
+  "seconds": 0.2610707953572273,
+  "longest_loop_stall_s": 0.09236433019861578,
+  "repetition": 0
+ },
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 6.871953964233398,
+  "kb_per_instance": 1.75922021484375,
+  "seconds": 0.2570240739732981,
+  "longest_loop_stall_s": 0.08299769589677453,
+  "repetition": 1
+ },
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 6.871953964233398,
+  "kb_per_instance": 1.75922021484375,
+  "seconds": 0.24561438569799066,
+  "longest_loop_stall_s": 0.07717560173943638,
+  "repetition": 2
+ },
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 16.919498443603516,
+  "kb_per_instance": 4.3313916015625,
+  "seconds": 0.630930608138442,
+  "longest_loop_stall_s": 0.2019211001507938,
+  "repetition": 0
+ },
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 16.919498443603516,
+  "kb_per_instance": 4.3313916015625,
+  "seconds": 0.6277360310778022,
+  "longest_loop_stall_s": 0.20053740812465548,
+  "repetition": 1
+ },
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 16.919498443603516,
+  "kb_per_instance": 4.3313916015625,
+  "seconds": 1.1510230666026473,
+  "longest_loop_stall_s": 0.5345129309035838,
+  "repetition": 2
+ },
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 36.07119941711426,
+  "kb_per_instance": 9.23422705078125,
+  "seconds": 1.3264984828419983,
+  "longest_loop_stall_s": 0.4291401867568493,
+  "repetition": 0
+ },
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 36.07119941711426,
+  "kb_per_instance": 9.23422705078125,
+  "seconds": 1.3156452188268304,
+  "longest_loop_stall_s": 0.4277169391326606,
+  "repetition": 1
+ },
+ {
+  "step": "decode+validate frames",
+  "instances": 4096,
+  "json_mib": 36.07119941711426,
+  "kb_per_instance": 9.23422705078125,
+  "seconds": 1.314917340874672,
+  "longest_loop_stall_s": 0.42217283498495817,
+  "repetition": 2
+ },
+ {
+  "step": "render response",
+  "bodies": 211,
+  "response_mib": 1.5518856048583984,
+  "seconds": 0.10908800922334194,
+  "longest_loop_stall_s": 0.014067861605435609,
+  "repetition": 0
+ },
+ {
+  "step": "render response",
+  "bodies": 211,
+  "response_mib": 1.5518856048583984,
+  "seconds": 0.10608777310699224,
+  "longest_loop_stall_s": 0.01352705981582403,
+  "repetition": 1
+ },
+ {
+  "step": "render response",
+  "bodies": 211,
+  "response_mib": 1.5518856048583984,
+  "seconds": 0.1271343920379877,
+  "longest_loop_stall_s": 0.04779691331088543,
+  "repetition": 2
+ },
+ {
+  "step": "render response",
+  "bodies": 4096,
+  "response_mib": 30.089150428771973,
+  "seconds": 3.5419193860143423,
+  "longest_loop_stall_s": 0.6253824079222977,
+  "repetition": 0
+ },
+ {
+  "step": "render response",
+  "bodies": 4096,
+  "response_mib": 30.089150428771973,
+  "seconds": 3.4891082448884845,
+  "longest_loop_stall_s": 0.6122375017777085,
+  "repetition": 1
+ },
+ {
+  "step": "render response",
+  "bodies": 4096,
+  "response_mib": 30.089150428771973,
+  "seconds": 3.6343235038220882,
+  "longest_loop_stall_s": 0.7328772599622607,
+  "repetition": 2
+ }
+]

@@ -1,0 +1,121 @@
+{
+ "focal length": {
+  "bodies": 211,
+  "focal_default_px": 960.5332,
+  "focal_estimated_px": 629.4394,
+  "focal_ratio": 1.5260137830583849,
+  "distance_ratio_over_focal_ratio": {
+   "mean": 0.9774940795655939,
+   "min": 0.9329669975412646,
+   "max": 0.98633756483748
+  },
+  "root_relative_body_keypoints_mean_distance_mm": {
+   "mean": 32.386338087202446,
+   "median": 31.718164097240987,
+   "max": 124.59630413465976
+  },
+  "body_keypoints_2d_mean_distance_px": {
+   "mean": 1.9779799952049304,
+   "median": 0.4809383147681791,
+   "max": 64.71363006456637
+  }
+ },
+ "frame-to-frame jitter of the hip midpoint": {
+  "masks_intrinsics": {
+   "id 0": {
+    "triples": 111,
+    "deviation_mm_median": 18.46555833735045,
+    "deviation_mm_p95": 78.34966423683024,
+    "deviation_mm_max": 481.9172763890439,
+    "along_z_mm_median": 16.629100750000127,
+    "distance_m_min": 0.7479877484999999,
+    "distance_m_max": 6.1661745045,
+    "box inside the frame": {
+     "triples": 80,
+     "deviation_mm_median": 19.978687959743816,
+     "deviation_mm_p95": 77.85296424543367,
+     "deviation_mm_max": 101.89015386427224,
+     "worst_frame": 3
+    },
+    "box touching the frame border": {
+     "triples": 31,
+     "deviation_mm_median": 16.49162202459154,
+     "deviation_mm_p95": 57.75087215988711,
+     "deviation_mm_max": 481.9172763890439,
+     "worst_frame": 111
+    }
+   },
+   "id 1": {
+    "triples": 96,
+    "deviation_mm_median": 8.492002530943548,
+    "deviation_mm_p95": 32.172259663484404,
+    "deviation_mm_max": 1198.1188654077932,
+    "along_z_mm_median": 6.335234875000761,
+    "distance_m_min": 1.414305281,
+    "distance_m_max": 5.6134378924999995,
+    "box inside the frame": {
+     "triples": 59,
+     "deviation_mm_median": 7.219759105369669,
+     "deviation_mm_p95": 23.725624070378913,
+     "deviation_mm_max": 29.82586519863113,
+     "worst_frame": 31
+    },
+    "box touching the frame border": {
+     "triples": 37,
+     "deviation_mm_median": 9.029582390987263,
+     "deviation_mm_p95": 88.00224531577527,
+     "deviation_mm_max": 1198.1188654077932,
+     "worst_frame": 95
+    }
+   }
+  },
+  "boxes_single_intrinsics": {
+   "id 0": {
+    "triples": 111,
+    "deviation_mm_median": 19.429467362245127,
+    "deviation_mm_p95": 85.03856264150312,
+    "deviation_mm_max": 366.4745615237223,
+    "along_z_mm_median": 15.259621999999862,
+    "distance_m_min": 0.7484495830000001,
+    "distance_m_max": 6.1462139385,
+    "box inside the frame": {
+     "triples": 80,
+     "deviation_mm_median": 19.791777313512032,
+     "deviation_mm_p95": 83.758570615143,
+     "deviation_mm_max": 100.41280895897572,
+     "worst_frame": 3
+    },
+    "box touching the frame border": {
+     "triples": 31,
+     "deviation_mm_median": 18.598634148730287,
+     "deviation_mm_p95": 73.96849459517522,
+     "deviation_mm_max": 366.4745615237223,
+     "worst_frame": 111
+    }
+   },
+   "id 1": {
+    "triples": 96,
+    "deviation_mm_median": 9.081708347429418,
+    "deviation_mm_p95": 32.63607245762239,
+    "deviation_mm_max": 1154.4963990775097,
+    "along_z_mm_median": 6.341475587499534,
+    "distance_m_min": 1.4029412421499998,
+    "distance_m_max": 5.2908531935,
+    "box inside the frame": {
+     "triples": 59,
+     "deviation_mm_median": 7.222321139454921,
+     "deviation_mm_p95": 23.924355876238998,
+     "deviation_mm_max": 30.471162343175322,
+     "worst_frame": 31
+    },
+    "box touching the frame border": {
+     "triples": 37,
+     "deviation_mm_median": 9.952501089873005,
+     "deviation_mm_p95": 53.156317504008626,
+     "deviation_mm_max": 1154.4963990775097,
+     "worst_frame": 95
+    }
+   }
+  }
+ }
+}

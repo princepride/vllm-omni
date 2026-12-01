@@ -1,0 +1,588 @@
+{
+ "units": "keypoints_3d and camera_translation in mm, keypoints_2d, focal_length and box in px, parameters in their own units",
+ "boxes_default vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 0.002488370647424354,
+   "mean": 9.818581393125843e-05,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.0017273437499625288,
+   "mean": 5.0850745436438714e-05,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.006723815918263654,
+   "mean": 0.0004011008394111397,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 4.322387313848708e-06,
+   "mean": 1.1700513217537371e-07,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 2.381119155903111e-06,
+   "mean": 1.007224373871856e-07,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 9.845858001678032e-07,
+   "mean": 1.3704972496407742e-07,
+   "unit": ""
+  },
+  "shape": {
+   "max": 3.1204345702917635e-06,
+   "mean": 3.9166563050010074e-07,
+   "unit": ""
+  },
+  "scale": {
+   "max": 8.940626525899553e-06,
+   "mean": 4.6226555764751317e-07,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 3.1250000347426976e-06,
+   "mean": 3.1250000347426976e-06,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "masks_default vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 0.019532989978796045,
+   "mean": 0.0007670006802381529,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.013440234374911597,
+   "mean": 0.00019784057232764008,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.031242596435721026,
+   "mean": 0.0010088516572499214,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 1.272293151854953e-05,
+   "mean": 1.0942239096925852e-06,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 4.294352622985498e-05,
+   "mean": 8.713786571694604e-07,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 1.317253008842334e-05,
+   "mean": 1.4874541558348162e-06,
+   "unit": ""
+  },
+  "shape": {
+   "max": 3.88350320434383e-05,
+   "mean": 4.198768955704083e-06,
+   "unit": ""
+  },
+  "scale": {
+   "max": 5.48856433486844e-05,
+   "mean": 5.750781515296392e-06,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 3.1250000347426976e-06,
+   "mean": 3.1250000347426976e-06,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "masks_intrinsics vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 0.01573937648582241,
+   "mean": 0.0007746927236101624,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.0144917968750633,
+   "mean": 0.0002062920192316722,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.02278018341073107,
+   "mean": 0.0008260964056708101,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 1.522546997057006e-05,
+   "mean": 1.1680767051670575e-06,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 3.9274732742317076e-05,
+   "mean": 8.775557473729643e-07,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 1.3124346111295648e-05,
+   "mean": 1.4735555459474775e-06,
+   "unit": ""
+  },
+  "shape": {
+   "max": 4.333229755783263e-05,
+   "mean": 4.252172723163764e-06,
+   "unit": ""
+  },
+  "scale": {
+   "max": 5.75209884643435e-05,
+   "mean": 5.932868764897216e-06,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 2.929687502728484e-05,
+   "mean": 9.783212387136489e-06,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "boxes_single_intrinsics vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 0.009293423957834612,
+   "mean": 0.00010361919348959654,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.0036889648437181677,
+   "mean": 5.81814965770749e-05,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.0025557861329517095,
+   "mean": 0.0003171184866333378,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 3.207470397947887e-05,
+   "mean": 2.1636143041933654e-07,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 4.3120254515915946e-06,
+   "mean": 1.0048386762937013e-07,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 9.395721435601079e-07,
+   "mean": 1.363723281814656e-07,
+   "unit": ""
+  },
+  "shape": {
+   "max": 4.407014465357406e-06,
+   "mean": 3.9512362521857275e-07,
+   "unit": ""
+  },
+  "scale": {
+   "max": 8.342391204840816e-06,
+   "mean": 4.7474808035553055e-07,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 7.91015622780833e-06,
+   "mean": 7.91015622780833e-06,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "masks_intrinsics_vertices (JSON part) vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 0.015761376485824707,
+   "mean": 0.0007713631887736818,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.014391796875088403,
+   "mean": 0.00020685766210635007,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.022580183410614296,
+   "mean": 0.0008291389669197427,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 1.522546997057006e-05,
+   "mean": 1.1753648729534985e-06,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 3.9164732742319464e-05,
+   "mean": 8.783005434337212e-07,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 1.3027346111298133e-05,
+   "mean": 1.4732360372711294e-06,
+   "unit": ""
+  },
+  "shape": {
+   "max": 4.35582975578247e-05,
+   "mean": 4.240401310247419e-06,
+   "unit": ""
+  },
+  "scale": {
+   "max": 5.782098846440764e-05,
+   "mean": 5.927224708301015e-06,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 2.929687502728484e-05,
+   "mean": 9.783212387136489e-06,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "still image vs reference on the same image": {
+  "bodies": 2,
+  "keypoints_3d": {
+   "max": 0.00029455000400552267,
+   "mean": 7.669208810795132e-05,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.00013828124997417035,
+   "mean": 2.257447335688921e-05,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.0007893066404918159,
+   "mean": 0.00018073804208355396,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 2.425469970701588e-07,
+   "mean": 7.20196796439593e-08,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 6.757593345591006e-07,
+   "mean": 6.848537270665638e-08,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 3.772835540649666e-07,
+   "mean": 8.010193098537398e-08,
+   "unit": ""
+  },
+  "shape": {
+   "max": 1.3714854431023937e-06,
+   "mean": 2.341730046068143e-07,
+   "unit": ""
+  },
+  "scale": {
+   "max": 9.8081970212327e-07,
+   "mean": 2.794695486597447e-07,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 3.1250000347426976e-06,
+   "mean": 3.1250000347426976e-06,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "meshes": {
+  "npz_entries": {
+   "vertices": [
+    [
+     211,
+     18439,
+     3
+    ],
+    "float16"
+   ],
+   "faces": [
+    [
+     36874,
+     3
+    ],
+    "int32"
+   ],
+   "frame_index": [
+    [
+     211
+    ],
+    "int32"
+   ],
+   "id": [
+    [
+     211
+    ],
+    "int32"
+   ]
+  },
+  "api float16 vertices vs reference float32 vertices (mm)": {
+   "max": 0.4906654357910156,
+   "mean": 0.0765405878933275
+  },
+  "float16 rounding alone: reference rounded to float16 vs reference (mm)": {
+   "max": 0.48828125,
+   "mean": 0.07651096051364958
+  },
+  "api float16 vertices vs reference rounded to float16": {
+   "values": 11671887,
+   "differing_values": 204900,
+   "max_mm": 0.9765625
+  },
+  "vertices_abs_max_m": 1.7737317085266113
+ },
+ "concurrent vs sequential (max abs; m, px, m)": {
+  "repetition 0": {
+   "masks_default": {
+    "keypoints_3d": 6.999999999646178e-07,
+    "keypoints_2d": 0.0005999999998493877,
+    "camera_translation": 3.999999998782755e-06
+   },
+   "boxes_single_intrinsics": {
+    "keypoints_3d": 8.000000000230045e-07,
+    "keypoints_2d": 0.0006999999999379725,
+    "camera_translation": 1.8999999999991246e-06
+   }
+  },
+  "repetition 1": {
+   "masks_default": {
+    "keypoints_3d": 8.300000000072139e-07,
+    "keypoints_2d": 0.0005999999999630745,
+    "camera_translation": 4.000000000559112e-06
+   },
+   "boxes_single_intrinsics": {
+    "keypoints_3d": 1.1099999999708565e-06,
+    "keypoints_2d": 0.0007299999999759166,
+    "camera_translation": 2.600000000185787e-06
+   }
+  },
+  "repetition 2": {
+   "masks_default": {
+    "keypoints_3d": 8.000000000230045e-07,
+    "keypoints_2d": 0.00046000000003232344,
+    "camera_translation": 2.600000000185787e-06
+   },
+   "boxes_single_intrinsics": {
+    "keypoints_3d": 1.239999999985697e-06,
+    "keypoints_2d": 0.0008599999999887586,
+    "camera_translation": 2.4999999999053557e-06
+   }
+  }
+ },
+ "still image vs frame 40 of the video request (max abs; m, px, m)": {
+  "keypoints_3d": 2.61000000001399e-06,
+  "keypoints_2d": 0.0003699999999753345,
+  "camera_translation": 2.600000000185787e-06
+ },
+ "still image response": {
+  "width": 480,
+  "height": 832,
+  "num_frames": 1,
+  "fps": 25.0
+ },
+ "reprojection of keypoints_3d + camera_translation with the request's K vs keypoints_2d (max px)": 0.0002079353005228768,
+ "degenerate boxes": {
+  "(0, 0)": {
+   "box": [
+    200.0,
+    400.0,
+    200.0,
+    400.0
+   ],
+   "camera_translation": [
+    -0.6383984,
+    1.2143842,
+    12.373778
+   ],
+   "all_finite": true
+  },
+  "(0, 1)": {
+   "box": [
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "camera_translation": [
+    -3.23043,
+    -4.4037204,
+    13.419865
+   ],
+   "all_finite": true
+  }
+ },
+ "request timings (curl time_total)": {
+  "boxes_default": {
+   "repetitions": 5,
+   "seconds_median": 1.86085,
+   "seconds_min": 1.841685,
+   "seconds_max": 1.88823,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1600985
+  },
+  "boxes_single_intrinsics": {
+   "repetitions": 5,
+   "seconds_median": 1.880533,
+   "seconds_min": 1.858207,
+   "seconds_max": 1.891229,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1601439
+  },
+  "concurrent_boxes_single_intrinsics_0": {
+   "repetitions": 1,
+   "seconds_median": 1.964347,
+   "seconds_min": 1.964347,
+   "seconds_max": 1.964347,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1601107
+  },
+  "concurrent_boxes_single_intrinsics_1": {
+   "repetitions": 1,
+   "seconds_median": 1.944715,
+   "seconds_min": 1.944715,
+   "seconds_max": 1.944715,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1601566
+  },
+  "concurrent_boxes_single_intrinsics_2": {
+   "repetitions": 1,
+   "seconds_median": 1.967134,
+   "seconds_min": 1.967134,
+   "seconds_max": 1.967134,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1601614
+  },
+  "concurrent_masks_default_0": {
+   "repetitions": 1,
+   "seconds_median": 3.794453,
+   "seconds_min": 3.794453,
+   "seconds_max": 3.794453,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1600692
+  },
+  "concurrent_masks_default_1": {
+   "repetitions": 1,
+   "seconds_median": 3.753341,
+   "seconds_min": 3.753341,
+   "seconds_max": 3.753341,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1601046
+  },
+  "concurrent_masks_default_2": {
+   "repetitions": 1,
+   "seconds_median": 3.784581,
+   "seconds_min": 3.784581,
+   "seconds_max": 3.784581,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1600708
+  },
+  "degenerate_boxes": {
+   "repetitions": 1,
+   "seconds_median": 0.146179,
+   "seconds_min": 0.146179,
+   "seconds_max": 0.146179,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 17504
+  },
+  "first_request_after_startup": {
+   "repetitions": 1,
+   "seconds_median": 2.733969,
+   "seconds_min": 2.733969,
+   "seconds_max": 2.733969,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1600663
+  },
+  "masks_default": {
+   "repetitions": 5,
+   "seconds_median": 1.960291,
+   "seconds_min": 1.916477,
+   "seconds_max": 1.9753,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1600677
+  },
+  "masks_intrinsics": {
+   "repetitions": 5,
+   "seconds_median": 1.927626,
+   "seconds_min": 1.914361,
+   "seconds_max": 1.969918,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 1601692
+  },
+  "masks_intrinsics_vertices": {
+   "repetitions": 5,
+   "seconds_median": 2.613691,
+   "seconds_min": 2.577141,
+   "seconds_max": 2.665341,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 27674687
+  },
+  "still": {
+   "repetitions": 5,
+   "seconds_median": 0.120244,
+   "seconds_min": 0.11701,
+   "seconds_max": 0.211689,
+   "http": [
+    "200"
+   ],
+   "response_bytes": 17459
+  }
+ }
+}

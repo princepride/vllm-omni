@@ -1,0 +1,1849 @@
+~/vllm-omni/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [  6%]
+....................ssss................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 25%]
+.............E......E................................................... [ 31%]
+........................................................................ [ 37%]
+........................................................................ [ 44%]
+........................................................................ [ 50%]
+........................................................................ [ 56%]
+........................................................................ [ 62%]
+........................................................................ [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 81%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+................................................................         [100%]
+==================================== ERRORS ====================================
+_____________ ERROR at setup of test_diffusion_model[omni_runner0] _____________
+
+self = <Thread(orchestrator, stopped daemon 18312927901376)>
+
+    def _bootstrap_inner(self):
+        try:
+            self._set_ident()
+            self._set_tstate_lock()
+            if _HAVE_THREAD_NATIVE_ID:
+                self._set_native_id()
+            self._started.set()
+            with _active_limbo_lock:
+                _active[self._ident] = self
+                del _limbo[self]
+    
+            if _trace_hook:
+                _sys.settrace(_trace_hook)
+            if _profile_hook:
+                _sys.setprofile(_profile_hook)
+    
+            try:
+>               self.run()
+
+/usr/lib/python3.12/threading.py:1073: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/threading.py:1010: in run
+    self._target(*self._args, **self._kwargs)
+vllm_omni/engine/omni_engine_base.py:572: in _bootstrap_orchestrator
+    loop.run_until_complete(_run_orchestrator())
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+vllm_omni/engine/omni_engine_base.py:537: in _run_orchestrator
+    self._initialize_stages(stage_init_timeout)
+vllm_omni/engine/omni_engine_base.py:482: in _initialize_stages
+    self._runtime.initialize()
+vllm_omni/engine/stage_runtime.py:360: in initialize
+    raise exc
+vllm_omni/engine/stage_runtime.py:341: in initialize
+    initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/stage_runtime.py:1159: in _initialize_stage_replicas
+    raise primary_exc
+vllm_omni/engine/stage_runtime.py:1113: in _init_group
+    client = self._initialize_replica(
+vllm_omni/engine/stage_runtime.py:1349: in _initialize_replica
+    return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/stage_runtime.py:1470: in _initialize_local_diffusion_replica
+    client, resources = launch_diffusion_stage_replica(
+vllm_omni/engine/stage_engine_startup.py:1716: in launch_diffusion_stage_replica
+    client = initialize_diffusion_stage(
+vllm_omni/engine/stage_init_utils.py:2214: in initialize_diffusion_stage
+    return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/diffusion/stage_diffusion_client.py:59: in create_diffusion_client
+    return InlineStageDiffusionClient(model, od_config, metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/diffusion/inline_stage_diffusion_client.py:71: in __init__
+    self._engine = DiffusionEngine.make_engine(self.od_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/diffusion/diffusion_engine.py:1568: in make_engine
+    engine.run_startup_warmup()
+vllm_omni/diffusion/diffusion_engine.py:1923: in run_startup_warmup
+    self._dummy_run()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <vllm_omni.diffusion.diffusion_engine.DiffusionEngine object at 0x10a7c39dc5c0>
+
+    def _dummy_run(self):
+        """A dummy run to warm up the model."""
+        req = self._make_dummy_request(
+            height=512,
+            width=512,
+            guidance_scale=0.0,
+            # Dummy warmup must exercise at least one denoising iteration in
+            # every execution mode. Some pipelines (for example BAGEL) perform
+            # ``num_inference_steps - 1`` scheduler updates and reject an empty
+            # one-step schedule.
+            num_inference_steps=2,
+        )
+        if req is None:
+            logger.info("Skipping dummy warmup run (num_frames=0)")
+            return
+        logger.info("dummy run to warm up the model")
+        output = self.add_req_and_wait_for_response(req)
+        if output.error:
+>           raise RuntimeError(f"Dummy run failed: {output.error}")
+E           RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmps329noed/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmps329noed', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+E           
+E           Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+vllm_omni/diffusion/diffusion_engine.py:2077: RuntimeError
+
+The above exception was the direct cause of the following exception:
+
+fixturedef = <FixtureDef argname='omni_runner' scope='module' baseid=''>
+request = <SubRequest 'omni_runner' for <Function test_diffusion_model[omni_runner0]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        if (
+            fixturedef.argname == "event_loop_policy"
+            and fixturedef.func.__module__ != __name__
+        ):
+            warnings.warn(
+                PytestDeprecationWarning(_EVENT_LOOP_POLICY_FIXTURE_DEPRECATION_WARNING),
+            )
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+                return (yield)
+            if not _is_coroutine_or_asyncgen(fixturedef.func):
+>               return (yield)
+                        ^^^^^
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:936: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/helpers/fixtures/runtime.py:128: in omni_runner
+    yield from iter_omni_runner(request, run_level, omni_fixture_lock)
+tests/helpers/runtime.py:1631: in iter_omni_runner
+    with OmniRunner(model, seed=42, deploy_config=stage_config_path, **extra_omni_kwargs) as runner:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/helpers/runtime.py:1113: in __init__
+    self.omni = Omni(
+vllm_omni/entrypoints/omni_base.py:227: in __init__
+    self.engine = self._create_engine(
+vllm_omni/entrypoints/omni.py:34: in _create_engine
+    return AsyncOmniEngine(**engine_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/omni_engine_base.py:404: in __init__
+    self._wait_for_orchestrator_init(startup_future, startup_timeout)
+vllm_omni/engine/omni_engine_base.py:636: in _wait_for_orchestrator_init
+    self.orchestrator_loop = startup_future.result(timeout=min(remaining, _STARTUP_POLL_INTERVAL_S))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = None
+
+    def __get_result(self):
+        if self._exception:
+            try:
+>               raise self._exception
+E               RuntimeError: Orchestrator initialization failed: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmps329noed/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmps329noed', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+E               
+E               Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+/usr/lib/python3.12/concurrent/futures/_base.py:401: RuntimeError
+---------------------------- Captured stdout setup -----------------------------
+Pre-test device status:
+[Device Memory Monitor] Waiting for device(s) 1 to free memory, Condition: Memory usage ratio ≤ 5.0% (excl. Whisper worker)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 0.6GiB/267.7GiB (0.2%)
+[Device Memory Freed] Device(s) 1 meet memory condition
+   Condition: Memory usage ratio ≤ 5.0% (excl. Whisper worker)
+   Wait time: 0.3 seconds (0.0 minutes)
+Post-test device status:
+
+================================================================================
+NVIDIA GPU Information (nvidia-smi)
+================================================================================
+Tue Dec  1 22:11:07 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B300 SXM6 AC            On  |   00000000:85:00.0 Off |                    0 |
+| N/A   31C    P0            241W / 1100W |     934MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA B300 SXM6 AC            On  |   00000000:8D:00.0 Off |                    0 |
+| N/A   32C    P0            197W / 1100W |     626MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA B300 SXM6 AC            On  |   00000000:95:00.0 Off |                    0 |
+| N/A   29C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+... (showing first 20 of 29 lines)
+
+================================================================================
+Detailed GPU Processes (nvidia-smi pmon)
+================================================================================
+# gpu         pid   type     sm    mem    enc    dec    jpg    ofa    command 
+# Idx           #    C/G      %      %      %      %      %      %    name 
+    0      98793     C      -      -      -      -      -      -    python         
+    1     116836     C      0      0      -      -      -      -    python         
+    2          -     -      -      -      -      -      -      -    -
+Pre-test device status:
+[Device Memory Monitor] Waiting for device(s) 1 to free memory, Condition: Memory usage ratio ≤ 5.0% (excl. Whisper worker)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 20.2GiB/267.7GiB (7.5%)
+Device cleanup note: [Device Memory Timeout] Device(s) 1 still don't meet memory condition after 65.4 seconds
+Condition: Memory usage ratio ≤ 5.0% (excl. Whisper worker)
+Current status:
+  Device 1: 20.2GiB/267.7GiB
+Post-test device status:
+
+================================================================================
+NVIDIA GPU Information (nvidia-smi)
+================================================================================
+Tue Dec  1 22:12:37 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B300 SXM6 AC            On  |   00000000:85:00.0 Off |                    0 |
+| N/A   29C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA B300 SXM6 AC            On  |   00000000:8D:00.0 Off |                    0 |
+| N/A   32C    P0            237W / 1100W |   20688MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA B300 SXM6 AC            On  |   00000000:95:00.0 Off |                    0 |
+| N/A   29C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+... (showing first 20 of 28 lines)
+
+================================================================================
+Detailed GPU Processes (nvidia-smi pmon)
+================================================================================
+# gpu         pid   type     sm    mem    enc    dec    jpg    ofa    command 
+# Idx           #    C/G      %      %      %      %      %      %    name 
+    0          -     -      -      -      -      -      -      -    -              
+    1     116836     C      -      -      -      -      -      -    python         
+    2          -     -      -      -      -      -      -      -    -
+---------------------------- Captured stderr setup -----------------------------
+Multi-thread loading shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+Multi-thread loading shards:  67% Completed | 2/3 [00:00<00:00,  2.81it/s]
+Multi-thread loading shards: 100% Completed | 3/3 [00:01<00:00,  1.74it/s]
+Multi-thread loading shards: 100% Completed | 3/3 [00:01<00:00,  1.88it/s]
+
+Multi-thread loading shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+Multi-thread loading shards:  33% Completed | 1/3 [00:01<00:03,  1.69s/it]
+Multi-thread loading shards:  67% Completed | 2/3 [00:02<00:01,  1.27s/it]
+Multi-thread loading shards: 100% Completed | 3/3 [00:04<00:00,  1.45s/it]
+Multi-thread loading shards: 100% Completed | 3/3 [00:04<00:00,  1.44s/it]
+
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  3.79it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  3.79it/s]
+
+~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:10: fatal error: Python.h: No such file or directory
+    9 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+------------------------------ Captured log setup ------------------------------
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:convert_frame.py:304 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:output_graph.py:2942 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2402 
+DEBUG    torch.__trace:autograd_cache.py:1200 
+DEBUG    torch.__trace:compile_fx.py:2841 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:compile_fx.py:2872 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:graph_capture.py:428 
+DEBUG    torch.__trace:graph_capture.py:446 
+DEBUG    torch.__trace:graph_compile.py:382 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8056 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:symbolic_shapes.py:5971 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:output_graph.py:2942 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2402 
+DEBUG    torch.__trace:autograd_cache.py:1200 
+DEBUG    torch.__trace:compile_fx.py:2841 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:compile_fx.py:2872 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:graph_capture.py:428 
+DEBUG    torch.__trace:graph_capture.py:446 
+DEBUG    torch.__trace:graph_compile.py:382 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:compile_fx.py:2645 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:compile_fx.py:2676 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:compile_fx.py:1450 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:compile_fx.py:1502 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:compile_fx.py:1540 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:symbolic_shapes.py:8465 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:convert_frame.py:2148 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2022 
+DEBUG    torch.__trace:utils.py:2363 
+ERROR    vllm_omni.diffusion.worker.diffusion_worker:diffusion_worker.py:2718 Error executing method 'execute_model'. This might cause issues in distributed execution.
+Traceback (most recent call last):
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/worker/diffusion_worker.py", line 2714, in execute_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/worker/diffusion_worker.py", line 1320, in execute_model
+    output = self.model_runner.execute_model(request, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/worker/diffusion_model_runner.py", line 1147, in execute_model
+    runner_output = self._execute_request_list(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/worker/diffusion_model_runner.py", line 1054, in _execute_request_list
+    raw_outputs = self.pipeline.forward(batch)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 682, in forward
+    model_out_list = self.transformer(
+                     ^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1082, in forward
+    x = layer(x, x_attn_mask, x_cos, x_sin, adaln_input, qk_norm_rope_table=x_qk_norm_rope_table)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1278, in compile_wrapper
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1192, in _compile_fx_inner
+    raise InductorError(e, currentframe()).with_traceback(
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1169, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 2001, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1749, in codegen_and_compile
+    compiled_module = graph.compile_to_module()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3060, in compile_to_module
+    return self._compile_to_module()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3066, in _compile_to_module
+    self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()
+                                                             ^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3002, in codegen
+    self.scheduler.codegen()
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/scheduler.py", line 10015, in codegen
+    self._codegen_partitions()
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/scheduler.py", line 10167, in _codegen_partitions
+    self._codegen(partition)
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/scheduler.py", line 10363, in _codegen
+    self.get_backend(device).codegen_node(node)
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/cuda_combined_scheduling.py", line 205, in codegen_node
+    return self._triton_scheduling.codegen_node(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/simd.py", line 3070, in codegen_node
+    return self._codegen_nodes(nodes, coalesce_analysis)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/simd.py", line 3041, in _codegen_nodes
+    return self.codegen_node_schedule(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/simd.py", line 3167, in codegen_node_schedule
+    src_code = kernel.codegen_kernel()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/triton.py", line 7327, in codegen_kernel
+    **self.inductor_meta_common(),
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/triton.py", line 6968, in inductor_meta_common
+    "backend_hash": torch.utils._triton.triton_hash_with_backend(),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/utils/_triton.py", line 278, in triton_hash_with_backend
+    backend = triton_backend()
+              ^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/utils/_triton.py", line 248, in triton_backend
+    target = driver.active.get_current_target()
+             ^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 39, in active
+    self._active = self.default
+                   ^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 33, in default
+    self._default = _create_driver()
+                    ^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 21, in _create_driver
+    return active_drivers[0]()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 342, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 101, in __init__
+    mod = compile_module_from_file(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 196, in compile_module_from_file
+    return _compile_so_from_file(src_path, name, library_dirs, include_dirs, libraries, ccflags, load_module=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 165, in _compile_so_from_file
+    return _compile_so(src=src, src_path=src_path, name=name, library_dirs=library_dirs, include_dirs=include_dirs,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 149, in _compile_so
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [],
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 83, in _build
+    subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+  File "/usr/lib/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+torch._inductor.exc.InductorError: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmps329noed/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmps329noed', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+ERROR    vllm_omni.diffusion.diffusion_engine:diffusion_engine.py:1925 Dummy run failed: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmps329noed/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmps329noed', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+ERROR    vllm_omni.engine.stage_runtime:stage_runtime.py:354 [StageRuntime] Stage initialization failed; shutting down 0 initialized client(s)
+Traceback (most recent call last):
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 341, in initialize
+    initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1159, in _initialize_stage_replicas
+    raise primary_exc
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1113, in _init_group
+    client = self._initialize_replica(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1349, in _initialize_replica
+    return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1470, in _initialize_local_diffusion_replica
+    client, resources = launch_diffusion_stage_replica(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_engine_startup.py", line 1716, in launch_diffusion_stage_replica
+    client = initialize_diffusion_stage(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_init_utils.py", line 2214, in initialize_diffusion_stage
+    return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+    return InlineStageDiffusionClient(model, od_config, metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+    self._engine = DiffusionEngine.make_engine(self.od_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1568, in make_engine
+    engine.run_startup_warmup()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1923, in run_startup_warmup
+    self._dummy_run()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 2077, in _dummy_run
+    raise RuntimeError(f"Dummy run failed: {output.error}")
+RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmps329noed/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmps329noed', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+ERROR    vllm_omni.engine.omni_engine_base:omni_engine_base.py:578 [OmniEngine] Orchestrator thread crashed
+Traceback (most recent call last):
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+    loop.run_until_complete(_run_orchestrator())
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+    self._initialize_stages(stage_init_timeout)
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+    self._runtime.initialize()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 360, in initialize
+    raise exc
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 341, in initialize
+    initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1159, in _initialize_stage_replicas
+    raise primary_exc
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1113, in _init_group
+    client = self._initialize_replica(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1349, in _initialize_replica
+    return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1470, in _initialize_local_diffusion_replica
+    client, resources = launch_diffusion_stage_replica(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_engine_startup.py", line 1716, in launch_diffusion_stage_replica
+    client = initialize_diffusion_stage(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_init_utils.py", line 2214, in initialize_diffusion_stage
+    return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+    return InlineStageDiffusionClient(model, od_config, metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+    self._engine = DiffusionEngine.make_engine(self.od_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1568, in make_engine
+    engine.run_startup_warmup()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1923, in run_startup_warmup
+    self._dummy_run()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 2077, in _dummy_run
+    raise RuntimeError(f"Dummy run failed: {output.error}")
+RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmps329noed/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmps329noed', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+_ ERROR at setup of test_images_generations_per_request_lora_switching[zimage_turbo_lora] _
+
+fixturedef = <FixtureDef argname='omni_server' scope='module' baseid=''>
+request = <SubRequest 'omni_server' for <Function test_images_generations_per_request_lora_switching[zimage_turbo_lora]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        if (
+            fixturedef.argname == "event_loop_policy"
+            and fixturedef.func.__module__ != __name__
+        ):
+            warnings.warn(
+                PytestDeprecationWarning(_EVENT_LOOP_POLICY_FIXTURE_DEPRECATION_WARNING),
+            )
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+                return (yield)
+            if not _is_coroutine_or_asyncgen(fixturedef.func):
+>               return (yield)
+                        ^^^^^
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:936: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/helpers/fixtures/runtime.py:60: in omni_server
+    yield from iter_omni_server(request, run_level, omni_fixture_lock)
+tests/helpers/runtime.py:1578: in iter_omni_server
+    with (
+tests/helpers/runtime.py:666: in __enter__
+    self._start_server()
+tests/helpers/runtime.py:372: in _start_server
+    self._start_server_once()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.helpers.runtime.OmniServer object at 0x10a79059de80>
+
+    def _start_server_once(self) -> None:
+        self._reserve_port()
+        env = os.environ.copy()
+        if self.env_dict is not None:
+            env.update(self.env_dict)
+    
+        cmd = [
+            sys.executable,
+            "-m",
+            "vllm_omni.entrypoints.cli.main",
+            "serve",
+            self.model,
+            "--host",
+            self.host,
+            "--port",
+            str(self.port),
+        ]
+        if self.use_omni:
+            cmd.append("--omni")
+        cmd += self.serve_args
+    
+        print(f"Launching OmniServer with: {' '.join(cmd)}")
+        startup_t0 = time.perf_counter()
+        # Inherit stdout and retain a bounded stderr diagnostic tail. Reliability
+        # tests can capture durable marker evidence before later tracebacks
+        # displace it. Functional tests also tee each line immediately, while
+        # performance tests can opt into one teardown replay to avoid synchronous
+        # writes during measurement.
+        # errors=replace keeps the reader alive on undecodable bytes so a full
+        # pipe cannot hang serve.
+        self._server_error_lines = deque(maxlen=SERVER_STDERR_DIAGNOSTIC_TAIL_LINES)
+        self._server_log_thread = None
+        self._server_ready = False
+        self.proc = subprocess.Popen(
+            cmd,
+            env=env,
+            cwd=_omni_subprocess_cwd(),
+            stderr=subprocess.PIPE,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+        )
+        stderr = getattr(self.proc, "stderr", None)
+        # Test doubles may omit a pipe; skip capture rather than asserting.
+        if stderr is not None:
+    
+            def _drain_stderr() -> None:
+                try:
+                    for line in stderr:
+                        self._record_server_stderr_line(line)
+                        if not self.defer_stderr:
+                            try:
+                                sys.stderr.write(line)
+                                sys.stderr.flush()
+                            except (OSError, ValueError):
+                                # A closed capture must not stop draining the pipe.
+                                pass
+                except Exception:
+                    pass
+    
+            self._server_log_thread = threading.Thread(target=_drain_stderr, name="omni-server-stderr", daemon=True)
+            self._server_log_thread.start()
+    
+        max_wait = self.startup_timeout
+        # System clock corrections must not shorten or extend startup waits.
+        start_time = time.monotonic()
+        while time.monotonic() - start_time < max_wait:
+            ret = self.proc.poll()
+            if ret is not None:
+>               raise RuntimeError(
+                    f"Server processes exited with code {ret} before becoming ready.{self._server_error_tail()}"
+                )
+E               RuntimeError: Server processes exited with code 1 before becoming ready.
+E               === OmniServer stderr ===
+E               [rank0]:     raise primary_exc
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1113, in _init_group
+E               [rank0]:     client = self._initialize_replica(
+E               [rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1349, in _initialize_replica
+E               [rank0]:     return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+E               [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1470, in _initialize_local_diffusion_replica
+E               [rank0]:     client, resources = launch_diffusion_stage_replica(
+E               [rank0]:                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_engine_startup.py", line 1716, in launch_diffusion_stage_replica
+E               [rank0]:     client = initialize_diffusion_stage(
+E               [rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_init_utils.py", line 2214, in initialize_diffusion_stage
+E               [rank0]:     return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+E               [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+E               [rank0]:     return InlineStageDiffusionClient(model, od_config, metadata)
+E               [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+E               [rank0]:     self._engine = DiffusionEngine.make_engine(self.od_config)
+E               [rank0]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1568, in make_engine
+E               [rank0]:     engine.run_startup_warmup()
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1923, in run_startup_warmup
+E               [rank0]:     self._dummy_run()
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 2077, in _dummy_run
+E               [rank0]:     raise RuntimeError(f"Dummy run failed: {output.error}")
+E               [rank0]: RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+E               
+E               [rank0]: Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+E               
+E               
+E               [rank0]: The above exception was the direct cause of the following exception:
+E               
+E               [rank0]: Traceback (most recent call last):
+E               [rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+E               [rank0]:   File "<frozen runpy>", line 88, in _run_code
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/main.py", line 83, in <module>
+E               [rank0]:     main()
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/main.py", line 77, in main
+E               [rank0]:     args.dispatch_function(args)
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/serve.py", line 204, in cmd
+E               [rank0]:     uvloop.run(omni_run_server(args))
+E               [rank0]:   File "~/vllm-omni/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+E               [rank0]:     return __asyncio.run(
+E               [rank0]:            ^^^^^^^^^^^^^^
+E               [rank0]:   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+E               [rank0]:     return runner.run(main)
+E               [rank0]:            ^^^^^^^^^^^^^^^^
+E               [rank0]:   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+E               [rank0]:     return self._loop.run_until_complete(task)
+E               [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+E               [rank0]:   File "~/vllm-omni/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+E               [rank0]:     return await main
+E               [rank0]:            ^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 297, in omni_run_server
+E               [rank0]:     await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 428, in omni_run_server_worker
+E               [rank0]:     async with (
+E               [rank0]:   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+E               [rank0]:     return await anext(self.gen)
+E               [rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 727, in build_async_omni
+E               [rank0]:     async_omni = await stack.enter_async_context(
+E               [rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+E               [rank0]:     result = await _enter(cm)
+E               [rank0]:              ^^^^^^^^^^^^^^^^
+E               [rank0]:   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+E               [rank0]:     return await anext(self.gen)
+E               [rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 846, in build_async_omni_from_stage_config
+E               [rank0]:     async_omni = AsyncOmni(model=model, **kwargs)
+E               [rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni.py", line 137, in __init__
+E               [rank0]:     AsyncOmniBase.__init__(self, *args, model=model, **kwargs)
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni_base.py", line 121, in __init__
+E               [rank0]:     OmniBase.__init__(self, model=model, **kwargs)
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/omni_base.py", line 227, in __init__
+E               [rank0]:     self.engine = self._create_engine(
+E               [rank0]:                   ^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni.py", line 133, in _create_engine
+E               [rank0]:     return AsyncOmniEngine(**engine_kwargs)
+E               [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 404, in __init__
+E               [rank0]:     self._wait_for_orchestrator_init(startup_future, startup_timeout)
+E               [rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 636, in _wait_for_orchestrator_init
+E               [rank0]:     self.orchestrator_loop = startup_future.result(timeout=min(remaining, _STARTUP_POLL_INTERVAL_S))
+E               [rank0]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+E               [rank0]:     return self.__get_result()
+E               [rank0]:            ^^^^^^^^^^^^^^^^^^^
+E               [rank0]:   File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+E               [rank0]:     raise self._exception
+E               [rank0]: RuntimeError: Orchestrator initialization failed: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+E               
+E               [rank0]: Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+tests/helpers/runtime.py:467: RuntimeError
+---------------------------- Captured stdout setup -----------------------------
+Pre-test device status:
+[Device Memory Monitor] Waiting for device(s) 1 to free memory, Condition: Memory usage ratio ≤ 5.0% (excl. Whisper worker)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 0.8GiB/267.7GiB (0.3%)
+[Device Memory Freed] Device(s) 1 meet memory condition
+   Condition: Memory usage ratio ≤ 5.0% (excl. Whisper worker)
+   Wait time: 0.0 seconds (0.0 minutes)
+Post-test device status:
+
+================================================================================
+NVIDIA GPU Information (nvidia-smi)
+================================================================================
+Tue Dec  1 22:12:40 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B300 SXM6 AC            On  |   00000000:85:00.0 Off |                    0 |
+| N/A   29C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA B300 SXM6 AC            On  |   00000000:8D:00.0 Off |                    0 |
+| N/A   32C    P0            237W / 1100W |     830MiB / 275040MiB |      2%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA B300 SXM6 AC            On  |   00000000:95:00.0 Off |                    0 |
+| N/A   29C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+... (showing first 20 of 28 lines)
+
+================================================================================
+Detailed GPU Processes (nvidia-smi pmon)
+================================================================================
+# gpu         pid   type     sm    mem    enc    dec    jpg    ofa    command 
+# Idx           #    C/G      %      %      %      %      %      %    name 
+    0          -     -      -      -      -      -      -      -    -              
+    1     116836     C      -      -      -      -      -      -    python         
+    2          -     -      -      -      -      -      -      -    -
+Launching OmniServer with: ~/vllm-omni/.venv/bin/python -m vllm_omni.entrypoints.cli.main serve Tongyi-MAI/Z-Image-Turbo --host 127.0.0.1 --port 32951 --omni --num-gpus 1 --stage-init-timeout 600 --init-timeout 1800 --log-stats
+[0;36m(MainProcess pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[serve.py:387][0m Detected diffusion model: Tongyi-MAI/Z-Image-Turbo
+[0;36m(MainProcess pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[logo.py:52][0m        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
+[0;36m(MainProcess pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[logo.py:52][0m  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
+[0;36m(MainProcess pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[logo.py:52][0m   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
+[0;36m(MainProcess pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[logo.py:52][0m    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
+[0;36m(MainProcess pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[logo.py:52][0m 
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[startup.py:38][0m vLLM server version 0.34.0, serving model Tongyi-MAI/Z-Image-Turbo
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[startup.py:96][0m non-default args: {'model_tag': 'Tongyi-MAI/Z-Image-Turbo', 'host': '127.0.0.1', 'port': 32951, 'model': 'Tongyi-MAI/Z-Image-Turbo'}
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[weight_utils.py:58][0m Using model weights format ['*']
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[omni_base.py:220][0m [AsyncOmni] Initializing with model Tongyi-MAI/Z-Image-Turbo
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[omni_engine_base.py:207][0m [OmniEngine] Initializing with model Tongyi-MAI/Z-Image-Turbo
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[config_factory.py:711][0m Resolved generic diffusion final_output_type='image' for model_class_name='ZImagePipeline'.
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[omni_engine_base.py:388][0m [OmniEngine] Launching Orchestrator thread with 1 stages
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[stage_utils.py:178][0m Stage 0 logical-to-physical device mapping: 0->1
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:54[0m [90m[data.py:1760][0m HF_HUB_OFFLINE is True, replace model_id [Tongyi-MAI/Z-Image-Turbo] to model_path [/mnt/scratch/hf-hub/models--Tongyi-MAI--Z-Image-Turbo/snapshots/f332072aa78be7aecdf3ee76d5c247082da564a6]
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:56[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:56[0m [90m[diffusion_worker.py:600][0m Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:56[0m [90m[diffusion_worker.py:617][0m Worker 0: Initialized device and distributed environment.
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:56[0m [90m[parallel_state.py:759][0m Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+[0;36m(APIServer pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:56[0m [90m[parallel_state.py:801][0m SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:57[0m [90m[z_image_transformer.py:765][0m Z-Image init: dim=3840 n_heads=30 n_kv_heads=30 ffn_hidden_dim=10240 final_out_dims=(64,) tp=1 (supported_tp=(1, 2))
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:57[0m [90m[platform.py:336][0m Defaulting to diffusion attention backend CUDNN_ATTN (Blackwell sm_103, cuDNN 92400, head_dim 128)
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:57[0m [90m[selector.py:93][0m Resolved diffusion attention backend 'CUDNN_ATTN' for role='self' via platform default
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:13:58[0m [90m[graph.py:201][0m ZImage DiT: diffusion_use_graph=False
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:05[0m [90m[diffusers_loader.py:1267][0m Loading weights took 6.71 seconds
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[diffusion_model_runner.py:463][0m Model loading took 19.1941 GiB and 9.378352 seconds
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[diffusion_model_runner.py:469][0m Model runner: Model loaded successfully.
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[compile.py:103][0m Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[diffusion_model_runner.py:361][0m Model runner: transformer configured for lazy regional torch.compile with dynamic=True; compilation errors may surface on the first request.
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[diffusion_model_runner.py:553][0m Model runner: Initialization complete.
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[diffusion_worker.py:860][0m Worker 0: Process-scoped GPU memory after model loading: 20.09 GiB.
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[manager.py:233][0m Initializing LoRAManager: device=cuda:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[diffusion_worker.py:545][0m Worker 0: Initialization complete.
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[uniproc_executor.py:76][0m Diffusion worker initialized in-process (uniproc executor)
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[diffusion_engine.py:531][0m [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:06[0m [90m[diffusion_engine.py:2074][0m dummy run to warm up the model
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m Error executing method 'execute_model'. This might cause issues in distributed execution.
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m Traceback (most recent call last):
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/worker/diffusion_worker.py", line 2714, in execute_method
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return func(*args, **kwargs)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/worker/diffusion_worker.py", line 1320, in execute_model
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     output = self.model_runner.execute_model(request, **kwargs)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/worker/diffusion_model_runner.py", line 1147, in execute_model
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     runner_output = self._execute_request_list(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/worker/diffusion_model_runner.py", line 1054, in _execute_request_list
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     raw_outputs = self.pipeline.forward(batch)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 682, in forward
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     model_out_list = self.transformer(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                      ^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return self._call_impl(*args, **kwargs)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return forward_call(*args, **kwargs)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1082, in forward
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     x = layer(x, x_attn_mask, x_cos, x_sin, adaln_input, qk_norm_rope_table=x_qk_norm_rope_table)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return self._call_impl(*args, **kwargs)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return forward_call(*args, **kwargs)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1278, in compile_wrapper
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1192, in _compile_fx_inner
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     raise InductorError(e, currentframe()).with_traceback(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1169, in _compile_fx_inner
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     mb_compiled_graph = fx_codegen_and_compile(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                         ^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 2001, in fx_codegen_and_compile
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1749, in codegen_and_compile
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     compiled_module = graph.compile_to_module()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3060, in compile_to_module
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return self._compile_to_module()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3066, in _compile_to_module
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                                                              ^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3002, in codegen
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     self.scheduler.codegen()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/scheduler.py", line 10015, in codegen
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     self._codegen_partitions()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/scheduler.py", line 10167, in _codegen_partitions
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     self._codegen(partition)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/scheduler.py", line 10363, in _codegen
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     self.get_backend(device).codegen_node(node)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/cuda_combined_scheduling.py", line 205, in codegen_node
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return self._triton_scheduling.codegen_node(node)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/simd.py", line 3070, in codegen_node
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return self._codegen_nodes(nodes, coalesce_analysis)  # type: ignore[arg-type]
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/simd.py", line 3041, in _codegen_nodes
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return self.codegen_node_schedule(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/simd.py", line 3167, in codegen_node_schedule
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     src_code = kernel.codegen_kernel()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                ^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/triton.py", line 7327, in codegen_kernel
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     **self.inductor_meta_common(),
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/_inductor/codegen/triton.py", line 6968, in inductor_meta_common
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     "backend_hash": torch.utils._triton.triton_hash_with_backend(),
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/utils/_triton.py", line 278, in triton_hash_with_backend
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     backend = triton_backend()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m               ^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/torch/utils/_triton.py", line 248, in triton_backend
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     target = driver.active.get_current_target()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m              ^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 39, in active
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     self._active = self.default
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                    ^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 33, in default
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     self._default = _create_driver()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                     ^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 21, in _create_driver
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return active_drivers[0]()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 342, in __init__
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     self.utils = CudaUtils()  # TODO: make static
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m                  ^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 101, in __init__
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     mod = compile_module_from_file(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m           ^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 196, in compile_module_from_file
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return _compile_so_from_file(src_path, name, library_dirs, include_dirs, libraries, ccflags, load_module=True)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 165, in _compile_so_from_file
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     return _compile_so(src=src, src_path=src_path, name=name, library_dirs=library_dirs, include_dirs=include_dirs,
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 149, in _compile_so
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [],
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "~/vllm-omni/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 83, in _build
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m   File "/usr/lib/python3.12/subprocess.py", line 413, in check_call
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m     raise CalledProcessError(retcode, cmd)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m torch._inductor.exc.InductorError: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m 
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_worker.py:2718][0m 
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_engine.py:1925][0m Dummy run failed: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_engine.py:1925][0m 
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_engine.py:1925][0m Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:18[0m [90m[diffusion_engine.py:1925][0m 
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m [StageRuntime] Stage initialization failed; shutting down 0 initialized client(s)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m Traceback (most recent call last):
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 341, in initialize
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1159, in _initialize_stage_replicas
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     raise primary_exc
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1113, in _init_group
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     client = self._initialize_replica(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1349, in _initialize_replica
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1470, in _initialize_local_diffusion_replica
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     client, resources = launch_diffusion_stage_replica(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_engine_startup.py", line 1716, in launch_diffusion_stage_replica
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     client = initialize_diffusion_stage(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_init_utils.py", line 2214, in initialize_diffusion_stage
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     return InlineStageDiffusionClient(model, od_config, metadata)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     self._engine = DiffusionEngine.make_engine(self.od_config)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1568, in make_engine
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     engine.run_startup_warmup()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1923, in run_startup_warmup
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     self._dummy_run()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 2077, in _dummy_run
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m     raise RuntimeError(f"Dummy run failed: {output.error}")
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m 
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[stage_runtime.py:354][0m 
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m [OmniEngine] Orchestrator thread crashed
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m Traceback (most recent call last):
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     loop.run_until_complete(_run_orchestrator())
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     return future.result()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m            ^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     self._initialize_stages(stage_init_timeout)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     self._runtime.initialize()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 360, in initialize
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     raise exc
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 341, in initialize
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1159, in _initialize_stage_replicas
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     raise primary_exc
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1113, in _init_group
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     client = self._initialize_replica(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1349, in _initialize_replica
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1470, in _initialize_local_diffusion_replica
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     client, resources = launch_diffusion_stage_replica(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_engine_startup.py", line 1716, in launch_diffusion_stage_replica
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     client = initialize_diffusion_stage(
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_init_utils.py", line 2214, in initialize_diffusion_stage
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     return InlineStageDiffusionClient(model, od_config, metadata)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     self._engine = DiffusionEngine.make_engine(self.od_config)
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1568, in make_engine
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     engine.run_startup_warmup()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1923, in run_startup_warmup
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     self._dummy_run()
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 2077, in _dummy_run
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m     raise RuntimeError(f"Dummy run failed: {output.error}")
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m 
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+[0;36m(DiffusionWorker pid=120007)[0;0m [31mERROR[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:578][0m 
+[0;36m(DiffusionWorker pid=120007)[0;0m [32mINFO[0m [90m12-01 22:14:19[0m [90m[omni_engine_base.py:1010][0m [OmniEngine] Shutting down Orchestrator
+Pre-test device status:
+[Device Memory Monitor] Waiting for device(s) 1 to free memory, Condition: Memory usage ratio ≤ 5.0% (excl. Whisper worker)
+[Device Memory Status] Current usage (engine view excludes Whisper worker):
+  Device 1: 0.8GiB/267.7GiB (0.3%)
+[Device Memory Freed] Device(s) 1 meet memory condition
+   Condition: Memory usage ratio ≤ 5.0% (excl. Whisper worker)
+   Wait time: 0.0 seconds (0.0 minutes)
+Post-test device status:
+
+================================================================================
+NVIDIA GPU Information (nvidia-smi)
+================================================================================
+Tue Dec  1 22:14:22 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B300 SXM6 AC            On  |   00000000:85:00.0 Off |                    0 |
+| N/A   29C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA B300 SXM6 AC            On  |   00000000:8D:00.0 Off |                    0 |
+| N/A   32C    P0            237W / 1100W |     830MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA B300 SXM6 AC            On  |   00000000:95:00.0 Off |                    0 |
+| N/A   29C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+... (showing first 20 of 28 lines)
+
+================================================================================
+Detailed GPU Processes (nvidia-smi pmon)
+================================================================================
+# gpu         pid   type     sm    mem    enc    dec    jpg    ofa    command 
+# Idx           #    C/G      %      %      %      %      %      %    name 
+    0          -     -      -      -      -      -      -      -    -              
+    1     116836     C      -      -      -      -      -      -    python         
+    2          -     -      -      -      -      -      -      -    -
+---------------------------- Captured stderr setup -----------------------------
+W1201 22:12:45.165000 120007 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 22:12:45.166000 120007 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 22:12:45.166000 120007 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+
+Multi-thread loading shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+
+Multi-thread loading shards:  67% Completed | 2/3 [00:00<00:00,  2.83it/s]
+
+Multi-thread loading shards: 100% Completed | 3/3 [00:01<00:00,  1.94it/s]
+
+Multi-thread loading shards: 100% Completed | 3/3 [00:01<00:00,  2.07it/s]
+
+
+Multi-thread loading shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+
+Multi-thread loading shards:  33% Completed | 1/3 [00:02<00:04,  2.02s/it]
+
+Multi-thread loading shards:  67% Completed | 2/3 [00:03<00:01,  1.45s/it]
+
+Multi-thread loading shards: 100% Completed | 3/3 [00:05<00:00,  1.67s/it]
+
+Multi-thread loading shards: 100% Completed | 3/3 [00:05<00:00,  1.67s/it]
+
+
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  4.14it/s]
+
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  4.14it/s]
+
+~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:10: fatal error: Python.h: No such file or directory
+    9 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+Exception in thread orchestrator:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+    loop.run_until_complete(_run_orchestrator())
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+    self._initialize_stages(stage_init_timeout)
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+    self._runtime.initialize()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 360, in initialize
+    raise exc
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 341, in initialize
+    initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1159, in _initialize_stage_replicas
+    raise primary_exc
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1113, in _init_group
+    client = self._initialize_replica(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1349, in _initialize_replica
+    return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1470, in _initialize_local_diffusion_replica
+    client, resources = launch_diffusion_stage_replica(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_engine_startup.py", line 1716, in launch_diffusion_stage_replica
+    client = initialize_diffusion_stage(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_init_utils.py", line 2214, in initialize_diffusion_stage
+    return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+    return InlineStageDiffusionClient(model, od_config, metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+    self._engine = DiffusionEngine.make_engine(self.od_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1568, in make_engine
+    engine.run_startup_warmup()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1923, in run_startup_warmup
+    self._dummy_run()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 2077, in _dummy_run
+    raise RuntimeError(f"Dummy run failed: {output.error}")
+RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+[rank0]:     self.run()
+[rank0]:   File "/usr/lib/python3.12/threading.py", line 1010, in run
+[rank0]:     self._target(*self._args, **self._kwargs)
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+[rank0]:     loop.run_until_complete(_run_orchestrator())
+[rank0]:   File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+[rank0]:     return future.result()
+[rank0]:            ^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+[rank0]:     self._initialize_stages(stage_init_timeout)
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+[rank0]:     self._runtime.initialize()
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 360, in initialize
+[rank0]:     raise exc
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 341, in initialize
+[rank0]:     initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+[rank0]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1159, in _initialize_stage_replicas
+[rank0]:     raise primary_exc
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1113, in _init_group
+[rank0]:     client = self._initialize_replica(
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1349, in _initialize_replica
+[rank0]:     return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1470, in _initialize_local_diffusion_replica
+[rank0]:     client, resources = launch_diffusion_stage_replica(
+[rank0]:                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_engine_startup.py", line 1716, in launch_diffusion_stage_replica
+[rank0]:     client = initialize_diffusion_stage(
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_init_utils.py", line 2214, in initialize_diffusion_stage
+[rank0]:     return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+[rank0]:     return InlineStageDiffusionClient(model, od_config, metadata)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+[rank0]:     self._engine = DiffusionEngine.make_engine(self.od_config)
+[rank0]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1568, in make_engine
+[rank0]:     engine.run_startup_warmup()
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1923, in run_startup_warmup
+[rank0]:     self._dummy_run()
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 2077, in _dummy_run
+[rank0]:     raise RuntimeError(f"Dummy run failed: {output.error}")
+[rank0]: RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+
+[rank0]: Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+
+[rank0]: The above exception was the direct cause of the following exception:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/main.py", line 83, in <module>
+[rank0]:     main()
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/main.py", line 77, in main
+[rank0]:     args.dispatch_function(args)
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/serve.py", line 204, in cmd
+[rank0]:     uvloop.run(omni_run_server(args))
+[rank0]:   File "~/vllm-omni/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+[rank0]:     return __asyncio.run(
+[rank0]:            ^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+[rank0]:     return runner.run(main)
+[rank0]:            ^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+[rank0]:     return self._loop.run_until_complete(task)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+[rank0]:   File "~/vllm-omni/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+[rank0]:     return await main
+[rank0]:            ^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 297, in omni_run_server
+[rank0]:     await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 428, in omni_run_server_worker
+[rank0]:     async with (
+[rank0]:   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+[rank0]:     return await anext(self.gen)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 727, in build_async_omni
+[rank0]:     async_omni = await stack.enter_async_context(
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+[rank0]:     result = await _enter(cm)
+[rank0]:              ^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+[rank0]:     return await anext(self.gen)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 846, in build_async_omni_from_stage_config
+[rank0]:     async_omni = AsyncOmni(model=model, **kwargs)
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni.py", line 137, in __init__
+[rank0]:     AsyncOmniBase.__init__(self, *args, model=model, **kwargs)
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni_base.py", line 121, in __init__
+[rank0]:     OmniBase.__init__(self, model=model, **kwargs)
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/omni_base.py", line 227, in __init__
+[rank0]:     self.engine = self._create_engine(
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni.py", line 133, in _create_engine
+[rank0]:     return AsyncOmniEngine(**engine_kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 404, in __init__
+[rank0]:     self._wait_for_orchestrator_init(startup_future, startup_timeout)
+[rank0]:   File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 636, in _wait_for_orchestrator_init
+[rank0]:     self.orchestrator_loop = startup_future.result(timeout=min(remaining, _STARTUP_POLL_INTERVAL_S))
+[rank0]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+[rank0]:     return self.__get_result()
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[rank0]:     raise self._exception
+[rank0]: RuntimeError: Orchestrator initialization failed: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp5r5nmktz/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp5r5nmktz', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+
+[rank0]: Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+=============================== warnings summary ===============================
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/copy_utils.py:15
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/copy_utils.py:15
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/copy_utils.py:15: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    from cutlass.utils import LayoutEnum, block_copy
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/copy_utils.py:562
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/copy_utils.py:562: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    layout_c: cutlass.utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/sm90_utils.py:11
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/sm90_utils.py:11
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/sm90_utils.py:11: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    from cutlass.utils import LayoutEnum
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_base.py:13
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_base.py:13
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_base.py:13: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    from cutlass.utils import LayoutEnum
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm90.py:21
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm90.py:21
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm90.py:21: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    from cutlass.utils import LayoutEnum, SmemPartition
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm90.py:21
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm90.py:21
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm90.py:21: DeprecationWarning: cutlass.utils.SmemPartition is deprecated; use cutlass.memory.SmemPartition instead. It will be removed in a future release.
+    from cutlass.utils import LayoutEnum, SmemPartition
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm100.py:25
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm100.py:25
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm100.py:25: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    from cutlass.utils import LayoutEnum
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/dsl/smem_struct.py:32
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/dsl/smem_struct.py:32
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/dsl/smem_struct.py:32: DeprecationWarning: cutlass.utils.SmemPartition is deprecated; use cutlass.memory.SmemPartition instead. It will be removed in a future release.
+    from cutlass.utils import SmemPartition
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm120.py:43
+../../vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm120.py:43
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/quack/gemm_sm120.py:43: DeprecationWarning: cutlass.utils.SmemPartition is deprecated; use cutlass.memory.SmemPartition instead. It will be removed in a future release.
+    from cutlass.utils import SmemPartition
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3459
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3459: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2639
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2639: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:103
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:103: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+../../vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/cute_dsl/availability.py:136
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+vllm_omni/protocol/realtime/audio.py:17
+  ~/vo-worktrees/sam3d-body/vllm_omni/protocol/realtime/audio.py:17: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    from audioop import alaw2lin, lin2alaw, lin2ulaw, ulaw2lin
+
+tests/diffusion/models/sam3d_body/test_sam3d_body.py::test_pipeline_is_built_from_a_checkpoint_directory
+tests/diffusion/models/sam3d_body/test_sam3d_body.py::test_backbone_precision_follows_dtype
+tests/entrypoints/openai_api/test_api_server_guards.py::test_diffusion_audio_tasks_distinguish_speech_and_sound[OmniVoicePipeline-speech]
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/diffusion/models/sam3d_body/test_sam3d_body.py::test_pipeline_is_built_from_a_checkpoint_directory
+tests/diffusion/models/sam3d_body/test_sam3d_body.py::test_backbone_precision_follows_dtype
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+    warnings.warn(
+
+tests/diffusion/lora/test_diffusion_lora.py::test_diffusion_model[omni_runner0]
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread orchestrator
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+      self.run()
+    File "/usr/lib/python3.12/threading.py", line 1010, in run
+      self._target(*self._args, **self._kwargs)
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+      loop.run_until_complete(_run_orchestrator())
+    File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+      return future.result()
+             ^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+      self._initialize_stages(stage_init_timeout)
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+      self._runtime.initialize()
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 360, in initialize
+      raise exc
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 341, in initialize
+      initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1159, in _initialize_stage_replicas
+      raise primary_exc
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1113, in _init_group
+      client = self._initialize_replica(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1349, in _initialize_replica
+      return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_runtime.py", line 1470, in _initialize_local_diffusion_replica
+      client, resources = launch_diffusion_stage_replica(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_engine_startup.py", line 1716, in launch_diffusion_stage_replica
+      client = initialize_diffusion_stage(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/engine/stage_init_utils.py", line 2214, in initialize_diffusion_stage
+      return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+      return InlineStageDiffusionClient(model, od_config, metadata)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+      self._engine = DiffusionEngine.make_engine(self.od_config)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1568, in make_engine
+      engine.run_startup_warmup()
+    File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 1923, in run_startup_warmup
+      self._dummy_run()
+    File "~/vo-worktrees/sam3d-body/vllm_omni/diffusion/diffusion_engine.py", line 2077, in _dummy_run
+      raise RuntimeError(f"Dummy run failed: {output.error}")
+  RuntimeError: Dummy run failed: CalledProcessError: Command '['/usr/bin/gcc', '~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmps329noed/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib/x86_64-linux-gnu', '-I~/vllm-omni/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmps329noed', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+  
+  Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+  
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/diffusion/model_loader/test_diffusers_loader.py::test_get_all_weights
+tests/diffusion/model_loader/test_diffusers_loader.py::test_load_model
+  ~/vllm-omni/.venv/lib/python3.12/site-packages/numpy/_core/function_base.py:183: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    y = conv.wrap(y.astype(dtype, copy=False))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+=========================== short test summary info ============================
+ERROR tests/diffusion/lora/test_diffusion_lora.py::test_diffusion_model[omni_runner0]
+ERROR tests/diffusion/lora/test_images_generations_lora.py::test_images_generations_per_request_lora_switching[zimage_turbo_lora]
+1138 passed, 4 skipped, 43 warnings, 2 errors in 879.24s (0:14:39)
+exit 1

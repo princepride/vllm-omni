@@ -1,0 +1,15 @@
+W1201 21:48:53.713000 92866 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 21:48:53.714000 92866 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 21:48:53.715000 92866 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{'crops': 1, 'seconds_median': 0.1197, 'seconds_min': 0.1169, 'seconds_max': 0.1206, 'ms_per_body_median': 119.742, 'peak_allocated_gib': 4.2417, 'activations_gib': 0.1508, 'reserved_gib': 4.4121}
+{'crops': 2, 'seconds_median': 0.1541, 'seconds_min': 0.153, 'seconds_max': 0.1567, 'ms_per_body_median': 77.06, 'peak_allocated_gib': 4.2972, 'activations_gib': 0.2063, 'reserved_gib': 4.4531}
+{'crops': 4, 'seconds_median': 0.2291, 'seconds_min': 0.2278, 'seconds_max': 0.2295, 'ms_per_body_median': 57.2699, 'peak_allocated_gib': 4.4718, 'activations_gib': 0.3809, 'reserved_gib': 4.6348}
+{'crops': 8, 'seconds_median': 0.3698, 'seconds_min': 0.3683, 'seconds_max': 0.3706, 'ms_per_body_median': 46.2191, 'peak_allocated_gib': 4.8209, 'activations_gib': 0.7301, 'reserved_gib': 5.4297}
+{'crops': 16, 'seconds_median': 0.6809, 'seconds_min': 0.6796, 'seconds_max': 0.6873, 'ms_per_body_median': 42.554, 'peak_allocated_gib': 5.5206, 'activations_gib': 1.4298, 'reserved_gib': 6.6895}
+{'crops': 32, 'seconds_median': 1.2419, 'seconds_min': 1.2396, 'seconds_max': 1.2446, 'ms_per_body_median': 38.8078, 'peak_allocated_gib': 6.919, 'activations_gib': 2.8282, 'reserved_gib': 9.2051}
+{'crops': 64, 'seconds_median': 2.4158, 'seconds_min': 2.4132, 'seconds_max': 2.4355, 'ms_per_body_median': 37.7473, 'peak_allocated_gib': 9.7112, 'activations_gib': 5.6204, 'reserved_gib': 14.2324}
+{'crops': 128, 'seconds_median': 4.7545, 'seconds_min': 4.7524, 'seconds_max': 4.7621, 'ms_per_body_median': 37.1449, 'peak_allocated_gib': 15.2998, 'activations_gib': 11.209, 'reserved_gib': 24.2812}
+{'crops': 256, 'seconds_median': 9.4368, 'seconds_min': 9.4325, 'seconds_max': 9.444, 'ms_per_body_median': 36.8624, 'peak_allocated_gib': 26.4732, 'activations_gib': 22.3823, 'reserved_gib': 44.377}

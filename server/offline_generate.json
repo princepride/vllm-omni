@@ -1,0 +1,177 @@
+{
+ "commit": "6fd05d9ee40ebe8c9f354967beecdb97d76271b8",
+ "call": "Omni(model=<snapshot>).generate({'prompt': '', 'multi_modal_data': {'video': <path>}}, OmniDiffusionSamplingParams(extra_args={'frames': ..., 'use_masks': True, 'return_vertices': True}))",
+ "seconds_first_call": 2.789177894126624,
+ "payload_layout": {
+  "width": 480,
+  "height": 832,
+  "fps": 24.0,
+  "num_frames": 124,
+  "frames": "list[124]",
+  "focal_length": [
+   [
+    211
+   ],
+   "float32"
+  ],
+  "camera_translation": [
+   [
+    211,
+    3
+   ],
+   "float32"
+  ],
+  "keypoints_3d": [
+   [
+    211,
+    70,
+    3
+   ],
+   "float32"
+  ],
+  "keypoints_2d": [
+   [
+    211,
+    70,
+    2
+   ],
+   "float32"
+  ],
+  "global_rotation": [
+   [
+    211,
+    3
+   ],
+   "float32"
+  ],
+  "body_pose": [
+   [
+    211,
+    133
+   ],
+   "float32"
+  ],
+  "hand_pose": [
+   [
+    211,
+    108
+   ],
+   "float32"
+  ],
+  "shape": [
+   [
+    211,
+    45
+   ],
+   "float32"
+  ],
+  "scale": [
+   [
+    211,
+    28
+   ],
+   "float32"
+  ],
+  "frame_index": [
+   [
+    211
+   ],
+   "int32"
+  ],
+  "id": [
+   [
+    211
+   ],
+   "int32"
+  ],
+  "box": [
+   [
+    211,
+    4
+   ],
+   "float32"
+  ],
+  "vertices": [
+   [
+    211,
+    18439,
+    3
+   ],
+   "float16"
+  ],
+  "faces": [
+   [
+    36874,
+    3
+   ],
+   "int32"
+  ]
+ },
+ "vs_reference_masks_default": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 0.01955777406692505,
+   "mean": 0.0007658521203960713,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 0.0135498046875,
+   "mean": 0.00019630891855455527,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 0.031232833862304688,
+   "mean": 0.0010282478014251443,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 1.615285873413086e-05,
+   "mean": 1.0911087935594003e-06,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 4.279613494873047e-05,
+   "mean": 8.706023970911118e-07,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 1.3135373592376709e-05,
+   "mean": 1.4865329688838662e-06,
+   "unit": ""
+  },
+  "shape": {
+   "max": 3.802776336669922e-05,
+   "mean": 4.2036361109588944e-06,
+   "unit": ""
+  },
+  "scale": {
+   "max": 5.5417418479919434e-05,
+   "mean": 5.7580935540681575e-06,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "other_video_inputs": {
+  "uint8 array [T, H, W, 3]": {
+   "seconds": 1.7164805079810321,
+   "fps": null,
+   "num_frames": 124,
+   "keypoints_3d_max_abs_mm_vs_file_path_call": 0.0010095536708831787
+  },
+  "list of uint8 arrays [H, W, 3]": {
+   "seconds": 1.701408721972257,
+   "fps": null,
+   "num_frames": 124,
+   "keypoints_3d_max_abs_mm_vs_file_path_call": 0.0008344650268554688
+  }
+ }
+}
