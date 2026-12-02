@@ -4,8 +4,9 @@ Every table from "Environment" to "Provenance" below is printed by
 `python scripts/make_numbers.py` from the raw files of this bundle; the file
 behind each table is named above it. `python scripts/make_numbers_md.py`
 writes this file. All vLLM-Omni measurements are from one run of
-`scripts/run_port_measurements.sh` on the final commit of the branch
-(`logs/measured_commit.txt`). Inputs: one public clip
+`scripts/run_port_measurements.sh` on commit `d22f52051`
+(`logs/measured_commit.txt`); the final commit `8c3f99e1b` differs from it in
+the recipe text only (`checks/measured_to_final.diff`). Inputs: one public clip
 (`inputs/park-two-people-dog.mp4`, 124 frames, 480x832, two people) with the
 boxes and masks SAM 3 returned for it (211 person instances), passed on
 unchanged.
@@ -379,15 +380,15 @@ The API page (`docs/serving/video_bodies_api.md`) and the recipe (`recipes/faceb
 | Focal length 629 px instead of 960 px: distance 0.93 to 0.99 times that ratio; keypoints 32 mm apart on average | 629.4 and 960.5 px; 0.933 to 0.986; 32.4 mm | within |
 | Float16 moves a vertex coordinate by at most 0.5 mm (recipe: 0.08 mm on average) | 0.488 mm, 0.077 mm | within |
 
-Figures this run falls outside of: 3: Recipe: port about 80 ms per body at batch 1; Recipe: port about 44 ms per body at the reference's batching; Recipe: port about 7 ms per body at 64 crops, 7.4 to 7.7 ms end to end.
+Figures this run fell outside of at the measured commit: the three port rows of the recipe's performance table. They were widened at the final commit to cover this run.
 
 The node's CPUs were shared with other jobs during the run; `logs/node_load.txt` has its load average from 00:01:54 UTC on (the run started at 23:44 UTC, `performance/port.json` was written first). In `performance/port.json` the per-repetition totals of the batch-1, per-frame and end-to-end scopes are spread wider than in the other scopes, while their median per-call times are not.
 
 Not backed by a file in this bundle: the upper ends of the ranges for the warm-up, the startup and the first request after startup, and the 3.0 s for the request with meshes on a shared GPU (earlier runs); and the general statements that a box much larger than the person or covering two people degrades the result, that a child or a very tall person is placed too far or too near, and that truncated bodies are completed by guesswork. `PIL` frames for `Omni.generate` are covered by a unit test only.
 
-## Checks on the final commit
+## Checks on the measured commit
 
-Commit: `d22f52051b80312e74becef3bead3cfbafebd620`.
+Commit: `d22f52051b80312e74becef3bead3cfbafebd620`. On the final commit `pre-commit` gave the same result (`checks/pre_commit_final_commit.txt`); its diff touches only the recipe.
 
 | Check | Result | File |
 | --- | --- | --- |
