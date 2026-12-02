@@ -1,0 +1,73 @@
+W1202 01:16:45.725000 457668 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:16:45.726000 457668 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:16:45.727000 457668 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{
+ "network/batch_1": {
+  "bodies": 211,
+  "forwards_per_repetition": 211,
+  "repetitions": 5,
+  "seconds_all_bodies_median": 16.81819925457239,
+  "seconds_all_bodies_min": 16.697167786303908,
+  "seconds_all_bodies_max": 17.106189526151866,
+  "ms_per_body_median": 79.70710547190707,
+  "ms_per_body_min": 79.13349661755406,
+  "ms_per_body_max": 81.07198827560126,
+  "ms_per_call_median": 79.6511061489582,
+  "ms_per_call_min": 76.75111293792725,
+  "ms_per_call_max": 122.26576684042811
+ },
+ "network/per_frame": {
+  "bodies": 211,
+  "forwards_per_repetition": 113,
+  "repetitions": 5,
+  "seconds_all_bodies_median": 9.39732848154381,
+  "seconds_all_bodies_min": 9.302644356619567,
+  "seconds_all_bodies_max": 9.465833491180092,
+  "ms_per_body_median": 44.5371018082645,
+  "ms_per_body_min": 44.08836187971359,
+  "ms_per_body_max": 44.86177010037958,
+  "ms_per_call_median": 81.7487551830709,
+  "ms_per_call_min": 77.77889212593436,
+  "ms_per_call_max": 207.73883815854788
+ },
+ "network/chunk_64": {
+  "bodies": 211,
+  "forwards_per_repetition": 4,
+  "repetitions": 5,
+  "seconds_all_bodies_median": 1.5572741366922855,
+  "seconds_all_bodies_min": 1.5381769142113626,
+  "seconds_all_bodies_max": 1.598125723656267,
+  "ms_per_body_median": 7.380446145461069,
+  "ms_per_body_min": 7.289937982044373,
+  "ms_per_body_max": 7.574055562351976,
+  "ms_per_call_median": 458.05855514481664,
+  "ms_per_call_min": 175.89979385957122,
+  "ms_per_call_max": 476.06336371973157
+ },
+ "end_to_end": {
+  "bodies": 211,
+  "forwards_per_repetition": 1,
+  "repetitions": 5,
+  "seconds_all_bodies_median": 1.6453735991381109,
+  "seconds_all_bodies_min": 1.644005246926099,
+  "seconds_all_bodies_max": 1.6486850646324456,
+  "ms_per_body_median": 7.797979142834649,
+  "ms_per_body_min": 7.791494061261133,
+  "ms_per_body_max": 7.813673292096899,
+  "ms_per_call_median": 1645.3735991381109,
+  "ms_per_call_min": 1644.005246926099,
+  "ms_per_call_max": 1648.6850646324456
+ },
+ "memory_gib": {
+  "allocated_after_load": 2.462352752685547,
+  "peak_allocated_network/batch_1": 2.613095283508301,
+  "peak_allocated_network/per_frame": 2.613095283508301,
+  "peak_allocated_network/chunk_64": 5.975236415863037,
+  "peak_allocated_end_to_end": 5.975236415863037,
+  "reserved_at_end": 10.380859375
+ },
+ "cpu_crop_ms_per_body_first_pass": 0.34213281938391277
+}

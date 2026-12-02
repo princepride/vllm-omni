@@ -1,23 +1,150 @@
+diff --git a/docs/serving/video_bodies_api.md b/docs/serving/video_bodies_api.md
+index 38dd31078..9aa1e2b9e 100644
+--- a/docs/serving/video_bodies_api.md
++++ b/docs/serving/video_bodies_api.md
+@@ -295,7 +295,7 @@ upload, decoding and JSON:
+ | ------- | ------ | -------- | ---- |
+ | Boxes only | 211 | 1.6 MB | 1.9 s |
+ | Boxes and masks | 211 | 1.6 MB | 1.9 to 2.0 s |
+-| Boxes, masks, intrinsics and `return_vertices=true` | 211 | 27.7 MB | about 2.6 s |
++| Boxes, masks, intrinsics and `return_vertices=true` | 211 | 27.7 MB | 2.6 to 2.7 s |
+ | One still image, two people | 2 | 17 kB | 0.12 s |
+ 
+ Times are medians of five requests. They differed by a few hundredths of a
+@@ -304,7 +304,7 @@ meshes took 3.0 s.
+ 
+ - **Batching.** Person crops are batched across frames and people, 64 per
+   forward: about 7 ms per body in full batches. A forward of a single crop
+-  takes 70 to 85 ms.
++  takes 70 to 90 ms.
+ - **One request at a time.** The model handles requests one after another;
+   a request that arrives while another is running waits for it. Of two
+   requests of 1.9 to 2.0 s sent together, one finished after about 2 s and
 diff --git a/recipes/facebook/SAM-3D-Body-B300.md b/recipes/facebook/SAM-3D-Body-B300.md
-index 47074b8df..ef4b55fe0 100644
+index 47074b8df..44559f168 100644
 --- a/recipes/facebook/SAM-3D-Body-B300.md
 +++ b/recipes/facebook/SAM-3D-Body-B300.md
-@@ -129,12 +129,14 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -110,7 +110,7 @@ and masks, the tracker's `frames` passed on unchanged.
+   | ------- | ------ | ---- |
+   | Boxes only | 211 | 1.9 s |
+   | Boxes and masks | 211 | 1.9 to 2.0 s |
+-  | Boxes, masks, per-frame intrinsics, `return_vertices=true` (27.7 MB response) | 211 | about 2.6 s |
++  | Boxes, masks, per-frame intrinsics, `return_vertices=true` (27.7 MB response) | 211 | 2.6 to 2.7 s |
+   | One still image, two people | 2 | 0.12 s |
+ 
+ - Startup and first request: the server warms the network up with batches of
+@@ -120,7 +120,7 @@ and masks, the tracker's `frames` passed on unchanged.
+   a batch size not seen before is slower the first time. `--enforce-eager`
+   skips the warm-up.
+ - Batching: person crops of all frames and people are batched, 64 per forward.
+-  One forward takes 70 to 85 ms for 1 crop and about 105 ms for 8, 245 ms
++  One forward takes 70 to 90 ms for 1 crop and about 105 ms for 8, 245 ms
+   for 32, 445 ms for 64 (7 ms per body) and 840 ms for 128 (6.6 ms per body).
+   Requests are handled one after another.
+ - Against the reference implementation (same GPU, same 211 crops with masks,
+@@ -128,13 +128,15 @@ and masks, the tracker's `frames` passed on unchanged.
+ 
    | | Batching | Network per body | End to end per body | Peak allocated |
    | --- | --- | --- | --- | --- |
-   | Reference | people of one frame (1 or 2) | 73 ms | 126 ms | 3.5 GiB |
+-  | Reference | people of one frame (1 or 2) | 73 ms | 126 ms | 3.5 GiB |
 -  | This port | 1 | about 80 ms | — | 2.6 GiB |
 -  | This port | people of one frame (1 or 2) | about 44 ms | — | 2.6 GiB |
 -  | This port | 64 (production) | about 7 ms | 7.4 to 7.7 ms | 6.0 GiB |
-+  | This port | 1 | 80 to 90 ms | — | 2.6 GiB |
++  | Reference | people of one frame (1 or 2) | 72 to 73 ms | 126 to 130 ms | 3.5 GiB |
++  | This port | 1 | 70 to 90 ms | — | 2.6 GiB |
 +  | This port | people of one frame (1 or 2) | 44 to 47 ms | — | 2.6 GiB |
 +  | This port | 64 (production) | about 7 ms | 7.4 to 8.0 ms | 6.0 GiB |
  
    End to end is from decoded frames to results as arrays: the reference's
 -  `process_one_image` per frame, this port's whole-clip call.
-+  `process_one_image` per frame, this port's whole-clip call. The port's
-+  ranges span three runs; the reference was measured once, on a quieter node
-+  than the last port run.
++  `process_one_image` per frame, this port's whole-clip call. The ranges
++  cover two runs of both sides, one of them with the reference and the port
++  measured back to back under the same node load.
  - Memory usage: 2.5 GiB of weights and rig. A 64-crop forward peaks at 6.0 GiB
    allocated (9.5 GiB for 128); the server process held 10 GiB of GPU memory
    after startup and after the requests above.
+@@ -142,8 +144,8 @@ and masks, the tracker's `frames` passed on unchanged.
+   boxes, masks and intrinsics, over all 211 bodies, the server's responses
+   are within 0.02 mm in 3D keypoints and in camera translation and within
+   0.01 px in 2D keypoints with boxes only, and within 0.05 mm and 0.02 px
+-  with masks. Two runs of the same request differ by up to 0.001 mm
+-  in 3D keypoints.
++  with masks. Repeating a request moves 3D keypoints by up to about
++  0.002 mm and camera translation by up to about 0.01 mm.
+ - Batch invariance: a crop reconstructed alone and inside a batch of 8, 64 or
+   128 crops differs by less than 0.01 mm in 3D keypoints. With masks, 64-crop
+   batches differ from single crops by 0.02 mm (8 and 128 by less than
+diff --git a/tests/entrypoints/openai_api/test_video_bodies.py b/tests/entrypoints/openai_api/test_video_bodies.py
+index 5a90097b2..825008038 100644
+--- a/tests/entrypoints/openai_api/test_video_bodies.py
++++ b/tests/entrypoints/openai_api/test_video_bodies.py
+@@ -5,6 +5,8 @@
+ import io
+ import json
+ import os
++import subprocess
++import sys
+ from argparse import Namespace
+ from collections.abc import AsyncIterator
+ from dataclasses import dataclass
+@@ -345,3 +347,18 @@ def test_video_bodies_is_rejected_for_models_without_support():
+     )
+     assert response.status_code == HTTPStatus.BAD_REQUEST
+     assert "does not support 3D body estimation" in response.text
++
++
++def test_api_server_imports_without_the_sam_licensed_package():
++    """The shared API server does not load the SAM-licensed code at import time."""
++    code = (
++        "import importlib.abc, sys\n"
++        "class Block(importlib.abc.MetaPathFinder):\n"
++        "    def find_spec(self, name, path, target=None):\n"
++        "        if name.startswith('vllm_omni.diffusion.models.sam3d_body.sam_licensed'):\n"
++        "            raise ImportError(name)\n"
++        "sys.meta_path.insert(0, Block())\n"
++        "import vllm_omni.entrypoints.openai.api_server\n"
++        "assert not any(m.startswith('vllm_omni.diffusion.models.sam3d_body.sam_licensed') for m in sys.modules)\n"
++    )
++    subprocess.run([sys.executable, "-c", code], check=True)
+diff --git a/vllm_omni/entrypoints/openai/video/bodies/helpers.py b/vllm_omni/entrypoints/openai/video/bodies/helpers.py
+index 5af9ca492..d4d5cd48d 100644
+--- a/vllm_omni/entrypoints/openai/video/bodies/helpers.py
++++ b/vllm_omni/entrypoints/openai/video/bodies/helpers.py
+@@ -18,7 +18,7 @@ instances.
+ Decoding and rendering run in worker threads but hold the interpreter lock, so
+ they still delay the server's other requests: by about 0.1 s for 4096
+ instances at the measured mask size, by about half a second for a ``frames``
+-part at the limit, and by 0.6 to 0.7 s while the response for 4096 bodies is
++part at the limit, and by about 0.7 s while the response for 4096 bodies is
+ rendered.
+ """
+ 
+@@ -38,7 +38,6 @@ from fastapi import HTTPException, Request, UploadFile
+ 
+ from vllm_omni.diffusion.models.sam3d_body.inputs import check_vertices_limit, parse_frames, parse_intrinsics
+ from vllm_omni.diffusion.models.sam3d_body.payload import BODY_FIELDS, VideoBodiesPayload
+-from vllm_omni.diffusion.models.sam3d_body.sam_licensed.keypoints import KEYPOINT_NAMES, SKELETON
+ from vllm_omni.entrypoints.openai.app_state import _get_diffusion_od_config
+ from vllm_omni.entrypoints.openai.protocol.videos import VideoBodiesFrame, VideoBodiesResponse, VideoBody
+ 
+@@ -200,6 +199,11 @@ def encode_vertices_npz(payload: VideoBodiesPayload) -> bytes:
+ def build_video_bodies_response(payload: VideoBodiesPayload, model_name: str | None) -> VideoBodiesResponse:
+     """Build the response model for a payload.
+ 
++    The keypoint names and skeleton come from the SAM-licensed package and are
++    imported here rather than at module load, so the API server, which imports
++    this module for every model, loads that package only when it answers a
++    body request.
++
+     Args:
+         payload: The pipeline's payload.
+         model_name: Served model name to report.
+@@ -208,6 +212,8 @@ def build_video_bodies_response(payload: VideoBodiesPayload, model_name: str | N
+         The response, with one entry per requested frame in frame order and
+         the meshes as a base64 NPZ when the payload holds them.
+     """
++    from vllm_omni.diffusion.models.sam3d_body.sam_licensed.keypoints import KEYPOINT_NAMES, SKELETON
++
+     frames: dict[int, list[VideoBody]] = {int(index): [] for index in payload["frames"]}
+     num_bodies = len(payload["id"]) if "id" in payload else 0
+     arrays = cast(Mapping[str, np.ndarray], payload)

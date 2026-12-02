@@ -5,8 +5,9 @@ Every table from "Environment" to "Provenance" below is printed by
 behind each table is named above it. `python scripts/make_numbers_md.py`
 writes this file. All vLLM-Omni measurements are from one run of
 `scripts/run_port_measurements.sh` on commit `d22f52051`
-(`logs/measured_commit.txt`); the final commit `8c3f99e1b` differs from it in
-the recipe text only (`checks/measured_to_final.diff`). Inputs: one public clip
+(`logs/measured_commit.txt`); the final commit (`checks/final_commit.txt`)
+differs from it in text, one test and one non-numeric code change
+(`checks/measured_to_final.diff`, README). Inputs: one public clip
 (`inputs/park-two-people-dog.mp4`, 124 frames, 480x832, two people) with the
 boxes and masks SAM 3 returned for it (211 person instances), passed on
 unchanged.
@@ -127,6 +128,19 @@ Sources: `performance/reference.json`, `performance/port.json` (raw per-call rec
 | Port, end to end (`estimate`, whole clip) | 64 (production) | 1 | 8.00 (7.53 to 8.61) | 1687.7 (1589.3 to 1817.0) | 5.98 |
 
 Allocated after load: reference 3.30 GiB, port 2.46 GiB. The reference's network peak includes 1.27 GiB of prepared input batches held on the GPU by the measurement; its end-to-end peak does not.
+
+## Performance, back-to-back pair
+
+Sources: `performance/same_session/reference.json`, `performance/same_session/port.json`, logs and `node_load.txt` (load average 10 to 15 on 24 cores) in the same directory. Made by an independent reviewer on code equal to the measured commit's, reference first and port right after, on GPU 1; same 211 crops with masks, BF16, warm, 5 repetitions. Median per body (per call).
+
+| Implementation and scope | Batching | ms per body | ms per call |
+| --- | --- | --- | --- |
+| Reference, network | people of one frame (1 or 2) | 71.57 | 132.4 |
+| Reference, end to end (`process_one_image`) | people of one frame (1 or 2) | 129.70 | 237.4 |
+| Port, network | 1 | 79.71 | 79.7 |
+| Port, network | people of one frame (1 or 2) | 44.54 | 81.7 |
+| Port, network | 64 (production) | 7.38 | 458.1 |
+| Port, end to end (`estimate`, whole clip) | 64 (production) | 7.80 | 1645.4 |
 
 ## Capacity: one forward against the number of crops
 
@@ -336,6 +350,9 @@ files under vllm_omni/diffusion/models/sam3d_body/sam_licensed/ in the wheel (by
 
 ## Figures in the documentation against this run
 
+This table compares the text of the measured commit. The final commit (`checks/measured_to_final.diff`) widens the meshes request to 2.6 to 2.7 s, the single-crop forward to 70 to 90 ms, the reference to 72 to 73 ms and 126 to 130 ms per body, and the repeat bound to about 0.002 mm in 3D keypoints and 0.01 mm in camera translation (an independent review measured 0.0013 mm and 0.006 mm), to cover this run and the back-to-back pair.
+
+
 The API page (`docs/serving/video_bodies_api.md`) and the recipe (`recipes/facebook/SAM-3D-Body-B300.md`) of the final commit quote the figures below. Timings are given there as ranges or rounded values, because they differ between runs; the ranges come from earlier runs whose files are not in this bundle. The last column is computed by `scripts/make_numbers_md.py`: "within" when this run's value lies in the stated range or rounds to the stated figure, "OUTSIDE" otherwise.
 
 | Documentation says | This run | |
@@ -388,7 +405,7 @@ Not backed by a file in this bundle: the upper ends of the ranges for the warm-u
 
 ## Checks on the measured commit
 
-Commit: `d22f52051b80312e74becef3bead3cfbafebd620`. On the final commit `pre-commit` gave the same result (`checks/pre_commit_final_commit.txt`); its diff touches only the recipe.
+Commit: `d22f52051b80312e74becef3bead3cfbafebd620`. The checks on the final commit are in `final_commit/`.
 
 | Check | Result | File |
 | --- | --- | --- |

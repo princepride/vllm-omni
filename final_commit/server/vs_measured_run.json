@@ -1,0 +1,65 @@
+{
+ "final_commit": "be6104b1856cf902e5e328c58e33c4a655cc42d6",
+ "measured_run_responses": "server/*.json",
+ "comparison": {
+  "boxes_default": {
+   "bodies": 211,
+   "other_fields_equal": {
+    "model": true,
+    "width": true,
+    "height": true,
+    "num_frames": true,
+    "fps": true,
+    "keypoint_names": true,
+    "skeleton": true,
+    "convention": true
+   },
+   "max_abs_diff_m_or_px": {
+    "keypoints_3d": 8.000000000230045e-07,
+    "keypoints_2d": 0.0006999999999948159,
+    "camera_translation": 3.4000000006528808e-06
+   },
+   "ids_and_frames_equal": true
+  },
+  "masks_default": {
+   "bodies": 211,
+   "other_fields_equal": {
+    "model": true,
+    "width": true,
+    "height": true,
+    "num_frames": true,
+    "fps": true,
+    "keypoint_names": true,
+    "skeleton": true,
+    "convention": true
+   },
+   "max_abs_diff_m_or_px": {
+    "keypoints_3d": 8.000000000230045e-07,
+    "keypoints_2d": 0.0006999999999948159,
+    "camera_translation": 3.0000000013075123e-06
+   },
+   "ids_and_frames_equal": true
+  },
+  "masks_intrinsics_vertices": {
+   "bodies": 211,
+   "other_fields_equal": {
+    "model": true,
+    "width": true,
+    "height": true,
+    "num_frames": true,
+    "fps": true,
+    "keypoint_names": true,
+    "skeleton": true,
+    "convention": true
+   },
+   "max_abs_diff_m_or_px": {
+    "keypoints_3d": 1.470000000003413e-06,
+    "keypoints_2d": 0.0005800000000135697,
+    "camera_translation": 2.000000000279556e-06
+   },
+   "ids_and_frames_equal": true,
+   "vertices_max_abs_diff_m": 0.0009765625,
+   "faces_equal": true
+  }
+ }
+}

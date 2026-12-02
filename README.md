@@ -8,10 +8,25 @@ Everything on the vLLM-Omni side was measured on commit `d22f52051`
 (`logs/measured_commit.txt`) with a clean worktree
 (`logs/worktree_status_at_measurement.txt` is empty), by one run of
 `scripts/run_port_measurements.sh`, and the checks in `checks/` ran on it. The
-final commit of the branch (`checks/final_commit.txt`, `8c3f99e1b`) differs
-from it in three rows and one sentence of the recipe, which were widened to
-cover this run's port timings (`checks/measured_to_final.diff`);
-`checks/pre_commit_final_commit.txt` is `pre-commit` on the final commit. Nothing was patched for the
+final commit of the branch is in `checks/final_commit.txt`;
+`checks/measured_to_final.diff` is the complete difference. It changes the
+recipe's and the API page's figures (widened to cover this run and the
+back-to-back pair below), one docstring, and one piece of code that does not
+touch the numerics: the API helpers import the keypoint names from the
+SAM-licensed package when they render a response instead of at module load,
+with a test that the API server imports without that package.
+`final_commit/` holds the checks on the final commit (`pytest.txt`,
+`pre_commit.txt`, `added_comments.txt`, `docstrings.txt`) and a served
+comparison (`server/vs_measured_run.json`): boxes only, with masks, and with
+meshes, 211 bodies each, all within 0.0015 mm in 3D keypoints, 0.0034 mm in
+camera translation and 0.0007 px of this run's responses, vertices within one
+float16 step.
+
+`performance/same_session/` is a second performance pair, made by an
+independent reviewer on code equal to the measured commit's: the reference
+(`perf_reference.py`) and then the port (`perf_port.py`) back to back on the
+same GPU under the same node load (`node_load.txt`). The main run's
+`performance/reference.json` was made hours before `performance/port.json`. Nothing was patched for the
 measurements: the pipeline is built by its own constructor and loaded through
 its own `load_weights`, with the production chunk size (64 crops per forward)
 and the production defaults.
@@ -89,7 +104,7 @@ commit and were produced once, on the same GPU.
 
 | File | Content |
 | --- | --- |
-| `final_commit.txt`, `measured_to_final.diff`, `pre_commit_final_commit.txt` | The final commit, its difference from the measured commit, and `pre-commit` on it; the other files below ran on the measured commit |
+| `final_commit.txt`, `measured_to_final.diff` | The final commit and its difference from the measured commit; the other files below ran on the measured commit, and the checks on the final commit are in `final_commit/` |
 | `added_comments.txt` | `python scripts/check_added_comments.py <repo> 7680212cd`: comments added by `git diff 7680212cd...HEAD` outside Markdown, license headers and tool directives exempt |
 | `docstrings.txt` | `python scripts/check_docstrings.py <repo>`: classes and functions of the new files without a docstring |
 | `pytest_new_tests.txt`, `pytest_wider_set.txt` | The new tests, and a wider set around the shared files the change touches (commands in `numbers.md`) |

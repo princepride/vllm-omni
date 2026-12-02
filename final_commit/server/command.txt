@@ -1,0 +1,1 @@
+vllm serve <snapshot> --omni --host 127.0.0.1 --port 8435 --served-model-name sam-3d-body-dinov3   (CUDA_VISIBLE_DEVICES=1, HF_HUB_OFFLINE=1); requests as boxes_default, masks_default and masks_intrinsics_vertices in scripts/server_requests.sh
