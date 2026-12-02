@@ -1,6 +1,6 @@
 {
- "first": "$HOME/deploy/experiments/2026-12-01-da3-integration/final_run/server/large11",
- "second": "$HOME/deploy/experiments/2026-12-01-da3-integration/evidence/server/large11",
+ "first": "server/large11",
+ "second": "final_commit/server/large11",
  "responses": {
   "park_default.json": {
    "cameras_equal": true,

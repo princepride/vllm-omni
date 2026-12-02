@@ -1,4 +1,0 @@
-$ CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 python -m pytest tests/diffusion/models/depth_anything_3 tests/diffusion/models/video_depth_anything tests/entrypoints/openai_api/test_video_depth.py tests/model_tests/diffusion/test_alignment.py -q -rs   # HEAD 1e8324956
-........................................................................ [ 98%]
-.                                                                        [100%]
-73 passed in 182.41s (0:03:02)

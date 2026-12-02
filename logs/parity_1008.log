@@ -14,17 +14,17 @@ W1201 19:40:32.530000 4167287 torch/_library/opaque_object.py:288] register_opaq
 W1201 19:40:32.531000 4167287 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
 FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
 Quack FP8 unavailable, using FlashInfer: No module named 'cutlass'
-[93m[WARN ] Dependency `gsplat` is required for rendering 3DGS. Install via: pip install git+https://github.com/nerfstudio-project/gsplat.git@0b4dddf04cb687367602c01196913cde6a743d70[0m
-[97m[INFO ] using MLP layer as FFN[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[WARN ] Dependency `gsplat` is required for rendering 3DGS. Install via: pip install git+https://github.com/nerfstudio-project/gsplat.git@0b4dddf04cb687367602c01196913cde6a743d70
+[INFO ] using MLP layer as FFN
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 large11 robot {'fp32': False, 'bf16': False, 'fp16': False}
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 large11 park {'fp32': False, 'bf16': False, 'fp16': False}

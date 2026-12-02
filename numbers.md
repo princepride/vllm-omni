@@ -409,7 +409,7 @@ With `OMP_NUM_THREADS=1` (`final_commit/perf/stage_split_large11_omp1.json`):
 | park | no | 124 | 1.11 | 0.18 | 0.51 (0.48 to 0.59) | 0.50 | — | 0.20 | 2.52 |
 | park | yes | 124 | 1.11 | 0.32 | 0.49 (0.48 to 0.79) | 0.47 | 2.04 | 0.53 | 4.98 |
 
-Without a thread limit, one thread per core (`final_commit/perf/stage_split_large11.json`, `stage_split_large11_first_attempt.json`), decoding and preprocessing took 0.5 to 8.2 s per call while the load average was 6 to 30 on 24 cores, and the other stages were as above. The default request of the measured run took 2.18 s (robot) and 2.31 s (park) over HTTP, which matches the sums with a thread limit.
+Without a thread limit, one thread per core (`final_commit/perf/stage_split_large11.json`, `stage_split_large11_first_attempt.json`), decoding and preprocessing took 0.5 to 8.2 s per call while the load average was 6 to 30 on 24 cores, and the other stages were as above. A second run with `OMP_NUM_THREADS=1` is `stage_split_large11_omp1_repeat.json` (sums 2.56 to 5.65 s). The `omp1`, `omp8` and `omp1_repeat` runs partly overlapped on the same GPU and CPUs, so their CPU stages are upper bounds; the forward times agree across all runs. The default request of the measured run took 2.18 s (robot) and 2.31 s (park) over HTTP, which matches the sums with a thread limit.
 
 Depth head above 504 (`final_commit/capacity/head_chunk_memory_large11.json`), synthetic inputs at the view cap, FP16 autocast:
 
@@ -422,7 +422,7 @@ Depth head above 504 (`final_commit/capacity/head_chunk_memory_large11.json`), s
 | 1022x1022 | 31 | port | 1 | 14.29 | 18.65 | 3.16 |
 | 1022x1022 | 31 | chunks of 8 views, as the reference | 8 | 23.25 | 35.10 | 2.99 |
 
-Checks on `02df080e8`: `final_commit/checks/pytest_final_commit.log` (74 passed, 17 warnings in 259.63s (0:04:19)), `final_commit/checks/pre-commit.log` (every hook with matching files passed), `final_commit/checks/mkdocs_build.log` (`mkdocs build --strict`, exit 0), `checks/diff_checks.txt` (0 added comment lines, 0 missing docstrings).
+Checks on `02df080e8`: `checks/pytest_new_and_touched_02df080e8.log` (74 passed, 17 warnings in 259.63s (0:04:19)), `checks/pre-commit.log` (every hook with matching files passed), `checks/mkdocs_build.log` (`mkdocs build --strict`, exit 0), `checks/diff_checks.txt` (0 added comment lines, 0 missing docstrings).
 
 ## Checks on the measured commit
 
@@ -432,7 +432,7 @@ Source: `checks/`.
 | --- | --- |
 | Added comment lines in the diff, non-Markdown files, excluding SPDX headers and tool directives (`diff_checks.txt`) | 0 in 2911 added lines of 22 files |
 | Added or changed classes and functions without a docstring (`diff_checks.txt`) | 0 (production), 0 (tests) |
-| New and touched model and endpoint tests, CPU (`pytest_new_and_touched_1e8324956.log`) | 73 passed |
+| New and touched model and endpoint tests, CPU, on `1e8324956` | 73 passed (log replaced by `pytest_new_and_touched_02df080e8.log`, 74 passed on the final commit) |
 | Wider set of touched suites, GPU 0 visible (`pytest_wider_1e8324956.log`) | 1316 passed, 5 skipped, 2 errors (real-model LoRA tests; Triton cannot compile its helper without `Python.h` on this machine) |
 | `pre-commit run --from-ref origin/main --to-ref HEAD` and the manual `mypy-3.12` hook (`pre-commit.log`) | all hooks with matching files passed |
 | `mkdocs build --strict` (`mkdocs_build.log`) | built, exit status 0 |

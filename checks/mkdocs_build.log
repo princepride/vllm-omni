@@ -1,4 +1,4 @@
-$ CUDA_VISIBLE_DEVICES= PYTHONPATH=$PWD mkdocs build --strict -d <scratch>/site   # HEAD 1e8324956
+# mkdocs build --strict in a clone of the branch at 02df080e815c0eb79b9640696cf413bf02b3e99c
 
  │  Material for MkDocs reaches end of life on May 5, 2027.
  │  Critical fixes and security updates continue until that date.
@@ -36,11 +36,11 @@ INFO    -  Updated navigation file: docs/.nav.yml
 INFO    -  Generating vllm-omni argparse documentation
 INFO    -  Argparse generated: docs/generated/argparse_omni/omni_serve.inc.md
 INFO    -  Cleaning site directory
-INFO    -  Building documentation to directory: <scratch>/site
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at $HOME/vo-worktrees/da3/vllm_omni/benchmarks
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at $HOME/vo-worktrees/da3/vllm_omni/diffusion/attention/ops
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at $HOME/vo-worktrees/da3/vllm_omni/diffusion/interaction/modality_handlers
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at $HOME/vo-worktrees/da3/vllm_omni/diffusion/models/mammoth_moda2
+INFO    -  Building documentation to directory: <scratch>
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at <scratch>
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at <scratch>
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at <scratch>
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at <scratch>
 INFO    -  api-autonav: Documenting 'vllm_omni' in virtual file: api/vllm_omni/index.md
 INFO    -  api-autonav: Documenting 'vllm_omni.attention' in virtual file: api/vllm_omni/attention/index.md
 INFO    -  api-autonav: Documenting 'vllm_omni.attention.fish_kvcache_attn' in virtual file: api/vllm_omni/attention/fish_kvcache_attn.md
@@ -2526,5 +2526,5 @@ INFO    -  Doc file 'api/vllm_omni/model_executor/models/minicpmo_4_5/minicpmo_4
 INFO    -  Doc file 'design/feature/attention_backend_selection.md' contains a link '../../user_guide/examples/online_serving/text_to_speech.md#ascend-stage-1-graph-regions', but the doc 'user_guide/examples/online_serving/text_to_speech.md' does not contain an anchor '#ascend-stage-1-graph-regions'.
 INFO    -  Doc file 'design/feature/sequence_parallel.md' contains a link 'diffusion_continuous_batching.md#layout-abstraction', but the doc 'design/feature/diffusion_continuous_batching.md' does not contain an anchor '#layout-abstraction'.
 INFO    -  Doc file 'user_guide/examples/offline_inference/qwen3_omni.md' contains a link '../online_serving/qwen3_omni.md#experimental-dflash-thinker-decoding', but the doc 'user_guide/examples/online_serving/qwen3_omni.md' does not contain an anchor '#experimental-dflash-thinker-decoding'.
-INFO    -  Documentation built in 197.56 seconds
-exit status: 0
+INFO    -  Documentation built in 231.94 seconds
+exit 0

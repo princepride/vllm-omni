@@ -14,119 +14,119 @@ W1201 19:23:05.227000 4153946 torch/_library/opaque_object.py:288] register_opaq
 W1201 19:23:05.228000 4153946 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
 FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
 Quack FP8 unavailable, using FlashInfer: No module named 'cutlass'
-[93m[WARN ] Dependency `gsplat` is required for rendering 3DGS. Install via: pip install git+https://github.com/nerfstudio-project/gsplat.git@0b4dddf04cb687367602c01196913cde6a743d70[0m
-[97m[INFO ] using MLP layer as FFN[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[WARN ] Dependency `gsplat` is required for rendering 3DGS. Install via: pip install git+https://github.com/nerfstudio-project/gsplat.git@0b4dddf04cb687367602c01196913cde6a743d70
+[INFO ] using MLP layer as FFN
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 small robot {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 small park {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] using MLP layer as FFN[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] using MLP layer as FFN
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 base robot {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 base park {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] using MLP layer as FFN[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] using MLP layer as FFN
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 large robot {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 large park {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] using MLP layer as FFN[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] using MLP layer as FFN
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 large11 robot {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 large11 park {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] using SwiGLU layer as FFN[0m
-[93m[WARN ] Dependency 'e3nn' not found. Required for rotating the camera space SH coeff[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] using SwiGLU layer as FFN
+[WARN ] Dependency 'e3nn' not found. Required for rotating the camera space SH coeff
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 giant robot {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 giant park {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] using SwiGLU layer as FFN[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] using SwiGLU layer as FFN
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 giant11 robot {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
-[97m[INFO ] Selecting reference view using strategy: saddle_balanced[0m
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
+[INFO ] Selecting reference view using strategy: saddle_balanced
 giant11 park {'fp32': True, 'bf16': True, 'fp16': True} default view set {'fp32': True, 'bf16': True, 'fp16': True} preprocessing_identical True True
