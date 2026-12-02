@@ -1,0 +1,33 @@
+{
+ "boxes_default": {
+  "model": "jetjodh/sam-3d-body-dinov3",
+  "bodies": 211,
+  "max_abs_diff_vs_measured_run_m_or_px": {
+   "keypoints_3d": 8.60000000005301e-07,
+   "keypoints_2d": 0.0005000000001018634,
+   "camera_translation": 3.999999998782755e-06
+  },
+  "fields_equal": true
+ },
+ "masks_default": {
+  "model": "jetjodh/sam-3d-body-dinov3",
+  "bodies": 211,
+  "max_abs_diff_vs_measured_run_m_or_px": {
+   "keypoints_3d": 8.000000000230045e-07,
+   "keypoints_2d": 0.0008000000000265572,
+   "camera_translation": 4.000000000559112e-06
+  },
+  "fields_equal": true
+ },
+ "masks_intrinsics_vertices": {
+  "model": "jetjodh/sam-3d-body-dinov3",
+  "bodies": 211,
+  "max_abs_diff_vs_measured_run_m_or_px": {
+   "keypoints_3d": 1.1399999999966992e-06,
+   "keypoints_2d": 0.0007000000000516593,
+   "camera_translation": 2.3999999996249244e-06
+  },
+  "fields_equal": true,
+  "vertices_max_abs_diff_m": 0.0009765625
+ }
+}

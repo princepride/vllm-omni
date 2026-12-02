@@ -1,84 +1,129 @@
-W1202 00:17:07.273000 309281 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
-W1202 00:17:07.274000 309281 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
-W1202 00:17:07.275000 309281 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 01:57:42.089000 529905 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:57:42.089000 529905 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:57:42.090000 529905 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
 FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=529905) INFO 12-02 01:59:30 [serve.py:387] Detected diffusion model: jetjodh/sam-3d-body-dinov3
+(MainProcess pid=529905) INFO 12-02 01:59:30 [logo.py:52]        █     █     █▄   ▄█       ▄▀▀▀▀▄ █▄   ▄█ █▄    █ ▀█▀ 
+(MainProcess pid=529905) INFO 12-02 01:59:30 [logo.py:52]  ▄▄ ▄█ █     █     █ ▀▄▀ █  ▄▄▄  █    █ █ ▀▄▀ █ █ ▀▄  █  █  
+(MainProcess pid=529905) INFO 12-02 01:59:30 [logo.py:52]   █▄█▀ █     █     █     █       █    █ █     █ █   ▀▄█  █  
+(MainProcess pid=529905) INFO 12-02 01:59:30 [logo.py:52]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀        ▀▀▀▀  ▀     ▀ ▀     ▀ ▀▀▀ 
+(MainProcess pid=529905) INFO 12-02 01:59:30 [logo.py:52] 
+(APIServer pid=529905) INFO 12-02 01:59:30 [startup.py:38] vLLM server version 0.34.0, serving model jetjodh/sam-3d-body-dinov3
+(APIServer pid=529905) INFO 12-02 01:59:30 [startup.py:96] non-default args: {'model_tag': 'jetjodh/sam-3d-body-dinov3', 'host': '127.0.0.1', 'port': 8436, 'model': 'jetjodh/sam-3d-body-dinov3'}
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-~/vllm-omni/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+(APIServer pid=529905) INFO 12-02 01:59:30 [weight_utils.py:58] Using model weights format ['*']
+(APIServer pid=529905) INFO 12-02 01:59:34 [weight_utils.py:90] Time spent downloading weights for jetjodh/sam-3d-body-dinov3: 4.094707 seconds
+(APIServer pid=529905) INFO 12-02 01:59:34 [omni_base.py:220] [AsyncOmni] Initializing with model jetjodh/sam-3d-body-dinov3
+(APIServer pid=529905) INFO 12-02 01:59:34 [omni_engine_base.py:207] [OmniEngine] Initializing with model jetjodh/sam-3d-body-dinov3
+(APIServer pid=529905) INFO 12-02 01:59:34 [config_factory.py:711] Resolved generic diffusion final_output_type='image' for model_class_name='Sam3DBodyPipeline'.
+(APIServer pid=529905) INFO 12-02 01:59:34 [omni_engine_base.py:388] [OmniEngine] Launching Orchestrator thread with 1 stages
+(APIServer pid=529905) INFO 12-02 01:59:35 [stage_utils.py:178] Stage 0 logical-to-physical device mapping: 0->1
+(APIServer pid=529905) INFO 12-02 01:59:36 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=529905) INFO 12-02 01:59:36 [diffusion_worker.py:600] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=529905) INFO 12-02 01:59:36 [diffusion_worker.py:617] Worker 0: Initialized device and distributed environment.
+(APIServer pid=529905) INFO 12-02 01:59:36 [parallel_state.py:759] Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+(APIServer pid=529905) INFO 12-02 01:59:36 [parallel_state.py:801] SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+(DiffusionWorker pid=529905) INFO 12-02 01:59:45 [weight_utils.py:58] Using model weights format ['assets/mhr_model.pt']
+~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
   warnings.warn(
-[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
-[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
-[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
-[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
-[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m 
-[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[startup.py:38][0m vLLM server version 0.34.0, serving model jetjodh/sam-3d-body-dinov3
-[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[startup.py:96][0m non-default args: {'model_tag': 'jetjodh/sam-3d-body-dinov3', 'host': '127.0.0.1', 'port': 8434, 'model': 'jetjodh/sam-3d-body-dinov3', 'served_model_name': ['sam-3d-body-dinov3']}
-[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:27[0m [90m[weight_utils.py:58][0m Using model weights format ['*']
-[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:33[0m [90m[weight_utils.py:90][0m Time spent downloading weights for jetjodh/sam-3d-body-dinov3: 6.005756 seconds
-[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:33[0m [90m[omni_base.py:220][0m [AsyncOmni] Initializing with model jetjodh/sam-3d-body-dinov3
-[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:33[0m [90m[omni_engine_base.py:207][0m [OmniEngine] Initializing with model jetjodh/sam-3d-body-dinov3
-Traceback (most recent call last):
-  File "~/vllm-omni/.venv/bin/vllm", line 10, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "~/vllm-omni/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 40, in main
-    if maybe_run_omni():
-       ^^^^^^^^^^^^^^^^
-  File "~/vllm-omni/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 34, in maybe_run_omni
-    omni_main()
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/main.py", line 77, in main
-    args.dispatch_function(args)
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/serve.py", line 204, in cmd
-    uvloop.run(omni_run_server(args))
-  File "~/vllm-omni/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
-    return __asyncio.run(
-           ^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
-  File "~/vllm-omni/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
-    return await main
-           ^^^^^^^^^^
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 297, in omni_run_server
-    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 428, in omni_run_server_worker
-    async with (
-  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
-    return await anext(self.gen)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 727, in build_async_omni
-    async_omni = await stack.enter_async_context(
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
-    result = await _enter(cm)
-             ^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
-    return await anext(self.gen)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 846, in build_async_omni_from_stage_config
-    async_omni = AsyncOmni(model=model, **kwargs)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni.py", line 137, in __init__
-    AsyncOmniBase.__init__(self, *args, model=model, **kwargs)
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni_base.py", line 121, in __init__
-    OmniBase.__init__(self, model=model, **kwargs)
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/omni_base.py", line 227, in __init__
-    self.engine = self._create_engine(
-                  ^^^^^^^^^^^^^^^^^^^^
-  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni.py", line 133, in _create_engine
-    return AsyncOmniEngine(**engine_kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 307, in __init__
-    self.config_path, self.stage_configs = self._resolve_stage_configs(
-                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 763, in _resolve_stage_configs
-    load_and_resolve_stage_configs(
-  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 123, in load_and_resolve_stage_configs
-    return resolve_omni_config(
-           ^^^^^^^^^^^^^^^^^^^^
-  File "~/vo-worktrees/sam3d-body/vllm_omni/config/resolver.py", line 256, in resolve_omni_config
-    raise ValueError(
-ValueError: Model 'jetjodh/sam-3d-body-dinov3' did not resolve to a registered Omni pipeline or a supported diffusion model.
+Loading pt checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading pt checkpoint shards: 100% Completed | 1/1 [00:07<00:00,  7.81s/it]
+Loading pt checkpoint shards: 100% Completed | 1/1 [00:07<00:00,  7.81s/it]
+
+(DiffusionWorker pid=529905) INFO 12-02 01:59:55 [diffusers_loader.py:1267] Loading weights took 8.02 seconds
+(DiffusionWorker pid=529905) INFO 12-02 01:59:56 [diffusion_model_runner.py:463] Model loading took 2.4489 GiB and 19.471002 seconds
+(DiffusionWorker pid=529905) INFO 12-02 01:59:56 [diffusion_model_runner.py:469] Model runner: Model loaded successfully.
+(DiffusionWorker pid=529905) INFO 12-02 02:00:44 [pipeline_sam3d_body.py:431] SAM 3D Body warm-up done for batches of 1 and 64 crops
+(DiffusionWorker pid=529905) INFO 12-02 02:00:44 [diffusion_model_runner.py:553] Model runner: Initialization complete.
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [diffusion_worker.py:860] Worker 0: Process-scoped GPU memory after model loading: 9.91 GiB.
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [manager.py:233] Initializing LoRAManager: device=cuda:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [diffusion_worker.py:545] Worker 0: Initialization complete.
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [uniproc_executor.py:76] Diffusion worker initialized in-process (uniproc executor)
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [diffusion_engine.py:531] [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [diffusion_engine.py:2072] Skipping dummy warmup run (num_frames=0)
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [inline_stage_diffusion_client.py:83] [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [stage_runtime.py:1484] [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [orchestrator.py:663] [Orchestrator] Starting event loop
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [omni_engine_base.py:421] [OmniEngine] Orchestrator ready with 1 stages
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [orchestrator.py:1787] [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [omni_base.py:241] [AsyncOmni] AsyncOmniEngine initialized in 70.33 seconds
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [omni_base.py:259] [AsyncOmni] Initialized with 1 stages for model jetjodh/sam-3d-body-dinov3
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [api_server.py:1107] Detected diffusion mode (1 diffusion stage(s))
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [api_server.py:1113] Supported tasks: {'x2i'}
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [serving.py:109] Robot OpenPI serving disabled for model jetjodh/sam-3d-body-dinov3
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [api_server.py:1231] Pure diffusion API server initialized for model: jetjodh/sam-3d-body-dinov3
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [api_server.py:582] Starting vLLM API server without a frontend LLM configuration on http://127.0.0.1:8436
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [launcher.py:188] Available routes are:
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [launcher.py:197] Route: /openapi.json, Methods: HEAD, GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [launcher.py:197] Route: /docs, Methods: HEAD, GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [launcher.py:197] Route: /redoc, Methods: HEAD, GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [launcher.py:197] Route: /load, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:45 [launcher.py:197] Route: /version, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /metrics, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /ping, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /ping, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /invocations, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/audio/speech, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/audio/speech/batch, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/audio/generate, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/audio/voices, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/audio/voices, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/audio/voices/{name}, Methods: DELETE
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/realtime/sessions, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /health, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/models, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/images/generations, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/images/edits, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/images/segmentations, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos/segmentations, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos/depth, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos/bodies, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos/sync, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos/{video_id}, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos/{video_id}, Methods: DELETE
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/videos/{video_id}/content, Methods: GET
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/omni/sleep, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/omni/wakeup, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:197] Route: /v1/run, Methods: POST
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:208] Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:208] Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:208] Route: /v1/realtime/video, Endpoint: streaming_video_output
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:208] Route: /v1/realtime, Endpoint: realtime_websocket
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:208] Route: /v1/duplex, Endpoint: duplex_websocket
+(DiffusionWorker pid=529905) INFO 12-02 02:00:46 [launcher.py:208] Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [529905]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:46120 - "GET /health HTTP/1.1" 200 OK
+(DiffusionWorker pid=529905) INFO 12-02 02:00:51 [stats.py:1058] [OmniTiming] req=vid_bodies-b6380145767b807f-9a8003b6 total=3.15s engine=3.15s stages=[0:3.18s]
+INFO:     127.0.0.1:46130 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=529905) INFO 12-02 02:00:52 [stats.py:1058] [OmniTiming] req=vid_bodies-9e355afce517b4cd-aa1af69d total=1.73s engine=1.73s stages=[0:1.77s]
+INFO:     127.0.0.1:53682 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=529905) INFO 12-02 02:00:54 [stats.py:1058] [OmniTiming] req=vid_bodies-a0c6c9ca5c41894d-9880b618 total=1.74s engine=1.74s stages=[0:1.77s]
+INFO:     127.0.0.1:53684 - "POST /v1/videos/bodies HTTP/1.1" 200 OK
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [launcher.py:256] [shutdown] API server: shutdown triggered
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0.0s
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [omni_base.py:796] [AsyncOmni] Shutting down
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [omni_engine_base.py:1010] [OmniEngine] Shutting down Orchestrator
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [orchestrator.py:860] [Orchestrator] Received shutdown signal
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [orchestrator.py:4265] [Orchestrator] Shutting down all 1 client(s)
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [stage_pool.py:2362] [StagePool] Stage 0 replica 0 shut down
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [launcher.py:278] [shutdown] API server: engine client stopped
+(DiffusionWorker pid=529905) INFO 12-02 02:00:55 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(DiffusionWorker pid=529905) INFO 12-02 02:00:56 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+(DiffusionWorker pid=529905) INFO 12-02 02:00:56 [omni_base.py:796] [AsyncOmni] Shutting down

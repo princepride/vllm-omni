@@ -1,7 +1,62 @@
+diff --git a/docs/models/supported_models.md b/docs/models/supported_models.md
+index 996e0a37e..60861ee74 100644
+--- a/docs/models/supported_models.md
++++ b/docs/models/supported_models.md
+@@ -90,7 +90,7 @@ th {
+ | `Pi05Pipeline` | π0.5 VLA | `lerobot/pi05_base` | ✅︎ | | | ✅︎ | [Repository](https://github.com/vllm-project/vllm-omni/blob/main/recipes/lerobot/Pi05.md) |
+ | `Sam3Pipeline` | SAM 3 / SAM 3.1 promptable image segmentation; SAM 3 video concept segmentation and tracking | `facebook/sam3.1`, `facebook/sam3` | ✅︎ | | | | [Image](https://github.com/vllm-project/vllm-omni/blob/main/recipes/facebook/SAM3.1-H200.md), [Video](https://github.com/vllm-project/vllm-omni/blob/main/recipes/facebook/SAM3-Video-H200.md) |
+ | `VideoDepthAnythingPipeline` | Video Depth Anything relative and metric video depth estimation | `depth-anything/Video-Depth-Anything-Small`, `depth-anything/Metric-Video-Depth-Anything-Small` (and Base/Large) | ✅︎ | | | | [Repository](https://github.com/vllm-project/vllm-omni/blob/main/recipes/depth-anything/Video-Depth-Anything-H200.md) |
+-| `Sam3DBodyPipeline` | SAM 3D Body 3D human body estimation from person boxes (body-only inference; SAM License) | `facebook/sam-3d-body-dinov3` | ✅︎ | | | | [Repository](https://github.com/vllm-project/vllm-omni/blob/main/recipes/facebook/SAM-3D-Body-B300.md) |
++| `Sam3DBodyPipeline` | SAM 3D Body 3D human body estimation from person boxes (body-only inference; SAM License) | `facebook/sam-3d-body-dinov3`, `jetjodh/sam-3d-body-dinov3` (ungated copy) | ✅︎ | | | | [Repository](https://github.com/vllm-project/vllm-omni/blob/main/recipes/facebook/SAM-3D-Body-B300.md) |
+ | `HeliosPipeline`, `HeliosPyramidPipeline` | Helios | `BestWishYsh/Helios-Base`, `BestWishYsh/Helios-Mid`, `BestWishYsh/Helios-Distilled` | ✅︎ | ✅︎ | ✅︎ | | — |
+ | `OvisImagePipeline` | Ovis-Image | `OvisAI/Ovis-Image` | ✅︎ | ✅︎ | | ✅︎ | — |
+ | `LongcatImagePipeline` | LongCat-Image | `meituan-longcat/LongCat-Image` | ✅︎ | ✅︎ | ✅︎ | ✅︎ | — |
 diff --git a/docs/serving/video_bodies_api.md b/docs/serving/video_bodies_api.md
-index 38dd31078..9aa1e2b9e 100644
+index 38dd31078..39269094c 100644
 --- a/docs/serving/video_bodies_api.md
 +++ b/docs/serving/video_bodies_api.md
+@@ -24,20 +24,20 @@ Supported models: [SAM 3D Body](../models/supported_models.md)
+ ## Quick Start
+ 
+ ```bash
+-vllm serve facebook/sam-3d-body-dinov3 --omni --port 8092
++vllm serve jetjodh/sam-3d-body-dinov3 --omni --port 8092
+ ```
+ 
+-`facebook/sam-3d-body-dinov3` is gated: accept its terms on the model page and
+-export `HF_TOKEN` before starting the server. This command was not exercised
+-for lack of an access token, so resolving and downloading the checkpoint from
+-the Hub has not been run. What was run is a local directory,
+-`vllm serve /path/to/snapshot --omni`, holding a snapshot of
+-`jetjodh/sam-3d-body-dinov3` (revision `1f026b2c`): an ungated repository
+-whose `model.ckpt`, `model_config.yaml`, `assets/mhr_model.pt` and `LICENSE`
+-are identical to those of the official repository at revision `11aaa346`.
+-Only the two `facebook/` repository ids and directories that hold these three
+-files are recognized as SAM 3D Body checkpoints; other Hub ids, the copy's
+-included, are not.
++`jetjodh/sam-3d-body-dinov3` is an ungated copy of the official
++`facebook/sam-3d-body-dinov3`: its `model.ckpt`, `model_config.yaml`,
++`assets/mhr_model.pt` and `LICENSE` have the same sizes and git blob ids as
++those of the official repository at revision `11aaa346`, and it downloads
++without an access token. The files remain under the SAM License (see
++[Licenses](#licenses)). The official repository is gated: to use it instead,
++accept its terms on the model page, export `HF_TOKEN` and serve
++`facebook/sam-3d-body-dinov3`; that id was not exercised for lack of an access
++token. A local directory holding the three files also works,
++`vllm serve /path/to/snapshot --omni`. Other Hub ids are not recognized as SAM
++3D Body checkpoints.
+ 
+ The checkpoint's body rig, `assets/mhr_model.pt`, is a TorchScript archive
+ that the server loads with `torch.jit.load`. Serve checkpoints only from
+@@ -181,7 +181,7 @@ height ratio first.
+ ```json
+ {
+   "created": 1796155377,
+-  "model": "facebook/sam-3d-body-dinov3",
++  "model": "jetjodh/sam-3d-body-dinov3",
+   "width": 480,
+   "height": 832,
+   "num_frames": 124,
 @@ -295,7 +295,7 @@ upload, decoding and JSON:
  | ------- | ------ | -------- | ---- |
  | Boxes only | 211 | 1.6 MB | 1.9 s |
@@ -20,11 +75,68 @@ index 38dd31078..9aa1e2b9e 100644
  - **One request at a time.** The model handles requests one after another;
    a request that arrives while another is running waits for it. Of two
    requests of 1.9 to 2.0 s sent together, one finished after about 2 s and
+@@ -362,7 +362,7 @@ meshes took 3.0 s.
+ 
+ | Component | License |
+ | --------- | ------- |
+-| Checkpoints `facebook/sam-3d-body-dinov3` (all weights, including the DINOv3 backbone's) | [SAM License](https://huggingface.co/facebook/sam-3d-body-dinov3/blob/main/LICENSE) |
++| Checkpoints `facebook/sam-3d-body-dinov3` and its copy `jetjodh/sam-3d-body-dinov3` (all weights, including the DINOv3 backbone's; the copy ships the same `LICENSE`) | [SAM License](https://huggingface.co/facebook/sam-3d-body-dinov3/blob/main/LICENSE) |
+ | Network code derived from [facebookresearch/sam-3d-body](https://github.com/facebookresearch/sam-3d-body) (`vllm_omni/diffusion/models/sam3d_body/sam_licensed/`: decoder, heads, prompt and camera encoders, pose conversions, crop preprocessing, keypoint names) | SAM License; a copy is in that directory |
+ | DINOv3 backbone architecture | Hugging Face Transformers' implementation, Apache-2.0 |
+ | MHR body rig: the `assets/mhr_model.pt` file in the checkpoint repository | Apache-2.0 (byte-identical to `assets/mhr_model.pt` in the `assets.zip` of [MHR](https://github.com/facebookresearch/MHR) release v1.2.2) |
+@@ -430,7 +430,7 @@ is `None` when the video is given as frames.
+ from vllm_omni import Omni
+ from vllm_omni.inputs.data import OmniDiffusionSamplingParams
+ 
+-omni = Omni(model="facebook/sam-3d-body-dinov3")
++omni = Omni(model="jetjodh/sam-3d-body-dinov3")
+ frames = [{"frame_index": 0, "instances": [{"id": 1, "box": [185, 371, 289, 647]}]}]
+ output = omni.generate(
+     {"prompt": "", "multi_modal_data": {"video": "walk.mp4"}},
 diff --git a/recipes/facebook/SAM-3D-Body-B300.md b/recipes/facebook/SAM-3D-Body-B300.md
-index 47074b8df..44559f168 100644
+index 47074b8df..62a3d4383 100644
 --- a/recipes/facebook/SAM-3D-Body-B300.md
 +++ b/recipes/facebook/SAM-3D-Body-B300.md
-@@ -110,7 +110,7 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -26,7 +26,7 @@ positions and poses of the actors, frame by frame.
+ | Options | `intrinsics` (one 3x3 matrix or one per frame; default focal length = image diagonal), `use_masks` (default true), `return_vertices` (default false) |
+ | Output | Per person and frame: 70 3D keypoints in meters relative to the body root, the root's camera-frame translation, 2D keypoints in input pixels, MHR rotation, pose, shape and scale parameters; optionally float16 meshes (18439 vertices) as NPZ |
+ | Limits | 4096 person instances per request, 1024 with meshes; only listed frames are processed; boxes are used as given |
+-| Checkpoints | `facebook/sam-3d-body-dinov3`, from the Hub or a local directory with `model.ckpt`, `model_config.yaml` and `assets/mhr_model.pt` |
++| Checkpoints | `jetjodh/sam-3d-body-dinov3` (an ungated copy of `facebook/sam-3d-body-dinov3`) or the official repository, from the Hub or a local directory with `model.ckpt`, `model_config.yaml` and `assets/mhr_model.pt` |
+ | Licenses | Checkpoints and the network code derived from the reference implementation: SAM License (not open source: a non-transferable grant, redistribution only under the same agreement with a copy of it, trade-control and use restrictions, an indemnity and termination terms). DINOv3 architecture code from Transformers and the MHR rig asset: Apache-2.0. See the [API page](../../docs/serving/video_bodies_api.md#licenses) |
+ | Not covered | The hand decoder (the reference's full body + hands inference), the ViT-H checkpoint `facebook/sam-3d-body-vith`, the reference's detector, segmentor and field-of-view estimator, keypoint prompts, face expression, rendering |
+ 
+@@ -54,19 +54,18 @@ positions and poses of the actors, frame by frame.
+ ## Command
+ 
+ ```bash
+-vllm serve facebook/sam-3d-body-dinov3 --omni --port 8092
++vllm serve jetjodh/sam-3d-body-dinov3 --omni --port 8092
+ ```
+ 
+-`facebook/sam-3d-body-dinov3` is gated: accept its terms on Hugging Face and
+-export `HF_TOKEN` first. This command was not exercised for lack of an access
+-token, so resolving and downloading the checkpoint from the Hub has not been
+-run. The recipe was qualified with a local directory,
+-`vllm serve /path/to/snapshot --omni`, holding a snapshot of
+-`jetjodh/sam-3d-body-dinov3` (revision `1f026b2c`): an ungated repository
+-whose `model.ckpt`, `model_config.yaml`, `assets/mhr_model.pt` and `LICENSE`
+-are identical to those of the official repository at revision `11aaa346`.
+-Other Hub ids, the copy's included, are not recognized as SAM 3D Body
+-checkpoints.
++`jetjodh/sam-3d-body-dinov3` (revision `1f026b2c`) is an ungated copy of
++`facebook/sam-3d-body-dinov3`: its `model.ckpt`, `model_config.yaml`,
++`assets/mhr_model.pt` and `LICENSE` have the same sizes and git blob ids as
++the official files at revision `11aaa346`, and the server downloads it
++without an access token. The recipe was qualified with this repository, from
++the Hub and from a local snapshot of it. The official repository is gated:
++accept its terms on Hugging Face, export `HF_TOKEN` and serve
++`facebook/sam-3d-body-dinov3` instead; that id was not exercised for lack of an
++access token. Other Hub ids are not recognized as SAM 3D Body checkpoints.
+ 
+ The backbone runs in BF16, as the checkpoint stores it and as the reference
+ runs it; the decoder, the heads and the body rig run in FP32. `--dtype float32`
+@@ -110,7 +109,7 @@ and masks, the tracker's `frames` passed on unchanged.
    | ------- | ------ | ---- |
    | Boxes only | 211 | 1.9 s |
    | Boxes and masks | 211 | 1.9 to 2.0 s |
@@ -33,7 +145,7 @@ index 47074b8df..44559f168 100644
    | One still image, two people | 2 | 0.12 s |
  
  - Startup and first request: the server warms the network up with batches of
-@@ -120,7 +120,7 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -120,7 +119,7 @@ and masks, the tracker's `frames` passed on unchanged.
    a batch size not seen before is slower the first time. `--enforce-eager`
    skips the warm-up.
  - Batching: person crops of all frames and people are batched, 64 per forward.
@@ -42,7 +154,7 @@ index 47074b8df..44559f168 100644
    for 32, 445 ms for 64 (7 ms per body) and 840 ms for 128 (6.6 ms per body).
    Requests are handled one after another.
  - Against the reference implementation (same GPU, same 211 crops with masks,
-@@ -128,13 +128,15 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -128,13 +127,15 @@ and masks, the tracker's `frames` passed on unchanged.
  
    | | Batching | Network per body | End to end per body | Peak allocated |
    | --- | --- | --- | --- | --- |
@@ -63,7 +175,7 @@ index 47074b8df..44559f168 100644
  - Memory usage: 2.5 GiB of weights and rig. A 64-crop forward peaks at 6.0 GiB
    allocated (9.5 GiB for 128); the server process held 10 GiB of GPU memory
    after startup and after the requests above.
-@@ -142,8 +144,8 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -142,8 +143,8 @@ and masks, the tracker's `frames` passed on unchanged.
    boxes, masks and intrinsics, over all 211 bodies, the server's responses
    are within 0.02 mm in 3D keypoints and in camera translation and within
    0.01 px in 2D keypoints with boxes only, and within 0.05 mm and 0.02 px
@@ -74,6 +186,31 @@ index 47074b8df..44559f168 100644
  - Batch invariance: a crop reconstructed alone and inside a batch of 8, 64 or
    128 crops differs by less than 0.01 mm in 3D keypoints. With masks, 64-crop
    batches differ from single crops by 0.02 mm (8 and 128 by less than
+@@ -179,7 +180,7 @@ and masks, the tracker's `frames` passed on unchanged.
+ | [Video Bodies API](../../docs/serving/video_bodies_api.md) | Supported: boxes, masks, intrinsics and meshes, for a video or a still image |
+ | Offline `Omni.generate` | Supported: the video as a file path, a `[T, H, W, 3]` uint8 array or a list of frames ([API page](../../docs/serving/video_bodies_api.md#offline-inference)) |
+ | Batching | Within a request, 64 person crops per forward; requests are not batched together |
+-| Checkpoint source | A local directory with `model.ckpt`, `model_config.yaml` and `assets/mhr_model.pt`: served. The Hub id `facebook/sam-3d-body-dinov3`: implemented, not exercised (gated, no access token); no other Hub id is recognized |
++| Checkpoint source | The Hub id `jetjodh/sam-3d-body-dinov3`: served, downloaded by the server without a token. A local directory with `model.ckpt`, `model_config.yaml` and `assets/mhr_model.pt`: served. The Hub id `facebook/sam-3d-body-dinov3`: implemented, not exercised (gated, no access token). No other Hub id is recognized |
+ | Precision | `--dtype bfloat16` (default): served and measured. `--dtype float32`: served with the boxes-only and the boxes-and-masks request, and measured in-process |
+ | `torch.compile` | Not used; `--enforce-eager` only skips the startup warm-up |
+ | [Cache-DiT](../../docs/design/feature/cache_dit.md), [TeaCache](../../docs/design/feature/teacache.md), step execution | Not applicable (single forward, no denoising loop) |
+diff --git a/tests/diffusion/models/sam3d_body/test_sam3d_body.py b/tests/diffusion/models/sam3d_body/test_sam3d_body.py
+index 3ea1095db..604671cef 100644
+--- a/tests/diffusion/models/sam3d_body/test_sam3d_body.py
++++ b/tests/diffusion/models/sam3d_body/test_sam3d_body.py
+@@ -218,8 +218,11 @@ def test_checkpoints_are_recognized_by_repository_or_layout(tmp_path):
+     """A Hub id is matched by name; a local copy needs the state dict, the config and the rig asset."""
+     assert is_sam3d_body_checkpoint("facebook/sam-3d-body-dinov3")
+     assert is_sam3d_body_checkpoint("Facebook/SAM-3D-Body-DINOv3/")
++    assert is_sam3d_body_checkpoint("jetjodh/sam-3d-body-dinov3")
+     assert not is_sam3d_body_checkpoint("facebook/sam3")
++    assert not is_sam3d_body_checkpoint("jetjodh/sam3")
+     assert resolve_native_diffusion_model_class("facebook/sam-3d-body-dinov3") == "Sam3DBodyPipeline"
++    assert resolve_native_diffusion_model_class("jetjodh/sam-3d-body-dinov3") == "Sam3DBodyPipeline"
+     (tmp_path / "assets").mkdir()
+     for name in ("model.ckpt", "model_config.yaml"):
+         (tmp_path / name).touch()
 diff --git a/tests/entrypoints/openai_api/test_video_bodies.py b/tests/entrypoints/openai_api/test_video_bodies.py
 index 5a90097b2..825008038 100644
 --- a/tests/entrypoints/openai_api/test_video_bodies.py
@@ -106,6 +243,44 @@ index 5a90097b2..825008038 100644
 +        "assert not any(m.startswith('vllm_omni.diffusion.models.sam3d_body.sam_licensed') for m in sys.modules)\n"
 +    )
 +    subprocess.run([sys.executable, "-c", code], check=True)
+diff --git a/vllm_omni/diffusion/models/sam3d_body/checkpoints.py b/vllm_omni/diffusion/models/sam3d_body/checkpoints.py
+index e93cec81d..65b31ee6f 100644
+--- a/vllm_omni/diffusion/models/sam3d_body/checkpoints.py
++++ b/vllm_omni/diffusion/models/sam3d_body/checkpoints.py
+@@ -5,10 +5,15 @@
+ The Hub repositories ship a PyTorch state dict (``model.ckpt``), a training
+ config (``model_config.yaml``) and the MHR body rig (``assets/mhr_model.pt``),
+ but no Hugging Face or Diffusers config, so ``is_sam3d_body_checkpoint``
+-recognizes them by repository id or by that file layout. Both repositories in
+-``HUB_REPOSITORIES`` are gated and under the SAM License. Only the DINOv3-H+
+-checkpoint is implemented; the ViT-H one is listed so that serving it fails
+-with a clear message from the pipeline instead of "no config".
++recognizes them by repository id or by that file layout.
++
++``HUB_REPOSITORIES`` lists the official repositories, which are gated, and
++the ungated copies by ``jetjodh``, whose checkpoint, config, rig asset and
++license have the same sizes and git blob ids as the official files and which
++can be downloaded without an access token. All of them are under the SAM
++License. Only the DINOv3-H+ checkpoint is implemented; the ViT-H repositories
++are listed so that serving one fails with a clear message from the pipeline
++instead of "no config".
+ 
+ This module has no torch dependency so the config resolver can import it
+ cheaply.
+@@ -22,7 +27,12 @@ CHECKPOINT_FILE = "model.ckpt"
+ CONFIG_FILE = "model_config.yaml"
+ MHR_ASSET = "assets/mhr_model.pt"
+ 
+-HUB_REPOSITORIES = ("facebook/sam-3d-body-dinov3", "facebook/sam-3d-body-vith")
++HUB_REPOSITORIES = (
++    "facebook/sam-3d-body-dinov3",
++    "facebook/sam-3d-body-vith",
++    "jetjodh/sam-3d-body-dinov3",
++    "jetjodh/sam-3d-body-vith",
++)
+ 
+ 
+ def is_sam3d_body_checkpoint(model: str) -> bool:
 diff --git a/vllm_omni/entrypoints/openai/video/bodies/helpers.py b/vllm_omni/entrypoints/openai/video/bodies/helpers.py
 index 5af9ca492..d4d5cd48d 100644
 --- a/vllm_omni/entrypoints/openai/video/bodies/helpers.py

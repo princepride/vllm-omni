@@ -287,15 +287,27 @@ after the requests: 14352 MiB
 
 ## Hub id instead of a local directory
 
-Sources: `server_hub_id/command.txt`, `server_hub_id/serve.log`, `server_hub_id/startup.txt`, `provenance/hub_download_helpers.json`.
+Sources: `server_hub_id/` (code of the final commit). The server was started with the Hub id of the ungated copy, an empty Hub cache, and neither `HF_HUB_OFFLINE` nor `HF_TOKEN` set, so it resolved the id and downloaded the config, the checkpoint and the rig itself (`downloaded_files.txt`).
 
 ```
-vllm serve jetjodh/sam-3d-body-dinov3 --omni --host 127.0.0.1 --port 8434 --served-model-name sam-3d-body-dinov3
-server exited with status 1 after 94 s without becoming ready
-ValueError: Model 'jetjodh/sam-3d-body-dinov3' did not resolve to a registered Omni pipeline or a supported diffusion model.
+vllm serve jetjodh/sam-3d-body-dinov3 --omni --host 127.0.0.1 --port 8436
+server ready after 190 s
+boxes_default 200 3.410897
+masks_default 200 1.939287
+masks_intrinsics_vertices 200 2.577833
 ```
 
-The three Hub calls behind a repository id, run against the same repository outside the server with an empty cache:
+Its responses against this run's responses (from the local snapshot of the same revision), largest absolute difference over 211 bodies:
+
+| Request | Bodies | 3D keypoints (mm) | Translation (mm) | 2D keypoints (px) | Vertices (mm) |
+| --- | --- | --- | --- | --- | --- |
+| boxes_default | 211 | 0.0009 | 0.0040 | 0.0005 || — |
+| masks_default | 211 | 0.0008 | 0.0040 | 0.0008 || — |
+| masks_intrinsics_vertices | 211 | 0.0011 | 0.0024 | 0.0007 | 0.98 |
+
+The vertices differ by at most one float16 step (0.98 mm at that magnitude); the other fields are equal.
+
+On the measured commit that id was not recognized, and the server exited with "did not resolve to a registered Omni pipeline". Before the final commit, the three Hub calls behind a repository id were run against the same repository outside the server with an empty cache:
 
 | Call | Seconds | Bytes | SHA-256 |
 | --- | --- | --- | --- |

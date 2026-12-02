@@ -1,1 +1,1 @@
-server exited with status 1 after 94 s without becoming ready
+server ready after 190 s

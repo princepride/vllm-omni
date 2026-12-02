@@ -11,16 +11,21 @@ Everything on the vLLM-Omni side was measured on commit `d22f52051`
 final commit of the branch is in `checks/final_commit.txt`;
 `checks/measured_to_final.diff` is the complete difference. It changes the
 recipe's and the API page's figures (widened to cover this run and the
-back-to-back pair below), one docstring, and one piece of code that does not
+back-to-back pair below), one docstring, and two pieces of code that do not
 touch the numerics: the API helpers import the keypoint names from the
 SAM-licensed package when they render a response instead of at module load,
-with a test that the API server imports without that package.
+with a test that the API server imports without that package; and
+`checkpoints.py` also recognizes the ungated Hub copies
+`jetjodh/sam-3d-body-dinov3` and `jetjodh/sam-3d-body-vith`, with the API page
+and recipe now serving the former.
 `final_commit/` holds the checks on the final commit (`pytest.txt`,
-`pre_commit.txt`, `added_comments.txt`, `docstrings.txt`) and a served
-comparison (`server/vs_measured_run.json`): boxes only, with masks, and with
-meshes, 211 bodies each, all within 0.0015 mm in 3D keypoints, 0.0034 mm in
-camera translation and 0.0007 px of this run's responses, vertices within one
-float16 step.
+`pre_commit.txt`, `added_comments.txt`, `docstrings.txt`) and, in `server/`, a
+served comparison made on `be6104b18`, the commit before the final one, whose
+code differs only in the Hub ids `checkpoints.py` recognizes: boxes only,
+with masks, and with meshes, 211 bodies each, all within 0.0015 mm in 3D
+keypoints, 0.0034 mm in camera translation and 0.0007 px of this run's
+responses, vertices within one float16 step. `server_hub_id/` is the same
+comparison for the final commit's code, served by Hub id from an empty cache.
 
 `performance/same_session/` is a second performance pair, made by an
 independent reviewer on code equal to the measured commit's: the reference
@@ -92,7 +97,7 @@ commit and were produced once, on the same GPU.
 | `server/timings.tsv`, `server/gpu_memory.log`, `server/errors.txt` | Time of every request, `nvidia-smi` memory after startup and after the requests, the answers to eight invalid requests | `scripts/server_requests.sh` |
 | `offline/video_as_file_path.npz`, `offline/video_as_array.npz`, `offline/video_as_list_of_frames.npz`, `server/offline_generate.json` | The payloads `Omni.generate` returned with the video as a path (with meshes), an array and a list of frames, and their summary | `scripts/offline_generate.py` |
 | `server_float32/` | A server started with `--dtype float32`: `command.txt`, `serve.log`, `startup.txt`, the responses to the boxes-only and the boxes-and-masks request, `timings.tsv`, `gpu_memory.log`; compared with the BF16 reference in `parity/server_float32_vs_reference.json` | `scripts/server_variant.sh`, `scripts/server_variant_compare.py` |
-| `server_hub_id/` | A server started with the Hub id `jetjodh/sam-3d-body-dinov3` and an empty cache: `command.txt`, `serve.log` and `startup.txt`. It exits at startup, because that id is not recognized as a SAM 3D Body checkpoint | `scripts/server_variant.sh` |
+| `server_hub_id/` | A server of the final commit's code started with the Hub id `jetjodh/sam-3d-body-dinov3`, an empty Hub cache and no token: `command.txt`, `serve.log`, `startup.txt`, the files it downloaded (`downloaded_files.txt`), three responses (boxes only, with masks, with meshes), `timings.txt` and `vs_measured_run.json` (the responses against this run's) | the command in `command.txt` and the three requests of `scripts/server_requests.sh` |
 | `parity/server_vs_reference.json` | The server's responses against the reference outputs, field by field; float16 meshes against float32 reference vertices with the rounding separated; concurrent against sequential; still against video | `scripts/server_compare.py` |
 | `parity/server_stats.json` | Effect of the focal length; frame-to-frame jitter | `scripts/server_stats.py` |
 | `parity/stretched_boxes.json`, `inputs/frames_main_component_boxes.json`, `server/masks_intrinsics_main_component_boxes.json`, `server/boxes_default_main_component_boxes.json` | Which tracker boxes are stretched by stray mask pixels, the requests repeated with those boxes replaced by the box of the mask's largest connected component, and how far the bodies move | `scripts/stretched_boxes.py` |
@@ -160,12 +165,9 @@ python scripts/prepare_inputs.py
 
 - The official gated repository id `facebook/sam-3d-body-dinov3`: no access
   token was available.
-- Resolving and downloading a Hub id through the server: the only ungated
-  repository, `jetjodh/sam-3d-body-dinov3`, is not recognized as a SAM 3D Body
-  checkpoint, so a server started with it exits (`server_hub_id/`). The three
-  Hub calls behind a repository id were run against it outside the server
-  (`provenance/hub_download_helpers.json`); every server ran from a local
-  directory.
+- The measured run's servers all ran from a local directory. Resolving and
+  downloading a Hub id through the server was run on the final commit only,
+  with the ungated copy (`server_hub_id/`).
 - `--dtype float32` beyond the two requests in `server_float32/` and the
   in-process measurements (`parity/attribution.json`,
   `capacity/forward_capacity_float32.json`).

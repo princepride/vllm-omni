@@ -1,1 +1,1 @@
-vllm serve jetjodh/sam-3d-body-dinov3 --omni --host 127.0.0.1 --port 8434 --served-model-name sam-3d-body-dinov3 
+vllm serve jetjodh/sam-3d-body-dinov3 --omni --host 127.0.0.1 --port 8436   (CUDA_VISIBLE_DEVICES=1; HF_HUB_CACHE an empty directory; HF_HUB_OFFLINE and HF_TOKEN unset). Code equal to 71ba1bce7df4a42b6f3ed3bdde97ebeee437934a (the run used the worktree before the commit; the commit added only a documentation line after it).
