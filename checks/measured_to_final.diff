@@ -1,5 +1,5 @@
 diff --git a/docs/serving/video_depth_api.md b/docs/serving/video_depth_api.md
-index 12bccb040..d2aa45d44 100644
+index 12bccb040..7d678b3fe 100644
 --- a/docs/serving/video_depth_api.md
 +++ b/docs/serving/video_depth_api.md
 @@ -56,12 +56,16 @@ vllm serve depth-anything/DA3-LARGE-1.1 --omni --port 8091
@@ -55,16 +55,17 @@ index 12bccb040..d2aa45d44 100644
      "extrinsics": [[[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]], "..."]
    }
  }
-@@ -139,7 +143,7 @@ model's limits answer 400.
+@@ -139,7 +143,8 @@ model's limits answer 400.
  - With `return_depth=true`, `depth` is a base64 NPZ archive whose `depth` entry
    is a `[num_frames, height, width]` float16 array. Depth Anything 3 adds a
    `conf` entry of the same shape and type: the model's confidence in each depth
 -  value, from 1 (lowest) upward.
-+  value, from 1 (lowest) upward. Confidence is computed only for such requests.
++  value, from 1 (lowest) upward. Confidence is upsampled and returned only for
++  such requests.
  - `cameras` is `null` for models that do not estimate cameras.
  
  ## Cameras
-@@ -169,10 +173,13 @@ v, u = np.mgrid[:H, :W] + 0.5
+@@ -169,10 +174,13 @@ v, u = np.mgrid[:H, :W] + 0.5
  points = []
  for d, K, E in zip(depth.astype(np.float32), intrinsics, extrinsics):
      camera = np.stack([(u - K[0, 2]) / K[0, 0] * d, (v - K[1, 2]) / K[1, 1] * d, d], axis=-1)
@@ -80,7 +81,7 @@ index 12bccb040..d2aa45d44 100644
  Depth, confidence and cameras are estimated in one joint pass over all sampled
  frames, so they share one coordinate system and one scale. That scale is
  arbitrary and changes from request to request: to combine two requests, include
-@@ -184,13 +191,13 @@ on a shorter clip instead.
+@@ -184,13 +192,13 @@ on a shorter clip instead.
  
  !!! note
      The two focal lengths come from two independently predicted fields of view
@@ -101,7 +102,7 @@ index 12bccb040..d2aa45d44 100644
  
  ## How videos are processed
  
-@@ -214,8 +221,9 @@ the [recipe](gh-file:recipes/depth-anything/Depth-Anything-3-B300.md) for
+@@ -214,8 +222,9 @@ the [recipe](gh-file:recipes/depth-anything/Depth-Anything-3-B300.md) for
  measurements). The result depends on which frames are sent together: the same
  frame estimated within another set of views gets a different depth and pose.
  The model anchors its estimate to one view that it picks itself; the pick
@@ -113,7 +114,7 @@ index 12bccb040..d2aa45d44 100644
  
  Not supported for Depth Anything 3: the metric, monocular and nested
  checkpoints (`DA3METRIC-LARGE`, `DA3MONO-LARGE`, `DA3NESTED-GIANT-LARGE`),
-@@ -227,9 +235,23 @@ reference implementation's export formats (GLB, PLY, COLMAP, ...).
+@@ -227,9 +236,23 @@ reference implementation's export formats (GLB, PLY, COLMAP, ...).
  
  The same pipelines run through `Omni.generate` with the video in
  `multi_modal_data["video"]` (a file path, a `[T, H, W, 3]` uint8 RGB array or a
@@ -144,7 +145,7 @@ index 12bccb040..d2aa45d44 100644
 +depth, conf, cameras = payload["depth"], payload["conf"], payload["cameras"]
 +```
 diff --git a/recipes/depth-anything/Depth-Anything-3-B300.md b/recipes/depth-anything/Depth-Anything-3-B300.md
-index 0a0103672..3d446e082 100644
+index 0a0103672..72a60283d 100644
 --- a/recipes/depth-anything/Depth-Anything-3-B300.md
 +++ b/recipes/depth-anything/Depth-Anything-3-B300.md
 @@ -29,10 +29,10 @@ limit and its depth is smoother over time.
@@ -407,7 +408,7 @@ index 0a0103672..3d446e082 100644
 -  (up to 3% for Large-1.1) and the focal length by up to 20%, because the
 +  noise changes the pick. On those eight runs BF16 autocast picked another
 +  view than FP32 seven times and FP16 five times. A different reference view
-+  moved depth by 0.3% to 5% and the focal length by up to 4%, because the
++  moved depth by 0.3% to 5% and the focal length by up to 4.7%, because the
    estimate itself depends on it. Poses are re-anchored to the first returned
    frame either way. Expect differences of this size against a reference run
 -  made at another precision, and between requests that send different sets of
@@ -438,14 +439,14 @@ index 0a0103672..3d446e082 100644
    longer clips are sampled (`frame_stride`) or must be split, and separate
    requests do not share a scale or a coordinate system; the whole output is
    returned at once, so `return_depth=true` produces large responses.
-+  `DA3-LARGE` and `DA3-GIANT` were loaded and compared with the reference but
-+  not served over HTTP.
++  `DA3-LARGE` and `DA3-GIANT` were served and compared with the reference but
++  are not in the latency, performance and capacity tables above.
 +
 +## Supported features
 +
 +| Feature | Status |
 +| ------- | ------ |
-+| Online serving, `POST /v1/videos/depth` | Supported; Small, Base, Large-1.1 and Giant-1.1 were served on this hardware |
++| Online serving, `POST /v1/videos/depth` | Supported; all six repositories were served on this hardware, Small also with `--dtype float32` |
 +| Offline `Omni.generate` | Supported; run once with Large-1.1 ([offline inference](../../docs/serving/video_depth_api.md#offline-inference)) |
 +| Precision | FP16 autocast for the encoder by default, FP32 with `--dtype float32`; weights are always FP32 |
 +| Several videos per request, batching across requests | Not supported: one video per request, all sampled frames in one forward |

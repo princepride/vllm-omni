@@ -8,17 +8,21 @@ file.
 
 The measurements outside `final_commit/` were made on one NVIDIA B300 (GPU 0)
 with the vLLM-Omni commit named `measured_commit` in `environment.json`
-(`fcd77ca20`). The final commit of the branch is `02df080e8`
-(`final_commit/logs/measured_commit.txt`); `checks/measured_to_final.diff` is
-the complete difference. It changes documentation, docstrings and tests, and
-one piece of code that does not touch the numerics: a video file is closed
-before decoding starts and reopened by the frame iterator, so a request that is
+(`fcd77ca20`). The runs in `final_commit/` were made on `02df080e8`
+(`final_commit/logs/measured_commit.txt`). The final commit of the branch is
+`0d2c476a5` (`environment.json`, `final_commit`); it differs from `02df080e8`
+only in three sentences of the API page and the recipe and in the commit
+message, and `checks/pre-commit_final_commit.log` is `pre-commit` on it.
+`checks/measured_to_final.diff` is the complete difference from `fcd77ca20` to
+the final commit. It changes documentation, docstrings and tests, and one
+piece of code that does not touch the numerics: a video file is closed before
+decoding starts and reopened by the frame iterator, so a request that is
 rejected from its frame count holds no open file.
 
-`final_commit/` holds the runs made on the final commit: parity for all six
+`final_commit/` holds the runs made on `02df080e8`: parity for all six
 repositories, one head-against-reference performance pair (Large-1.1, FP16),
 the served Large-1.1 requests (with `server/large11_vs_measured_run.json`,
-which shows the responses are byte-identical to the measured run's), and
+which shows that cameras, fields, depth and confidence are identical to the measured run's; the H.264 bytes of the depth video were identical in these runs but are not guaranteed to be across runs), and
 measurements that exist only there: a server started with `--dtype float32`
 (`server/small_fp32/`, compared with the reference in FP32), the 1.0
 repositories `DA3-LARGE` and `DA3-GIANT` over HTTP (`server/large/`,

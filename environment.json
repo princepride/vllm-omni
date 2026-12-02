@@ -1,11 +1,14 @@
 {
  "vllm_omni": {
   "measured_commit": "fcd77ca202c683aefc516acf8357a82cf96abdec",
-  "final_commit": "1e8324956c2c334a5a041808a591c5e7605efa26",
+  "final_commit": "0d2c476a5067b4c3b7deae46694bddfcf270aa5d",
   "base_commit": "7680212cd9d58bd203bd60aa43bf831d4c05a6be",
   "files_changed_between_measured_and_final": [
    "docs/serving/video_depth_api.md",
-   "recipes/depth-anything/Depth-Anything-3-B300.md"
+   "recipes/depth-anything/Depth-Anything-3-B300.md",
+   "tests/diffusion/models/depth_anything_3/test_depth_anything_3.py",
+   "tests/entrypoints/openai_api/test_video_depth.py",
+   "vllm_omni/diffusion/models/depth_anything_3/pipeline_depth_anything_3.py"
   ]
  },
  "reference": {

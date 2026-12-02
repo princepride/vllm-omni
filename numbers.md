@@ -14,7 +14,7 @@ Source: `environment.json`.
 | Item | Value |
 | --- | --- |
 | vLLM-Omni commit measured | `fcd77ca202c683aefc516acf8357a82cf96abdec` |
-| vLLM-Omni final commit | `02df080e815c0eb79b9640696cf413bf02b3e99c` (see `checks/measured_to_final.diff` and the section "On the final commit") |
+| vLLM-Omni final commit | `0d2c476a5067b4c3b7deae46694bddfcf270aa5d` (see `checks/measured_to_final.diff`). The runs of the section "On `02df080e8`" were made on `02df080e8`, which differs from the final commit in three sentences of the API page and the recipe and in the commit message |
 | Base commit | `7680212cd9d58bd203bd60aa43bf831d4c05a6be` |
 | Reference | https://github.com/ByteDance-Seed/Depth-Anything-3 at `3d835ec1a5802d64a8b8b15f817a1ab54809bfe4`, unmodified |
 | GPU | NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07 |
@@ -340,7 +340,7 @@ Source: `parity/attention_backend_504.json` (script `scripts/attention_backend.p
 
 Under autocast, while both settings pick the same reference view, depth differs by 8.4e-05 to 1.6e-03 (relative L2); when the view changes (18 of 48 runs), by 6.1e-03 to 2.9e-02, and `fx` by up to 4.7e-02.
 
-## On the final commit (`02df080e8`)
+## On `02df080e8`
 
 Source: `final_commit/`. Other jobs used the node during these runs; timings are slower than above, outputs and memory are not affected.
 
@@ -353,7 +353,7 @@ Head against reference, Large-1.1, FP16 (`final_commit/perf/`):
 | robot | 0.561 | 0.643 | 0.87 | 6.99 | 7.35 | yes |
 | park | 1.083 | 1.210 | 0.90 | 9.13 | 9.55 | yes |
 
-Served Large-1.1 again (`final_commit/server/large11/`): every saved response byte-identical to the measured run's (`final_commit/server/large11_vs_measured_run.json`): yes.
+Served Large-1.1 again (`final_commit/server/large11/`): cameras, fields, depth and confidence of every saved response identical to the measured run's, and in this run the depth-video bytes too (`final_commit/server/large11_vs_measured_run.json`). The H.264 encoder is not guaranteed to give the same bytes across runs; an independent review saw the park clip's depth video differ between identical requests while cameras and depth range did not.
 
 Servers against the reference on the same decoded frames (`final_commit/server/<tag>/comparison.json`). The FP32 server is compared with the reference in FP32, the others with the reference under FP16 autocast; in every case with vLLM's attention setting.
 
