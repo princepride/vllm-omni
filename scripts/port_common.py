@@ -8,7 +8,7 @@ import av
 import numpy as np
 import torch
 
-SNAPSHOT = os.environ.get("SAM3D_BODY_SNAPSHOT", "/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d")
+SNAPSHOT = os.environ.get("SAM3D_BODY_SNAPSHOT", "$HF_HUB_CACHE/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d")
 CLIP = "inputs/park-two-people-dog.mp4"
 CONFIGS = {
     "boxes_default": (False, None),

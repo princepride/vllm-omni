@@ -1,6 +1,6 @@
 {
  "reference_commit": "b5c765a0d89d789985e186d396315e7590887b94",
- "checkpoint_snapshot": "/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d",
+ "checkpoint_snapshot": "$HF_HUB_CACHE/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d",
  "torch": "2.14.0+cu130",
  "cudnn_sdp_enabled": true,
  "backbone_dtype": "torch.bfloat16",

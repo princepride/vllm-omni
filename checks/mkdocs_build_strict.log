@@ -36,11 +36,11 @@ INFO    -  Updated navigation file: docs/.nav.yml
 INFO    -  Generating vllm-omni argparse documentation
 INFO    -  Argparse generated: docs/generated/argparse_omni/omni_serve.inc.md
 INFO    -  Cleaning site directory
-INFO    -  Building documentation to directory: /mnt/scratch/sam3d-body-scratch/clone/site
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-scratch/clone/vllm_omni/diffusion/attention/ops
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-scratch/clone/vllm_omni/diffusion/interaction/modality_handlers
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-scratch/clone/vllm_omni/diffusion/models/mammoth_moda2
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-scratch/clone/vllm_omni/benchmarks
+INFO    -  Building documentation to directory: <scratch>/clone/site
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at <scratch>/clone/vllm_omni/diffusion/attention/ops
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at <scratch>/clone/vllm_omni/diffusion/interaction/modality_handlers
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at <scratch>/clone/vllm_omni/diffusion/models/mammoth_moda2
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at <scratch>/clone/vllm_omni/benchmarks
 INFO    -  api-autonav: Documenting 'vllm_omni' in virtual file: api/vllm_omni/index.md
 INFO    -  api-autonav: Documenting 'vllm_omni.attention' in virtual file: api/vllm_omni/attention/index.md
 INFO    -  api-autonav: Documenting 'vllm_omni.attention.fish_kvcache_attn' in virtual file: api/vllm_omni/attention/fish_kvcache_attn.md

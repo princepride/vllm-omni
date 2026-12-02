@@ -22,7 +22,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(D, "sam-3d-body")
 # torch.hub clones facebookresearch/dinov3 (code only) here instead of ~/.cache/torch
 os.environ.setdefault("TORCH_HOME", os.path.join(D, "torch_home"))
-os.environ.setdefault("HF_HUB_CACHE", "/mnt/scratch/hf-hub")
+os.environ.setdefault("HF_HUB_CACHE", "$HF_HUB_CACHE")
 # Upstream mhr_head.py switches from the TorchScript asset to `mhr.mhr.MHR.from_files` whenever that
 # import works and this variable is unset. Pin the TorchScript path (the `mhr` package was installed
 # into this venv later, only for mhr_equivalence.py).
@@ -33,8 +33,8 @@ import torch
 import torch.nn as nn
 
 SNAPS = {
-    "dinov3": "/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d",
-    "vith": "/mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-vith/snapshots/6ae58cfdfc755fd11903840e86decfe74d616292",
+    "dinov3": "$HF_HUB_CACHE/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d",
+    "vith": "$HF_HUB_CACHE/models--jetjodh--sam-3d-body-vith/snapshots/6ae58cfdfc755fd11903840e86decfe74d616292",
 }
 VARIANT = os.environ.get("SAM3DB_VARIANT", "dinov3")  # dinov3 (default) | vith
 SNAP = SNAPS[VARIANT]

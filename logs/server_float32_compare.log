@@ -1,5 +1,5 @@
 {
- "server": "vllm serve /mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d --omni --host 127.0.0.1 --port 8433 --served-model-name sam-3d-body-dinov3 --dtype float32",
+ "server": "vllm serve $HF_HUB_CACHE/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d --omni --host 127.0.0.1 --port 8433 --served-model-name sam-3d-body-dinov3 --dtype float32",
  "reference": "reference/<request>.npz (BF16 backbone)",
  "boxes_default vs reference": {
   "bodies": 211,

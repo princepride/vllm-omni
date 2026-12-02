@@ -259,7 +259,7 @@ Source: `parity/stretched_boxes.json` (per-instance rows under `per_stretched_in
 Sources: `server_float32/` (command, log, responses, timings, memory), `parity/server_float32_vs_reference.json`. Reference: the BF16 reference outputs.
 
 ```
-vllm serve /mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d --omni --host 127.0.0.1 --port 8433 --served-model-name sam-3d-body-dinov3 --dtype float32
+vllm serve $HF_HUB_CACHE/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d --omni --host 127.0.0.1 --port 8433 --served-model-name sam-3d-body-dinov3 --dtype float32
 server ready after 103 s
 after startup: 14280 MiB
 after the requests: 14352 MiB
