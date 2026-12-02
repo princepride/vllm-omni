@@ -1,0 +1,11 @@
+$HOME/vo-worktrees/da3/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+W1201 23:41:03.679000 210332 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 23:41:03.680000 210332 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 23:41:03.681000 210332 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+Quack FP8 unavailable, using FlashInfer: No module named 'cutlass'
+{"side": "port", "repo": "depth-anything/DA3-LARGE-1.1", "snapshot": "0e109ae307c5982f319a67cf6f9f99ccdc0ec97c", "precision": "fp16", "clip": "robot", "frame_stride": 2, "views": 87, "network_hw": [280, 504], "input_size": 504, "warmup": 2, "repetitions": 7, "seconds_median": 0.5614185458980501, "seconds_min": 0.5612835274077952, "seconds_max": 0.5617009541019797, "peak_allocated_gib": 6.990180492401123, "peak_reserved_gib": 9.365234375, "weights_allocated_gib": 1.2880778312683105, "depth_sha256": "284627500f6ce2aed627e1a59954c3a8a2d6678fc277957c55c75a97f16c3c68", "extrinsics_sha256": "a11461236b8d992dcfdb7f92bf4b80331a4b254f842fcc3b176a6e15b4c18387"}
+{"side": "port", "repo": "depth-anything/DA3-LARGE-1.1", "snapshot": "0e109ae307c5982f319a67cf6f9f99ccdc0ec97c", "precision": "fp16", "clip": "park", "frame_stride": 1, "views": 124, "network_hw": [504, 294], "input_size": 504, "warmup": 2, "repetitions": 7, "seconds_median": 1.0827846080064774, "seconds_min": 1.0823808158747852, "seconds_max": 1.0832414589822292, "peak_allocated_gib": 9.126185417175293, "peak_reserved_gib": 12.447265625, "weights_allocated_gib": 1.2880778312683105, "depth_sha256": "6bbf514937376aa2ad9fbf4a684bd165ae97901638c4c21b687b79d6a5640759", "extrinsics_sha256": "32fb1b8a49b1bdc450b6a169eb4ea75509b223316d88b34d719a5925ea5ac83f"}

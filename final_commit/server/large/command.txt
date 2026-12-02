@@ -1,0 +1,1 @@
+vllm serve depth-anything/DA3-LARGE --omni --host 127.0.0.1 --port 8345   (HF_HUB_OFFLINE=1 with the checkpoint in the Hub cache)

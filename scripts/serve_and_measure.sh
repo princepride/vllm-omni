@@ -13,13 +13,13 @@ mkdir -p "$EVIDENCE/server/$TAG"
 LOG="$EVIDENCE/server/$TAG/server.log"
 if [ "$MODE" = online ]; then
   CACHE=${DA3_ONLINE_CACHE:?set DA3_ONLINE_CACHE to an empty directory}
-  (cd "$WORKTREE" && CUDA_VISIBLE_DEVICES=0 HF_HUB_CACHE="$CACHE" PYTHONPATH="$WORKTREE" \
-     "$OMNI_VENV/bin/vllm" serve "$REPO" --omni --host 127.0.0.1 --port "$PORT" > "$LOG" 2>&1 &)
-  echo "vllm serve $REPO --omni --host 127.0.0.1 --port $PORT   (CUDA_VISIBLE_DEVICES=0, empty HF_HUB_CACHE, HF_HUB_OFFLINE unset)" > "$EVIDENCE/server/$TAG/command.txt"
+  (cd "$WORKTREE" && CUDA_VISIBLE_DEVICES=${DA3_GPU:-0} HF_HUB_CACHE="$CACHE" PYTHONPATH="$WORKTREE" \
+     "$OMNI_VENV/bin/vllm" serve "$REPO" --omni --host 127.0.0.1 --port "$PORT" ${DA3_SERVE_ARGS:-} > "$LOG" 2>&1 &)
+  echo "vllm serve $REPO --omni --host 127.0.0.1 --port $PORT ${DA3_SERVE_ARGS:-}  (empty HF_HUB_CACHE, HF_HUB_OFFLINE unset)" > "$EVIDENCE/server/$TAG/command.txt"
 else
-  (cd "$WORKTREE" && CUDA_VISIBLE_DEVICES=0 HF_HUB_CACHE=${HF_HUB_CACHE:-$HOME/.cache/huggingface/hub} HF_HUB_OFFLINE=1 PYTHONPATH="$WORKTREE" \
-     "$OMNI_VENV/bin/vllm" serve "$REPO" --omni --host 127.0.0.1 --port "$PORT" > "$LOG" 2>&1 &)
-  echo "vllm serve $REPO --omni --host 127.0.0.1 --port $PORT   (CUDA_VISIBLE_DEVICES=0, HF_HUB_OFFLINE=1 with the checkpoint in the Hub cache)" > "$EVIDENCE/server/$TAG/command.txt"
+  (cd "$WORKTREE" && CUDA_VISIBLE_DEVICES=${DA3_GPU:-0} HF_HUB_CACHE=${HF_HUB_CACHE:-$HOME/.cache/huggingface/hub} HF_HUB_OFFLINE=1 PYTHONPATH="$WORKTREE" \
+     "$OMNI_VENV/bin/vllm" serve "$REPO" --omni --host 127.0.0.1 --port "$PORT" ${DA3_SERVE_ARGS:-} > "$LOG" 2>&1 &)
+  echo "vllm serve $REPO --omni --host 127.0.0.1 --port $PORT ${DA3_SERVE_ARGS:-}  (HF_HUB_OFFLINE=1 with the checkpoint in the Hub cache)" > "$EVIDENCE/server/$TAG/command.txt"
 fi
 for _ in $(seq 1 400); do
   grep -q "Application startup complete" "$LOG" 2>/dev/null && break

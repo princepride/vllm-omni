@@ -29,7 +29,9 @@ DepthAnything3 = common.import_reference()
 import vllm_omni  # noqa: E402,F401
 
 tag = sys.argv[1]
-repo = common.REPOS[tag]
+repo = common.REPOS[os.environ.get("DA3_REPO_TAG", tag)]
+PRECISION = os.environ.get("DA3_REF_PRECISION", "fp16")
+REF_DTYPE = {"fp16": torch.float16, "fp32": None}[PRECISION]
 OUT = os.path.join(common.EVIDENCE, "server", tag)
 reference = DepthAnything3.from_pretrained(repo).to("cuda").eval()
 
@@ -85,7 +87,7 @@ def motion(body: dict, median_depth: float | None) -> dict:
     return out
 
 
-result = {"repo": repo, "snapshot": os.path.basename(common.snapshot(repo)), "reference_precision": "FP16 autocast, heads FP32 (reference.model under torch.autocast)",
+result = {"repo": repo, "snapshot": os.path.basename(common.snapshot(repo)), "reference_precision": {"fp16": "FP16 autocast, heads FP32 (reference.model under torch.autocast)", "fp32": "FP32"}[PRECISION],
           "environment": common.environment(), "clips": {}}
 for clip in common.CLIPS:
     frames = common.decode(clip)
@@ -94,7 +96,7 @@ for clip in common.CLIPS:
     # Default request: depth video and cameras.
     body = json.load(open(os.path.join(OUT, f"{clip}_default.json")))
     indices = body["frame_indices"]
-    ref = run_reference([frames[i] for i in indices], torch.float16)
+    ref = run_reference([frames[i] for i in indices], REF_DTYPE)
     np.savez_compressed(os.path.join(OUT, f"{clip}_default_reference_cameras.npz"), extrinsics=ref["extrinsics"], intrinsics=ref["intrinsics"],
                         network_hw=np.array(ref["depth"].shape[1:]), frame_indices=np.array(indices))
     height, width = body["height"], body["width"]
@@ -123,7 +125,7 @@ for clip in common.CLIPS:
     arrays = np.load(io.BytesIO(base64.b64decode(body["depth"])))
     depth, conf = arrays["depth"], arrays["conf"]
     sampled = [frames[i] for i in indices]
-    ref = run_reference(sampled, torch.float16)
+    ref = run_reference(sampled, REF_DTYPE)
     np.savez_compressed(os.path.join(OUT, f"{clip}_stride{stride}_reference.npz"), depth=ref["depth"].astype(np.float16), conf=ref["conf"].astype(np.float16),
                         extrinsics=ref["extrinsics"], intrinsics=ref["intrinsics"], frame_indices=np.array(indices))
     height, width = body["height"], body["width"]

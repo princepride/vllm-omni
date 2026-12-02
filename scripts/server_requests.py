@@ -37,7 +37,7 @@ stop = threading.Event()
 
 def poll_memory() -> None:
     while not stop.is_set():
-        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits", "-i", "0"], capture_output=True, text=True)
+        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits", "-i", os.environ.get("DA3_GPU", "0")], capture_output=True, text=True)
         if out.stdout.strip().isdigit():
             memory_samples.append(int(out.stdout.strip()))
         time.sleep(0.2)
@@ -88,7 +88,7 @@ def write_mp4(body_file: str) -> dict:
 
 
 threading.Thread(target=poll_memory, daemon=True).start()
-record = {"repo": common.REPOS[tag], "url": URL, "repetitions": REPETITIONS, "requests": [], "media": [], "errors": []}
+record = {"repo": common.REPOS[os.environ.get("DA3_REPO_TAG", tag)], "url": URL, "repetitions": REPETITIONS, "requests": [], "media": [], "errors": []}
 first, first_seconds = post("robot", {"frame_stride": str(common.STRIDES["raw"]["robot"])})
 record["first_request_after_startup_seconds"] = first_seconds
 assert first.status_code == 200, first.text[:300]

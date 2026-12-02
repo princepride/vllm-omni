@@ -1,0 +1,298 @@
+{
+ "repo": "depth-anything/DA3-GIANT",
+ "snapshot": "7cd62ae9315b9dff094d2d300e4ad012640607dd",
+ "reference_precision": "FP16 autocast, heads FP32 (reference.model under torch.autocast)",
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "clips": {
+  "robot": {
+   "default": {
+    "response_file": "robot_default.json",
+    "frame_indices_first_last": [
+     0,
+     172
+    ],
+    "frame_stride": 2,
+    "fields": {
+     "width": 1024,
+     "height": 576,
+     "num_frames": 87,
+     "fps": 24.717514124293785,
+     "metric": false,
+     "inverse": false,
+     "depth_min": 0.40185546875,
+     "depth_max": 1.451171875
+    },
+    "raw_depth_in_response": false,
+    "cameras_vs_reference": {
+     "intrinsics_max_abs": 0.0,
+     "focal_max_rel": 0.0,
+     "extrinsics_max_abs": 3.4591648545578835e-08,
+     "extrinsics_max_abs_excluding_first_view": 0.0,
+     "reference_first_view_distance_from_identity": 3.4591648545578835e-08,
+     "extrinsics_first_is_exact_identity": true,
+     "rotation_orthonormality_max_error": 9.382872823149313e-08,
+     "principal_point": [
+      512.0,
+      288.0
+     ],
+     "reference_view_of_reference_run": 5
+    },
+    "depth_range_vs_reference": {
+     "reference_min": 0.40185546875,
+     "reference_max": 1.451171875,
+     "response_min": 0.40185546875,
+     "response_max": 1.451171875
+    },
+    "depth_video_vs_reference_rendering": {
+     "frames": 87,
+     "mean_abs_gray_levels": 0.4573378288882902,
+     "p99_abs_gray_levels": 3.0,
+     "psnr_db": 49.029799606662024
+    },
+    "camera_motion": {
+     "views": 87,
+     "path_length": 0.09230949788512562,
+     "max_center_distance_from_first_view": 0.03597970483544998,
+     "step_median": 0.0008458074623124087,
+     "step_max": 0.0041340170555903884,
+     "rotation_first_to_last_deg": 4.747753644772175,
+     "rotation_max_from_first_view_deg": 4.747753644772175,
+     "rotation_step_median_deg": 0.06406430401122082,
+     "rotation_step_max_deg": 0.12220285099594919,
+     "fx_mean": 955.7577390930034,
+     "fy_mean": 950.7467155268625,
+     "fy_over_fx_mean": 0.994740600389251,
+     "median_depth_all_returned_maps": 0.935546875,
+     "max_center_distance_over_median_depth": 0.03845847364457284
+    }
+   },
+   "strided_raw": {
+    "response_file": "robot_stride25_raw.json",
+    "frame_indices": [
+     0,
+     25,
+     50,
+     75,
+     100,
+     125,
+     150
+    ],
+    "npz_entries": [
+     "depth",
+     "conf"
+    ],
+    "depth_shape": [
+     7,
+     576,
+     1024
+    ],
+    "depth_dtype": "float16",
+    "conf_dtype": "float16",
+    "cameras_vs_reference": {
+     "intrinsics_max_abs": 0.0,
+     "focal_max_rel": 0.0,
+     "extrinsics_max_abs": 4.6173552759043446e-08,
+     "extrinsics_max_abs_excluding_first_view": 0.0,
+     "reference_first_view_distance_from_identity": 4.6173552759043446e-08,
+     "extrinsics_first_is_exact_identity": true,
+     "rotation_orthonormality_max_error": 8.38514133683077e-08,
+     "principal_point": [
+      512.0,
+      288.0
+     ],
+     "reference_view_of_reference_run": 6
+    },
+    "camera_motion": {
+     "views": 7,
+     "path_length": 0.03035557790386848,
+     "max_center_distance_from_first_view": 0.024163637321974803,
+     "step_median": 0.004800931339303087,
+     "step_max": 0.008899652238032095,
+     "rotation_first_to_last_deg": 4.385655512276374,
+     "rotation_max_from_first_view_deg": 4.385655512276374,
+     "rotation_step_median_deg": 0.7712471292259324,
+     "rotation_step_max_deg": 1.0316755680730145,
+     "fx_mean": 949.0634389172335,
+     "fy_mean": 945.563468590561,
+     "fy_over_fx_mean": 0.9962833341366322,
+     "median_depth_all_returned_maps": 0.9521484375,
+     "max_center_distance_over_median_depth": 0.025378014992515074
+    },
+    "depth_vs_reference": {
+     "max_rel": 0.00048804294783622026,
+     "mean_rel": 0.00017844665853772312,
+     "rel_l2": 0.00021215328058459692,
+     "max_rel_after_float16_rounding_of_reference": 0.0
+    },
+    "conf_vs_reference": {
+     "max_rel": 0.0004879237385466695,
+     "mean_rel": 0.00018370793259236962,
+     "rel_l2": 0.00020978932059382972,
+     "max_rel_after_float16_rounding_of_reference": 0.0
+    },
+    "depth_vs_reference_bf16": {
+     "rel_l2": 0.001802416015876104,
+     "reference_view": 6,
+     "extrinsics_max_abs": 0.0005731357486361559
+    },
+    "depth_vs_reference_fp32": {
+     "rel_l2": 0.0057842787617170665,
+     "reference_view": 3,
+     "extrinsics_max_abs": 0.008360588186947508
+    }
+   }
+  },
+  "park": {
+   "default": {
+    "response_file": "park_default.json",
+    "frame_indices_first_last": [
+     0,
+     123
+    ],
+    "frame_stride": 1,
+    "fields": {
+     "width": 480,
+     "height": 832,
+     "num_frames": 124,
+     "fps": 24.0,
+     "metric": false,
+     "inverse": false,
+     "depth_min": 0.072998046875,
+     "depth_max": 9.7578125
+    },
+    "raw_depth_in_response": false,
+    "cameras_vs_reference": {
+     "intrinsics_max_abs": 0.0,
+     "focal_max_rel": 0.0,
+     "extrinsics_max_abs": 1.7219630166209754e-08,
+     "extrinsics_max_abs_excluding_first_view": 0.0,
+     "reference_first_view_distance_from_identity": 1.7219630166209754e-08,
+     "extrinsics_first_is_exact_identity": true,
+     "rotation_orthonormality_max_error": 7.640260357710815e-08,
+     "principal_point": [
+      240.0,
+      416.0
+     ],
+     "reference_view_of_reference_run": 121
+    },
+    "depth_range_vs_reference": {
+     "reference_min": 0.072998046875,
+     "reference_max": 9.7578125,
+     "response_min": 0.072998046875,
+     "response_max": 9.7578125
+    },
+    "depth_video_vs_reference_rendering": {
+     "frames": 124,
+     "mean_abs_gray_levels": 0.4569486783692618,
+     "p99_abs_gray_levels": 3.0,
+     "psnr_db": 49.273910592025885
+    },
+    "camera_motion": {
+     "views": 124,
+     "path_length": 0.027709184608522307,
+     "max_center_distance_from_first_view": 0.0017865646170263242,
+     "step_median": 0.00019846411670281403,
+     "step_max": 0.0006602751987513888,
+     "rotation_first_to_last_deg": 0.1476634443485462,
+     "rotation_max_from_first_view_deg": 0.2755781981076736,
+     "rotation_step_median_deg": 0.008436237506516092,
+     "rotation_step_max_deg": 0.11446084497753582,
+     "fx_mean": 600.5430963653101,
+     "fy_mean": 693.3727242293505,
+     "fy_over_fx_mean": 1.154576797407457,
+     "median_depth_all_returned_maps": 1.7314453125,
+     "max_center_distance_over_median_depth": 0.0010318342740185877
+    }
+   },
+   "strided_raw": {
+    "response_file": "park_stride16_raw.json",
+    "frame_indices": [
+     0,
+     16,
+     32,
+     48,
+     64,
+     80,
+     96,
+     112
+    ],
+    "npz_entries": [
+     "depth",
+     "conf"
+    ],
+    "depth_shape": [
+     8,
+     832,
+     480
+    ],
+    "depth_dtype": "float16",
+    "conf_dtype": "float16",
+    "cameras_vs_reference": {
+     "intrinsics_max_abs": 0.0,
+     "focal_max_rel": 0.0,
+     "extrinsics_max_abs": 5.1475696150049544e-08,
+     "extrinsics_max_abs_excluding_first_view": 0.0,
+     "reference_first_view_distance_from_identity": 5.1475696150049544e-08,
+     "extrinsics_first_is_exact_identity": true,
+     "rotation_orthonormality_max_error": 9.52956098476676e-08,
+     "principal_point": [
+      240.0,
+      416.0
+     ],
+     "reference_view_of_reference_run": 0
+    },
+    "camera_motion": {
+     "views": 8,
+     "path_length": 0.0026867834108976283,
+     "max_center_distance_from_first_view": 0.001311061985036122,
+     "step_median": 0.0002773636940380781,
+     "step_max": 0.0008181491793395384,
+     "rotation_first_to_last_deg": 0.3223780129981651,
+     "rotation_max_from_first_view_deg": 0.3223780129981651,
+     "rotation_step_median_deg": 0.045848941232619414,
+     "rotation_step_max_deg": 0.1848449002404936,
+     "fx_mean": 601.9086689851722,
+     "fy_mean": 694.0764814104352,
+     "fy_over_fx_mean": 1.1531262432959206,
+     "median_depth_all_returned_maps": 1.75390625,
+     "max_center_distance_over_median_depth": 0.0007475097286620205
+    },
+    "depth_vs_reference": {
+     "max_rel": 0.0004879238549619913,
+     "mean_rel": 0.00017620691505726427,
+     "rel_l2": 0.00021488007391486078,
+     "max_rel_after_float16_rounding_of_reference": 0.0
+    },
+    "conf_vs_reference": {
+     "max_rel": 0.00048804294783622026,
+     "mean_rel": 9.150514961220324e-05,
+     "rel_l2": 0.00017936116378621192,
+     "max_rel_after_float16_rounding_of_reference": 0.0
+    },
+    "depth_vs_reference_bf16": {
+     "rel_l2": 0.009997322692278694,
+     "reference_view": 4,
+     "extrinsics_max_abs": 0.010169604582839244
+    },
+    "depth_vs_reference_fp32": {
+     "rel_l2": 0.011114969455958188,
+     "reference_view": 5,
+     "extrinsics_max_abs": 0.009529784870926103
+    }
+   }
+  }
+ }
+}

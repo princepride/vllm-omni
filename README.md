@@ -6,11 +6,33 @@ request "[Model] Add Depth Anything 3 depth and camera estimation".
 pins the revisions, checkpoints, hardware and software; `SHA256SUMS` lists every
 file.
 
-All measurements were made on one NVIDIA B300 (GPU 0) with the vLLM-Omni commit
-named `measured_commit` in `environment.json`. The final commit of the branch
-differs from it only in Markdown files (documentation, recipe) and in the commit
-message, which were updated with these numbers afterwards;
-`checks/measured_to_final.diff` is the complete difference.
+The measurements outside `final_commit/` were made on one NVIDIA B300 (GPU 0)
+with the vLLM-Omni commit named `measured_commit` in `environment.json`
+(`fcd77ca20`). The final commit of the branch is `02df080e8`
+(`final_commit/logs/measured_commit.txt`); `checks/measured_to_final.diff` is
+the complete difference. It changes documentation, docstrings and tests, and
+one piece of code that does not touch the numerics: a video file is closed
+before decoding starts and reopened by the frame iterator, so a request that is
+rejected from its frame count holds no open file.
+
+`final_commit/` holds the runs made on the final commit: parity for all six
+repositories, one head-against-reference performance pair (Large-1.1, FP16),
+the served Large-1.1 requests (with `server/large11_vs_measured_run.json`,
+which shows the responses are byte-identical to the measured run's), and
+measurements that exist only there: a server started with `--dtype float32`
+(`server/small_fp32/`, compared with the reference in FP32), the 1.0
+repositories `DA3-LARGE` and `DA3-GIANT` over HTTP (`server/large/`,
+`server/giant/`), the stage split of a request (`perf/stage_split_*.json`)
+and the depth head's memory with and without the port's chunking
+(`capacity/head_chunk_memory_large11.json`), plus the tests and the
+documentation build on that commit (`checks/`). Other jobs used the node's
+CPUs and GPUs during these runs (load average 6 to 30 on 24 cores), so their
+timings are slower than the measured run's; outputs and memory are not
+affected.
+
+`parity/attention_backend_504.json` (script `scripts/attention_backend.py`)
+runs the unmodified reference alone, without vLLM imported, with PyTorch's
+cuDNN scaled-dot-product-attention backend enabled and disabled.
 
 The reference implementation is
 <https://github.com/ByteDance-Seed/Depth-Anything-3> at
@@ -155,22 +177,19 @@ confidence, float64 cameras) and its summary.
 
 ## Not run
 
-- `DA3-LARGE` and `DA3-GIANT` (the 1.0 repositories) were loaded strictly and
-  compared with the reference at `input_size` 504, but not served over HTTP and
-  not included in the performance or capacity runs.
+- `DA3-LARGE` and `DA3-GIANT` (the 1.0 repositories) are not in the
+  performance or capacity runs; they were served on the final commit only.
 - `Omni.generate` was run for Large-1.1 on the robot clip only.
 - No concurrent requests and no throughput measurement; every server handled
   one request at a time.
-- No server was started with `--dtype float32`; FP32 was measured through the
-  pipeline only (`capacity/capacity_*_fp32_*.json`, the FP32 rows of `parity/`).
+- A server with `--dtype float32` was started for Small only
+  (`final_commit/server/small_fp32/`).
 - `input_size` values other than 504 and 1008, and 1008 for models other than
   Large-1.1, were not measured.
 - One GPU model only (NVIDIA B300). Nothing was run on CPU except the unit
   tests.
 - The repository's full test suite and its CI lanes were not run; `checks/`
   holds the suites of the touched code only.
-- The reference-view sensitivity to the attention kernel that the first
-  version of the pull request text mentioned was not measured again.
 - The cause of the reference's 8-view depth-head chunk departing from every
   other chunk size at `input_size` 1008 with TF32 disabled
   (`parity/head_chunk_1008_large11.json`) was not investigated.
@@ -191,4 +210,11 @@ confidence, float64 cameras) and its summary.
 - vLLM disables PyTorch's cuDNN scaled-dot-product-attention backend when it is
   imported. `parity.py`, `perf.py` and `server_compare.py` import `vllm_omni`
   in the process that runs the reference as well, so both sides use the same
-  attention kernel; `environment.json` records the backend flags.
+  attention kernel; `environment.json` records the backend flags. In FP32 the
+  setting makes no difference to the reference; under BF16 or FP16 autocast it
+  does (`parity/attention_backend_504.json`), so the identity of the autocast
+  results holds against a reference run with vLLM's setting.
+- `DA3_GPU`, `DA3_REPO_TAG`, `DA3_REF_PRECISION` and `DA3_SERVE_ARGS` select
+  the GPU, the repository for a differently named server directory, the
+  reference precision of `server_compare.py` and extra `vllm serve` arguments;
+  `final_commit/server/*/command.txt` records each server's command.

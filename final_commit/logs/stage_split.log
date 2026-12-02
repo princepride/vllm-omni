@@ -1,0 +1,10 @@
+W1202 00:16:39.872000 308901 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 00:16:39.873000 308901 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 00:16:39.874000 308901 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+robot default {'forward': 0.588, 'upsample': 0.281, 'decode_and_preprocess': 4.541, 'encode_depth_video': 0.541, 'base64_and_json': 0.2, 'sum': 6.133}
+robot raw {'forward': 0.594, 'upsample': 0.6, 'decode_and_preprocess': 5.281, 'encode_depth_video': 0.567, 'encode_npz': 2.348, 'base64_and_json': 0.732, 'sum': 10.17}
+park default {'forward': 1.132, 'upsample': 0.543, 'decode_and_preprocess': 7.286, 'encode_depth_video': 0.631, 'base64_and_json': 0.1, 'sum': 9.762}
+park raw {'forward': 1.132, 'upsample': 0.347, 'decode_and_preprocess': 4.827, 'encode_depth_video': 0.742, 'encode_npz': 2.209, 'base64_and_json': 0.254, 'sum': 9.848}
+exit 0
+exit 0

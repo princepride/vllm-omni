@@ -1,0 +1,250 @@
+{
+ "repo": "depth-anything/DA3-SMALL",
+ "url": "http://127.0.0.1:8344/v1/videos/depth",
+ "repetitions": 5,
+ "requests": [
+  {
+   "kind": "default",
+   "clip": "robot",
+   "form": {},
+   "warmup_seconds": 2.2599718417041004,
+   "seconds": [
+    2.2488192608579993,
+    2.2497690129093826,
+    2.2601633686572313,
+    2.2607113188132644,
+    2.1711543947458267
+   ],
+   "seconds_median": 2.2497690129093826,
+   "seconds_min": 2.1711543947458267,
+   "seconds_max": 2.2607113188132644,
+   "response_bytes": 510820,
+   "saved_as": "robot_default.json"
+  },
+  {
+   "kind": "strided_raw",
+   "clip": "robot",
+   "form": {
+    "frame_stride": "25",
+    "return_depth": "true"
+   },
+   "warmup_seconds": 0.7506987950764596,
+   "seconds": [
+    25.411054163239896,
+    0.7616642131470144,
+    0.753256700001657,
+    0.7523261606693268,
+    0.7613184279762208
+   ],
+   "seconds_median": 0.7613184279762208,
+   "seconds_min": 0.7523261606693268,
+   "seconds_max": 25.411054163239896,
+   "response_bytes": 9772073,
+   "saved_as": "robot_stride25_raw.json"
+  },
+  {
+   "kind": "default_raw_not_saved",
+   "clip": "robot",
+   "form": {
+    "return_depth": "true"
+   },
+   "warmup_seconds": 5.677632003091276,
+   "seconds": [
+    5.735416262410581,
+    5.70735093113035,
+    5.7360659427940845
+   ],
+   "seconds_median": 5.735416262410581,
+   "seconds_min": 5.70735093113035,
+   "seconds_max": 5.7360659427940845,
+   "response_bytes": 122699186,
+   "saved_as": null
+  },
+  {
+   "kind": "default",
+   "clip": "park",
+   "form": {},
+   "warmup_seconds": 2.536125337239355,
+   "seconds": [
+    2.458628661930561,
+    2.542713605798781,
+    2.528087316080928,
+    2.464409018866718,
+    2.41835814435035
+   ],
+   "seconds_median": 2.464409018866718,
+   "seconds_min": 2.41835814435035,
+   "seconds_max": 2.542713605798781,
+   "response_bytes": 331640,
+   "saved_as": "park_default.json"
+  },
+  {
+   "kind": "strided_raw",
+   "clip": "park",
+   "form": {
+    "frame_stride": "16",
+    "return_depth": "true"
+   },
+   "warmup_seconds": 0.35868159774690866,
+   "seconds": [
+    0.3476227321662009,
+    0.3459541997872293,
+    0.3415249977260828,
+    0.3417436652816832,
+    0.34511691192165017
+   ],
+   "seconds_median": 0.34511691192165017,
+   "seconds_min": 0.3415249977260828,
+   "seconds_max": 0.3476227321662009,
+   "response_bytes": 7054058,
+   "saved_as": "park_stride16_raw.json"
+  },
+  {
+   "kind": "default_raw_not_saved",
+   "clip": "park",
+   "form": {
+    "return_depth": "true"
+   },
+   "warmup_seconds": 5.37704846682027,
+   "seconds": [
+    5.37335941568017,
+    5.496439344715327,
+    5.347613563295454
+   ],
+   "seconds_median": 5.37335941568017,
+   "seconds_min": 5.347613563295454,
+   "seconds_max": 5.496439344715327,
+   "response_bytes": 110108818,
+   "saved_as": null
+  }
+ ],
+ "media": [
+  {
+   "file": "robot_default_depth.mp4",
+   "bytes": 360929,
+   "codec": "h264",
+   "pix_fmt": "yuv420p",
+   "width": 1024,
+   "height": 576,
+   "frames_in_header": 87,
+   "frames_decoded": 87,
+   "fps": 24.717514124293785,
+   "duration_seconds": 3.5197714285714286,
+   "response_fields": {
+    "model": "depth-anything/DA3-SMALL",
+    "width": 1024,
+    "height": 576,
+    "num_frames": 87,
+    "fps": 24.717514124293785,
+    "metric": false,
+    "inverse": false,
+    "depth_min": 0.359130859375,
+    "depth_max": 1.470703125
+   }
+  },
+  {
+   "file": "robot_stride25_raw_depth.mp4",
+   "bytes": 122847,
+   "codec": "h264",
+   "pix_fmt": "yuv420p",
+   "width": 1024,
+   "height": 576,
+   "frames_in_header": 7,
+   "frames_decoded": 7,
+   "fps": 1.9774011299435028,
+   "duration_seconds": 3.54,
+   "response_fields": {
+    "model": "depth-anything/DA3-SMALL",
+    "width": 1024,
+    "height": 576,
+    "num_frames": 7,
+    "fps": 1.9774011299435028,
+    "metric": false,
+    "inverse": false,
+    "depth_min": 0.435302734375,
+    "depth_max": 1.416015625
+   }
+  },
+  {
+   "file": "park_default_depth.mp4",
+   "bytes": 216673,
+   "codec": "h264",
+   "pix_fmt": "yuv420p",
+   "width": 480,
+   "height": 832,
+   "frames_in_header": 124,
+   "frames_decoded": 124,
+   "fps": 24.0,
+   "duration_seconds": 5.166666666666667,
+   "response_fields": {
+    "model": "depth-anything/DA3-SMALL",
+    "width": 480,
+    "height": 832,
+    "num_frames": 124,
+    "fps": 24.0,
+    "metric": false,
+    "inverse": false,
+    "depth_min": 0.03326416015625,
+    "depth_max": 6.6015625
+   }
+  },
+  {
+   "file": "park_stride16_raw_depth.mp4",
+   "bytes": 94140,
+   "codec": "h264",
+   "pix_fmt": "yuv420p",
+   "width": 480,
+   "height": 832,
+   "frames_in_header": 8,
+   "frames_decoded": 8,
+   "fps": 1.5,
+   "duration_seconds": 5.333333333333333,
+   "response_fields": {
+    "model": "depth-anything/DA3-SMALL",
+    "width": 480,
+    "height": 832,
+    "num_frames": 8,
+    "fps": 1.5,
+    "metric": false,
+    "inverse": false,
+    "depth_min": 0.07855224609375,
+    "depth_max": 6.26953125
+   }
+  }
+ ],
+ "errors": [
+  {
+   "case": "frame_stride=0",
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"Depth Anything 3 frame_stride must be at least 1, got 0\",\"type\":\"Bad Request\",\"param\":null,\"code\":400}}"
+  },
+  {
+   "case": "input_size=500",
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"Depth Anything 3 input_size must be a multiple of 14 in [14, 1022], got 500\",\"type\":\"Bad Request\",\"param\":null,\"code\":400}}"
+  },
+  {
+   "case": "input_size=1008 with frame_stride=1 (175 frames, limit 32 views)",
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"Depth Anything 3 processes at most 32 views in one request at this input_size; 175 frames at frame_stride 1 exceed it. Raise frame_stride or split the video.\",\"type\":\"Bad Request\",\"param\":null,\"code\":400}}"
+  },
+  {
+   "case": "max_res=1 (below the minimum of 2)",
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"Depth Anything 3 max_res must be -1 or at least 2, got 1\",\"type\":\"Bad Request\",\"param\":null,\"code\":400}}"
+  },
+  {
+   "case": "upload that is not a video",
+   "status": 400,
+   "body": "{\"error\":{\"message\":\"[Errno 1094995529] Invalid data found when processing input: '<path>'\",\"type\":\"Bad Request\",\"param\":null,\"code\":400}}"
+  }
+ ],
+ "first_request_after_startup_seconds": 18.672747608739883,
+ "degenerate_max_res_2": {
+  "status": 200,
+  "width": 2,
+  "height": 1
+ },
+ "gpu0_memory_used_mib_peak": 5580,
+ "gpu0_memory_used_mib_samples": 475
+}

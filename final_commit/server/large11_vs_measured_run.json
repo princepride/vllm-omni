@@ -1,0 +1,34 @@
+{
+ "first": "$HOME/deploy/experiments/2026-12-01-da3-integration/final_run/server/large11",
+ "second": "$HOME/deploy/experiments/2026-12-01-da3-integration/evidence/server/large11",
+ "responses": {
+  "park_default.json": {
+   "cameras_equal": true,
+   "frame_indices_equal": true,
+   "depth_video_bytes_equal": true,
+   "fields_equal": true
+  },
+  "park_stride16_raw.json": {
+   "cameras_equal": true,
+   "frame_indices_equal": true,
+   "depth_video_bytes_equal": true,
+   "fields_equal": true,
+   "depth_equal": true,
+   "conf_equal": true
+  },
+  "robot_default.json": {
+   "cameras_equal": true,
+   "frame_indices_equal": true,
+   "depth_video_bytes_equal": true,
+   "fields_equal": true
+  },
+  "robot_stride25_raw.json": {
+   "cameras_equal": true,
+   "frame_indices_equal": true,
+   "depth_video_bytes_equal": true,
+   "fields_equal": true,
+   "depth_equal": true,
+   "conf_equal": true
+  }
+ }
+}

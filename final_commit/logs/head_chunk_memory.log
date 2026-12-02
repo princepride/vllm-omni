@@ -1,0 +1,11 @@
+W1201 23:51:00.606000 223935 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 23:51:00.607000 223935 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 23:51:00.608000 223935 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+{"network_hw": [1008, 1008], "views": 32, "head_chunking": "port", "views_per_chunk": 2, "seconds": 3.0416137618012726, "peak_allocated_gib": 14.994697093963623, "peak_reserved_gib": 20.74609375}
+{"network_hw": [1008, 1008], "views": 32, "head_chunking": "chunks of 8 views, as the reference", "views_per_chunk": 8, "seconds": 3.018963811919093, "peak_allocated_gib": 23.040600299835205, "peak_reserved_gib": 31.62109375}
+{"network_hw": [574, 1008], "views": 32, "head_chunking": "port", "views_per_chunk": 3, "seconds": 1.1261333138681948, "peak_allocated_gib": 9.79984712600708, "peak_reserved_gib": 13.205078125}
+{"network_hw": [574, 1008], "views": 32, "head_chunking": "chunks of 8 views, as the reference", "views_per_chunk": 8, "seconds": 1.1174065209925175, "peak_allocated_gib": 13.692107677459717, "peak_reserved_gib": 18.849609375}
+{"network_hw": [1022, 1022], "views": 31, "head_chunking": "port", "views_per_chunk": 1, "seconds": 3.15681692911312, "peak_allocated_gib": 14.290544509887695, "peak_reserved_gib": 18.654296875}
+{"network_hw": [1022, 1022], "views": 31, "head_chunking": "chunks of 8 views, as the reference", "views_per_chunk": 8, "seconds": 2.992586129810661, "peak_allocated_gib": 23.248412132263184, "peak_reserved_gib": 35.095703125}
+exit 0

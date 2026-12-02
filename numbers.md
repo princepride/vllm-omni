@@ -14,7 +14,7 @@ Source: `environment.json`.
 | Item | Value |
 | --- | --- |
 | vLLM-Omni commit measured | `fcd77ca202c683aefc516acf8357a82cf96abdec` |
-| vLLM-Omni final commit | `1e8324956c2c334a5a041808a591c5e7605efa26` (differs from the measured one only in: docs/serving/video_depth_api.md, recipes/depth-anything/Depth-Anything-3-B300.md) |
+| vLLM-Omni final commit | `02df080e815c0eb79b9640696cf413bf02b3e99c` (see `checks/measured_to_final.diff` and the section "On the final commit") |
 | Base commit | `7680212cd9d58bd203bd60aa43bf831d4c05a6be` |
 | Reference | https://github.com/ByteDance-Seed/Depth-Anything-3 at `3d835ec1a5802d64a8b8b15f817a1ab54809bfe4`, unmodified |
 | GPU | NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07 |
@@ -328,7 +328,92 @@ Source: `offline/offline_large11_robot.json` and the `.npz` next to it (script `
 | First extrinsics | [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]] |
 | Load / generate seconds | 8.0 / 4.0 |
 
-## Checks on the final commit
+## Attention kernel of the reference (input_size 504)
+
+Source: `parity/attention_backend_504.json` (script `scripts/attention_backend.py`). The unmodified reference alone (vLLM not imported), PyTorch's cuDNN scaled-dot-product-attention backend enabled (PyTorch's default) against disabled (vLLM's setting), on identical inputs; Small, Base, Large-1.1 and Giant-1.1, both clips, three view sets each (7 to 124 views).
+
+| Precision | Runs | Identical outputs | Runs that pick another reference view | Largest depth relative L2 | Largest `fx` relative difference |
+| --- | --- | --- | --- | --- | --- |
+| FP32 | 24 | 24 | 0 | 0.0e+00 | 0.0e+00 |
+| BF16 | 24 | 0 | 10 | 2.9e-02 | 3.7e-02 |
+| FP16 | 24 | 0 | 8 | 2.6e-02 | 4.7e-02 |
+
+Under autocast, while both settings pick the same reference view, depth differs by 8.4e-05 to 1.6e-03 (relative L2); when the view changes (18 of 48 runs), by 6.1e-03 to 2.9e-02, and `fx` by up to 4.7e-02.
+
+## On the final commit (`02df080e8`)
+
+Source: `final_commit/`. Other jobs used the node during these runs; timings are slower than above, outputs and memory are not affected.
+
+Parity at 504 (`final_commit/parity/`): 72 of 72 comparisons bit-identical, all six repositories, the same view sets and precisions as above.
+
+Head against reference, Large-1.1, FP16 (`final_commit/perf/`):
+
+| Clip | Port median s | Reference median s | Port / reference | Port peak GiB | Reference peak GiB | Output bytes equal |
+| --- | --- | --- | --- | --- | --- | --- |
+| robot | 0.561 | 0.643 | 0.87 | 6.99 | 7.35 | yes |
+| park | 1.083 | 1.210 | 0.90 | 9.13 | 9.55 | yes |
+
+Served Large-1.1 again (`final_commit/server/large11/`): every saved response byte-identical to the measured run's (`final_commit/server/large11_vs_measured_run.json`): yes.
+
+Servers against the reference on the same decoded frames (`final_commit/server/<tag>/comparison.json`). The FP32 server is compared with the reference in FP32, the others with the reference under FP16 autocast; in every case with vLLM's attention setting.
+
+| Server | Clip | Default: views | Intrinsics max abs diff | Extrinsics max abs diff (views 1..) | extrinsics[0] exactly [I\|0] | Raw: depth max rel | Depth and confidence equal the float16-rounded reference |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| DA3-LARGE-1.1 (repeat) | robot | 87 | 0 | 0 | yes | 4.9e-04 | yes |
+| DA3-LARGE-1.1 (repeat) | park | 124 | 0 | 0 | yes | 4.9e-04 | yes |
+| DA3-SMALL, `--dtype float32` | robot | 87 | 0 | 0 | yes | 4.9e-04 | yes |
+| DA3-SMALL, `--dtype float32` | park | 124 | 0 | 0 | yes | 4.9e-04 | yes |
+| DA3-LARGE (1.0) | robot | 87 | 0 | 0 | yes | 4.9e-04 | yes |
+| DA3-LARGE (1.0) | park | 124 | 0 | 0 | yes | 4.9e-04 | yes |
+| DA3-GIANT (1.0) | robot | 87 | 0 | 0 | yes | 4.9e-04 | yes |
+| DA3-GIANT (1.0) | park | 124 | 0 | 0 | yes | 4.9e-04 | yes |
+
+Latency over loopback HTTP, warm, median (min to max) of 5, and memory (`final_commit/server/<tag>/requests.json`):
+
+| Server | Item | Value |
+| --- | --- | --- |
+| DA3-LARGE-1.1 (repeat) | default request, robot | 2.67 s (2.58 to 2.77) |
+| DA3-LARGE-1.1 (repeat) | default request, park | 2.60 s (2.58 to 2.71) |
+| DA3-LARGE-1.1 (repeat) | first request after startup | 10.1 s |
+| DA3-LARGE-1.1 (repeat) | peak `nvidia-smi` memory.used | 18.0 GiB |
+| DA3-SMALL, `--dtype float32` | default request, robot | 2.25 s (2.17 to 2.26) |
+| DA3-SMALL, `--dtype float32` | default request, park | 2.46 s (2.42 to 2.54) |
+| DA3-SMALL, `--dtype float32` | first request after startup | 18.7 s |
+| DA3-SMALL, `--dtype float32` | peak `nvidia-smi` memory.used | 5.4 GiB |
+| DA3-LARGE (1.0) | default request, robot | 2.23 s (2.20 to 2.34) |
+| DA3-LARGE (1.0) | default request, park | 2.57 s (2.52 to 2.62) |
+| DA3-LARGE (1.0) | first request after startup | 31.8 s |
+| DA3-LARGE (1.0) | peak `nvidia-smi` memory.used | 18.0 GiB |
+| DA3-GIANT (1.0) | default request, robot | 3.00 s (2.91 to 3.05) |
+| DA3-GIANT (1.0) | default request, park | 4.06 s (3.99 to 4.20) |
+| DA3-GIANT (1.0) | first request after startup | 13.2 s |
+| DA3-GIANT (1.0) | peak `nvidia-smi` memory.used | 26.9 GiB |
+
+Where the time of a request goes (`final_commit/perf/stage_split_large11.json` and `stage_split_large11_first_attempt.json`, two runs of 5 repetitions, one process, Large-1.1, HTTP transfer not included). Median seconds over the 10 repetitions. Decoding and preprocessing run on the CPU and varied most with the other jobs' load (load average 6 to 30 on 24 cores), so their range is given instead:
+
+| Clip | Raw depth | Views | Forward | Upsampling | H.264 depth video | NPZ | Base64 and JSON | Decoding and preprocessing (range) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| robot | no | 87 | 0.58 | 0.28 | 0.55 | — | 0.27 | 3.06 to 5.57 |
+| robot | yes | 87 | 0.58 | 0.54 | 0.55 | 2.31 | 0.62 | 3.09 to 6.63 |
+| park | no | 124 | 1.11 | 0.17 | 0.59 | — | 0.23 | 0.80 to 8.19 |
+| park | yes | 124 | 1.11 | 0.32 | 0.50 | 2.04 | 0.60 | 0.52 to 6.34 |
+
+In the measured run above, on a quieter node, the whole default request of Large-1.1 took 2.18 s (robot) and 2.31 s (park) over HTTP, of which the forward is 0.56 s and 1.08 s.
+
+Depth head above 504 (`final_commit/capacity/head_chunk_memory_large11.json`), synthetic inputs at the view cap, FP16 autocast:
+
+| Network HxW | Views | Head chunking | Views per chunk | Peak allocated GiB | Peak reserved GiB | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1008x1008 | 32 | port | 2 | 14.99 | 20.75 | 3.04 |
+| 1008x1008 | 32 | chunks of 8 views, as the reference | 8 | 23.04 | 31.62 | 3.02 |
+| 574x1008 | 32 | port | 3 | 9.80 | 13.21 | 1.13 |
+| 574x1008 | 32 | chunks of 8 views, as the reference | 8 | 13.69 | 18.85 | 1.12 |
+| 1022x1022 | 31 | port | 1 | 14.29 | 18.65 | 3.16 |
+| 1022x1022 | 31 | chunks of 8 views, as the reference | 8 | 23.25 | 35.10 | 2.99 |
+
+Checks on `02df080e8`: `final_commit/checks/pytest_final_commit.log` (74 passed, 17 warnings in 259.63s (0:04:19)), `final_commit/checks/pre-commit.log` (every hook with matching files passed), `final_commit/checks/mkdocs_build.log` (`mkdocs build --strict`, exit 0), `checks/diff_checks.txt` (0 added comment lines, 0 missing docstrings).
+
+## Checks on the measured commit
 
 Source: `checks/`.
 
@@ -400,102 +485,3 @@ Source: `checks/`.
 
 Other users' jobs ran on GPUs 1 and 2 and on the CPUs of the same host during
 the measurements; every timing is given with its minimum and maximum.
-
-## Claims of the current PR body (`PR-BODY.md`) that no longer hold or changed
-
-Code and behaviour:
-
-1. "`conf` is always in the NPZ" and the decision bullet about it: the worker
-   now computes and returns confidence only when the request sets
-   `return_depth=true` (`extra_args["return_confidence"]`, default true
-   offline). The 151 MiB figure belonged to the removed clip; the comparable
-   figures are 95 to 117 MiB for 87 and 124 views.
-2. "a request holds at most 128 views ... (31 at 1022)": unchanged.
-3. New since that body: array frames must be uint8 `[H, W, 3]` (400
-   otherwise); a `max_res` that would scale an edge below one pixel now returns
-   a one-pixel edge instead of an error escaping `forward`; `forward` and
-   `__init__` no longer take `**kwargs` / `prefix`; the pose inversion mirrors
-   the reference's operations exactly, which removed a one-unit-in-the-last-place
-   difference in extrinsics that appeared at 124 views (not at 31).
-4. Commit ids: the body names `aadc3c9a5`; the branch head is now
-   `1e8324956c2c334a5a041808a591c5e7605efa26` (measured code:
-   `fcd77ca202c683aefc516acf8357a82cf96abdec`, differing only in two Markdown
-   files).
-
-Test plan and results:
-
-5. "on 31 frames each of a 1136x476 clip and a 480x832 clip": the 1136x476
-   clip is no longer used anywhere. Parity now covers a 1024x576 and a 480x832
-   clip, 31/35 and 87/124 views, and six repositories instead of four.
-6. Parity table "Small, Base, Large-1.1, Giant-1.1, both clips: 0": now also
-   `DA3-LARGE` and `DA3-GIANT` (loaded strictly, bit-identical). "Both sides
-   pick the same reference view in all 24 runs" becomes 72 runs.
-   "Preprocessing is byte-identical for the 62 frames" becomes 277 frames per
-   repository (35 + 31 + 87 + 124).
-7. "Why FP16" table: every range changed, because one of its two clips was
-   replaced (the values of the 480x832 clip are the same as before). Fixed
-   view: FP16 9.3e-5 to 4.3e-4, BF16 7.8e-4 to 4.5e-3; view free under BF16:
-   4.5e-3 to 5.1e-2 instead of 2.0e-3 to 1.5e-1. "about ten times closer"
-   becomes 5 to 12 times.
-8. "BF16 picked another reference view than FP32 in 6 of the 8 runs, FP16 in 2
-   of 8": now 7 of 8 and 5 of 8. The argument "it changes less often which
-   reference view the encoder picks" is weaker than stated.
-9. Server: "Large-1.1 and Base" becomes all four sizes. "extrinsics within
-   5.1e-8" becomes identical except view 0, which is exactly `[I | 0]` (that
-   earlier figure was this view). "depth within 4.9e-4 relative": unchanged,
-   and now shown to be exactly the float16 rounding. "both strides" /
-   "`frame_stride=4` requests" in the test plan: the requests are now the
-   default one (stride 2 and 1) and `frame_stride=25` / `16` with
-   `return_depth=true`. "rotation orthonormality error at most 1.1e-7;
-   principal point at `(W/2, H/2)`": unchanged
-   (`server/<model>/comparison.json`).
-10. "the static-camera clip stays within 0.41° and 0.35% of the median depth of
-    frame 0": the values for Large-1.1 are unchanged (same clip), but the
-    median depth is over all returned maps, not frame 0. "the moving-camera
-    clip gives a smooth path (median step 0.28°, 11.8° first to last)": that
-    was the removed clip; on the robot clip Large-1.1 gives a median step of
-    0.06° and 4.7° first to last.
-11. "400 for ... 124 views at `input_size=1008` with `frame_stride=1`": now 175
-    frames; also 400 for `max_res=1`, and `max_res=2` returns 200 with 2x1
-    maps.
-12. "Warm latency, Large-1.1, 124 views at 1136x476: 2.5 s ... 6.3 to 6.5 s
-    ... 31 views: 0.8 s and 1.7 s": replaced by the server latency table.
-13. "A restart on the final code returned bit-identical cameras, depth and
-    confidence" and "The comparison was run twice, the second time
-    independently on the final code": not repeated in this form. Every run in
-    this bundle was made once, on the measured commit, which differs from the
-    final commit only in two Markdown files; the performance runs additionally
-    confirm equal output hashes between the two implementations in separate
-    processes.
-14. Capacity table: values for 504x280 and 504x504 are unchanged within
-    rounding; they now come with five repetitions, and Small and Base at the
-    cap are added.
-15. Tests: "64 passed (33 of them new DA3 tests, on random weights)" becomes
-    73 passed, 42 of them DA3 tests
-    (`checks/pytest_new_and_touched_1e8324956.log`). "580 passed, 4 skipped, 2
-    errors" for the wider set becomes 1316 passed, 5 skipped, 2 errors
-    (`checks/pytest_wider_1e8324956.log`; six more test files were added to
-    the set). The two errors are the same real-model LoRA tests as before
-    (`test_diffusion_lora.py::test_diffusion_model`,
-    `test_images_generations_lora.py::test_images_generations_per_request_lora_switching`),
-    failing at engine start-up while Triton compiles its CUDA helper without
-    `Python.h` on this machine.
-16. "Not run": Small and Giant-1.1 were served; `DA3-LARGE` and `DA3-GIANT`
-    were loaded and compared (not served); `mkdocs build --strict` was run;
-    parity and server runs were made on the code of the final commit (see
-    item 4). Still not run: the full repository test suite, CI levels above
-    the local run, and a real-weight test in CI.
-
-Known limits:
-
-17. "`fy/fx` was 0.77 to 0.82 on the 2.39:1 clip": that clip is gone. On the
-    public clips: 0.98 to 1.00 at 16:9; 1.13 to 1.16 at 480x832 except
-    Large-1.1 (0.98).
-18. "a different pick moves depth by 1% to 15% (up to 3% for Large-1.1) and the
-    focal length by up to 20%": on the public clips 0.3% to 5.1% and up to
-    3.8%. The 14% / 20% case (Base on the removed clip) cannot be shown with
-    public inputs. "It changes ... with the attention kernel": observed on the
-    removed clip only and not re-measured.
-19. New: the head-versus-reference performance comparison, the offline run, the
-    statement about `input_size` above 504, and that `DA3-GIANT` and
-    `DA3-GIANT-1.1` are the same file.
