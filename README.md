@@ -17,7 +17,9 @@ SAM-licensed package when they render a response instead of at module load,
 with a test that the API server imports without that package; and
 `checkpoints.py` also recognizes the ungated Hub copies
 `jetjodh/sam-3d-body-dinov3` and `jetjodh/sam-3d-body-vith`, with the API page
-and recipe now serving the former.
+and recipe now serving the former pinned to revision `1f026b2c`. `pytest.txt`
+in `final_commit/` ran on `71ba1bce7`; the final commit after it changes
+documentation only.
 `final_commit/` holds the checks on the final commit (`pytest.txt`,
 `pre_commit.txt`, `added_comments.txt`, `docstrings.txt`) and, in `server/`, a
 served comparison made on `be6104b18`, the commit before the final one, whose
@@ -25,7 +27,9 @@ code differs only in the Hub ids `checkpoints.py` recognizes: boxes only,
 with masks, and with meshes, 211 bodies each, all within 0.0015 mm in 3D
 keypoints, 0.0034 mm in camera translation and 0.0007 px of this run's
 responses, vertices within one float16 step. `server_hub_id/` is the same
-comparison for the final commit's code, served by Hub id from an empty cache.
+comparison for the final commit's code, served by Hub id from an empty cache;
+`server_hub_id/pinned_revision/` is the documented command with `--revision`
+pinned (one request) and `Omni.generate` with the same revision.
 
 `performance/same_session/` is a second performance pair, made by an
 independent reviewer on code equal to the measured commit's: the reference

@@ -1,0 +1,12 @@
+W1202 02:16:31.077000 560276 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 02:16:31.078000 560276 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 02:16:31.079000 560276 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loading pt checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading pt checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.33s/it]
+Loading pt checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.33s/it]
+
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:02<00:00,  2.51s/it]Processed prompts: 100%|██████████| 1/1 [00:02<00:00,  2.51s/it]
+{'bodies': 211, 'keypoints_3d_max_abs_diff_m': 7.596508789092793e-07}

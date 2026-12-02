@@ -12,15 +12,15 @@ index 996e0a37e..60861ee74 100644
  | `OvisImagePipeline` | Ovis-Image | `OvisAI/Ovis-Image` | ✅︎ | ✅︎ | | ✅︎ | — |
  | `LongcatImagePipeline` | LongCat-Image | `meituan-longcat/LongCat-Image` | ✅︎ | ✅︎ | ✅︎ | ✅︎ | — |
 diff --git a/docs/serving/video_bodies_api.md b/docs/serving/video_bodies_api.md
-index 38dd31078..39269094c 100644
+index 38dd31078..f20f225fe 100644
 --- a/docs/serving/video_bodies_api.md
 +++ b/docs/serving/video_bodies_api.md
-@@ -24,20 +24,20 @@ Supported models: [SAM 3D Body](../models/supported_models.md)
+@@ -24,20 +24,23 @@ Supported models: [SAM 3D Body](../models/supported_models.md)
  ## Quick Start
  
  ```bash
 -vllm serve facebook/sam-3d-body-dinov3 --omni --port 8092
-+vllm serve jetjodh/sam-3d-body-dinov3 --omni --port 8092
++vllm serve jetjodh/sam-3d-body-dinov3 --revision 1f026b2cc9076fd460243dae553cff9b0dcd199d --omni --port 8092
  ```
  
 -`facebook/sam-3d-body-dinov3` is gated: accept its terms on the model page and
@@ -35,10 +35,13 @@ index 38dd31078..39269094c 100644
 -files are recognized as SAM 3D Body checkpoints; other Hub ids, the copy's
 -included, are not.
 +`jetjodh/sam-3d-body-dinov3` is an ungated copy of the official
-+`facebook/sam-3d-body-dinov3`: its `model.ckpt`, `model_config.yaml`,
++`facebook/sam-3d-body-dinov3`, published by an unaffiliated account: at
++revision `1f026b2c` its `model.ckpt`, `model_config.yaml`,
 +`assets/mhr_model.pt` and `LICENSE` have the same sizes and git blob ids as
 +those of the official repository at revision `11aaa346`, and it downloads
-+without an access token. The files remain under the SAM License (see
++without an access token. Keep `--revision` pinned to that revision: the server
++loads the repository's rig with `torch.jit.load`, and later revisions of the
++copy have not been checked. The files remain under the SAM License (see
 +[Licenses](#licenses)). The official repository is gated: to use it instead,
 +accept its terms on the model page, export `HF_TOKEN` and serve
 +`facebook/sam-3d-body-dinov3`; that id was not exercised for lack of an access
@@ -48,7 +51,7 @@ index 38dd31078..39269094c 100644
  
  The checkpoint's body rig, `assets/mhr_model.pt`, is a TorchScript archive
  that the server loads with `torch.jit.load`. Serve checkpoints only from
-@@ -181,7 +181,7 @@ height ratio first.
+@@ -181,7 +184,7 @@ height ratio first.
  ```json
  {
    "created": 1796155377,
@@ -57,7 +60,7 @@ index 38dd31078..39269094c 100644
    "width": 480,
    "height": 832,
    "num_frames": 124,
-@@ -295,7 +295,7 @@ upload, decoding and JSON:
+@@ -295,7 +298,7 @@ upload, decoding and JSON:
  | ------- | ------ | -------- | ---- |
  | Boxes only | 211 | 1.6 MB | 1.9 s |
  | Boxes and masks | 211 | 1.6 MB | 1.9 to 2.0 s |
@@ -66,7 +69,7 @@ index 38dd31078..39269094c 100644
  | One still image, two people | 2 | 17 kB | 0.12 s |
  
  Times are medians of five requests. They differed by a few hundredths of a
-@@ -304,7 +304,7 @@ meshes took 3.0 s.
+@@ -304,7 +307,7 @@ meshes took 3.0 s.
  
  - **Batching.** Person crops are batched across frames and people, 64 per
    forward: about 7 ms per body in full batches. A forward of a single crop
@@ -75,7 +78,7 @@ index 38dd31078..39269094c 100644
  - **One request at a time.** The model handles requests one after another;
    a request that arrives while another is running waits for it. Of two
    requests of 1.9 to 2.0 s sent together, one finished after about 2 s and
-@@ -362,7 +362,7 @@ meshes took 3.0 s.
+@@ -362,7 +365,7 @@ meshes took 3.0 s.
  
  | Component | License |
  | --------- | ------- |
@@ -84,17 +87,17 @@ index 38dd31078..39269094c 100644
  | Network code derived from [facebookresearch/sam-3d-body](https://github.com/facebookresearch/sam-3d-body) (`vllm_omni/diffusion/models/sam3d_body/sam_licensed/`: decoder, heads, prompt and camera encoders, pose conversions, crop preprocessing, keypoint names) | SAM License; a copy is in that directory |
  | DINOv3 backbone architecture | Hugging Face Transformers' implementation, Apache-2.0 |
  | MHR body rig: the `assets/mhr_model.pt` file in the checkpoint repository | Apache-2.0 (byte-identical to `assets/mhr_model.pt` in the `assets.zip` of [MHR](https://github.com/facebookresearch/MHR) release v1.2.2) |
-@@ -430,7 +430,7 @@ is `None` when the video is given as frames.
+@@ -430,7 +433,7 @@ is `None` when the video is given as frames.
  from vllm_omni import Omni
  from vllm_omni.inputs.data import OmniDiffusionSamplingParams
  
 -omni = Omni(model="facebook/sam-3d-body-dinov3")
-+omni = Omni(model="jetjodh/sam-3d-body-dinov3")
++omni = Omni(model="jetjodh/sam-3d-body-dinov3", revision="1f026b2cc9076fd460243dae553cff9b0dcd199d")
  frames = [{"frame_index": 0, "instances": [{"id": 1, "box": [185, 371, 289, 647]}]}]
  output = omni.generate(
      {"prompt": "", "multi_modal_data": {"video": "walk.mp4"}},
 diff --git a/recipes/facebook/SAM-3D-Body-B300.md b/recipes/facebook/SAM-3D-Body-B300.md
-index 47074b8df..62a3d4383 100644
+index 47074b8df..efd93d604 100644
 --- a/recipes/facebook/SAM-3D-Body-B300.md
 +++ b/recipes/facebook/SAM-3D-Body-B300.md
 @@ -26,7 +26,7 @@ positions and poses of the actors, frame by frame.
@@ -106,12 +109,12 @@ index 47074b8df..62a3d4383 100644
  | Licenses | Checkpoints and the network code derived from the reference implementation: SAM License (not open source: a non-transferable grant, redistribution only under the same agreement with a copy of it, trade-control and use restrictions, an indemnity and termination terms). DINOv3 architecture code from Transformers and the MHR rig asset: Apache-2.0. See the [API page](../../docs/serving/video_bodies_api.md#licenses) |
  | Not covered | The hand decoder (the reference's full body + hands inference), the ViT-H checkpoint `facebook/sam-3d-body-vith`, the reference's detector, segmentor and field-of-view estimator, keypoint prompts, face expression, rendering |
  
-@@ -54,19 +54,18 @@ positions and poses of the actors, frame by frame.
+@@ -54,19 +54,20 @@ positions and poses of the actors, frame by frame.
  ## Command
  
  ```bash
 -vllm serve facebook/sam-3d-body-dinov3 --omni --port 8092
-+vllm serve jetjodh/sam-3d-body-dinov3 --omni --port 8092
++vllm serve jetjodh/sam-3d-body-dinov3 --revision 1f026b2cc9076fd460243dae553cff9b0dcd199d --omni --port 8092
  ```
  
 -`facebook/sam-3d-body-dinov3` is gated: accept its terms on Hugging Face and
@@ -125,7 +128,9 @@ index 47074b8df..62a3d4383 100644
 -Other Hub ids, the copy's included, are not recognized as SAM 3D Body
 -checkpoints.
 +`jetjodh/sam-3d-body-dinov3` (revision `1f026b2c`) is an ungated copy of
-+`facebook/sam-3d-body-dinov3`: its `model.ckpt`, `model_config.yaml`,
++`facebook/sam-3d-body-dinov3` by an unaffiliated account; keep `--revision`
++pinned, because the server loads its rig with `torch.jit.load` and later
++revisions have not been checked. At that revision its `model.ckpt`, `model_config.yaml`,
 +`assets/mhr_model.pt` and `LICENSE` have the same sizes and git blob ids as
 +the official files at revision `11aaa346`, and the server downloads it
 +without an access token. The recipe was qualified with this repository, from
@@ -136,7 +141,7 @@ index 47074b8df..62a3d4383 100644
  
  The backbone runs in BF16, as the checkpoint stores it and as the reference
  runs it; the decoder, the heads and the body rig run in FP32. `--dtype float32`
-@@ -110,7 +109,7 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -110,7 +111,7 @@ and masks, the tracker's `frames` passed on unchanged.
    | ------- | ------ | ---- |
    | Boxes only | 211 | 1.9 s |
    | Boxes and masks | 211 | 1.9 to 2.0 s |
@@ -145,7 +150,7 @@ index 47074b8df..62a3d4383 100644
    | One still image, two people | 2 | 0.12 s |
  
  - Startup and first request: the server warms the network up with batches of
-@@ -120,7 +119,7 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -120,7 +121,7 @@ and masks, the tracker's `frames` passed on unchanged.
    a batch size not seen before is slower the first time. `--enforce-eager`
    skips the warm-up.
  - Batching: person crops of all frames and people are batched, 64 per forward.
@@ -154,7 +159,7 @@ index 47074b8df..62a3d4383 100644
    for 32, 445 ms for 64 (7 ms per body) and 840 ms for 128 (6.6 ms per body).
    Requests are handled one after another.
  - Against the reference implementation (same GPU, same 211 crops with masks,
-@@ -128,13 +127,15 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -128,13 +129,15 @@ and masks, the tracker's `frames` passed on unchanged.
  
    | | Batching | Network per body | End to end per body | Peak allocated |
    | --- | --- | --- | --- | --- |
@@ -175,7 +180,7 @@ index 47074b8df..62a3d4383 100644
  - Memory usage: 2.5 GiB of weights and rig. A 64-crop forward peaks at 6.0 GiB
    allocated (9.5 GiB for 128); the server process held 10 GiB of GPU memory
    after startup and after the requests above.
-@@ -142,8 +143,8 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -142,8 +145,8 @@ and masks, the tracker's `frames` passed on unchanged.
    boxes, masks and intrinsics, over all 211 bodies, the server's responses
    are within 0.02 mm in 3D keypoints and in camera translation and within
    0.01 px in 2D keypoints with boxes only, and within 0.05 mm and 0.02 px
@@ -186,12 +191,12 @@ index 47074b8df..62a3d4383 100644
  - Batch invariance: a crop reconstructed alone and inside a batch of 8, 64 or
    128 crops differs by less than 0.01 mm in 3D keypoints. With masks, 64-crop
    batches differ from single crops by 0.02 mm (8 and 128 by less than
-@@ -179,7 +180,7 @@ and masks, the tracker's `frames` passed on unchanged.
+@@ -179,7 +182,7 @@ and masks, the tracker's `frames` passed on unchanged.
  | [Video Bodies API](../../docs/serving/video_bodies_api.md) | Supported: boxes, masks, intrinsics and meshes, for a video or a still image |
  | Offline `Omni.generate` | Supported: the video as a file path, a `[T, H, W, 3]` uint8 array or a list of frames ([API page](../../docs/serving/video_bodies_api.md#offline-inference)) |
  | Batching | Within a request, 64 person crops per forward; requests are not batched together |
 -| Checkpoint source | A local directory with `model.ckpt`, `model_config.yaml` and `assets/mhr_model.pt`: served. The Hub id `facebook/sam-3d-body-dinov3`: implemented, not exercised (gated, no access token); no other Hub id is recognized |
-+| Checkpoint source | The Hub id `jetjodh/sam-3d-body-dinov3`: served, downloaded by the server without a token. A local directory with `model.ckpt`, `model_config.yaml` and `assets/mhr_model.pt`: served. The Hub id `facebook/sam-3d-body-dinov3`: implemented, not exercised (gated, no access token). No other Hub id is recognized |
++| Checkpoint source | The Hub id `jetjodh/sam-3d-body-dinov3` at revision `1f026b2c`: served, downloaded by the server without a token, also with `--revision` pinned. A local directory with `model.ckpt`, `model_config.yaml` and `assets/mhr_model.pt`: served. The Hub id `facebook/sam-3d-body-dinov3`: implemented, not exercised (gated, no access token). No other Hub id is recognized |
  | Precision | `--dtype bfloat16` (default): served and measured. `--dtype float32`: served with the boxes-only and the boxes-and-masks request, and measured in-process |
  | `torch.compile` | Not used; `--enforce-eager` only skips the startup warm-up |
  | [Cache-DiT](../../docs/design/feature/cache_dit.md), [TeaCache](../../docs/design/feature/teacache.md), step execution | Not applicable (single forward, no denoising loop) |

@@ -1,0 +1,2 @@
+vllm serve jetjodh/sam-3d-body-dinov3 --revision 1f026b2cc9076fd460243dae553cff9b0dcd199d --omni --host 127.0.0.1 --port 8437   (CUDA_VISIBLE_DEVICES=1; the Hub cache of the unpinned run in ../; HF_HUB_OFFLINE and HF_TOKEN unset). Code equal to 03b7c5386fc1548439fb2e69ec3abc54414569bb.
+offline: env HF_HUB_OFFLINE=1 HF_HUB_CACHE=<the same cache> python offline_pinned.py <evidence> offline_pinned.json   (code equal to 03b7c5386fc1548439fb2e69ec3abc54414569bb)

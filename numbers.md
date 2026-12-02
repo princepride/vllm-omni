@@ -307,6 +307,8 @@ Its responses against this run's responses (from the local snapshot of the same 
 
 The vertices differ by at most one float16 step (0.98 mm at that magnitude); the other fields are equal.
 
+With the revision pinned as documented (`server_hub_id/pinned_revision/`: `--revision 1f026b2cc9076fd460243dae553cff9b0dcd199d`), the boxes-and-masks request is within 0.0008 mm in 3D keypoints, 0.004 mm in translation and 0.0008 px of this run, and `Omni(model="jetjodh/sam-3d-body-dinov3", revision=...)` returns the same 211 bodies within 0.0008 mm.
+
 On the measured commit that id was not recognized, and the server exited with "did not resolve to a registered Omni pipeline". Before the final commit, the three Hub calls behind a repository id were run against the same repository outside the server with an empty cache:
 
 | Call | Seconds | Bytes | SHA-256 |
