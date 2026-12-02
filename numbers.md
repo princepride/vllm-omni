@@ -389,16 +389,27 @@ Latency over loopback HTTP, warm, median (min to max) of 5, and memory (`final_c
 | DA3-GIANT (1.0) | first request after startup | 13.2 s |
 | DA3-GIANT (1.0) | peak `nvidia-smi` memory.used | 26.9 GiB |
 
-Where the time of a request goes (`final_commit/perf/stage_split_large11.json` and `stage_split_large11_first_attempt.json`, two runs of 5 repetitions, one process, Large-1.1, HTTP transfer not included). Median seconds over the 10 repetitions. Decoding and preprocessing run on the CPU and varied most with the other jobs' load (load average 6 to 30 on 24 cores), so their range is given instead:
+Where the time of a request goes (`scripts/stage_split.py`, Large-1.1, one process, HTTP transfer not included, median of 5). The script runs in a plain process; the server runs the stage inside the API server, whose PyTorch thread pool `vllm_omni/entrypoints/openai/api_server.py` caps at 4 threads. Decoding and preprocessing are CPU-bound, so the thread count matters while other jobs load the node:
 
-| Clip | Raw depth | Views | Forward | Upsampling | H.264 depth video | NPZ | Base64 and JSON | Decoding and preprocessing (range) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| robot | no | 87 | 0.58 | 0.28 | 0.55 | — | 0.27 | 3.06 to 5.57 |
-| robot | yes | 87 | 0.58 | 0.54 | 0.55 | 2.31 | 0.62 | 3.09 to 6.63 |
-| park | no | 124 | 1.11 | 0.17 | 0.59 | — | 0.23 | 0.80 to 8.19 |
-| park | yes | 124 | 1.11 | 0.32 | 0.50 | 2.04 | 0.60 | 0.52 to 6.34 |
+With `OMP_NUM_THREADS=8` (`final_commit/perf/stage_split_large11_omp8.json`):
 
-In the measured run above, on a quieter node, the whole default request of Large-1.1 took 2.18 s (robot) and 2.31 s (park) over HTTP, of which the forward is 0.56 s and 1.08 s.
+| Clip | Raw depth | Views | Forward | Upsampling | Decoding and preprocessing (range) | H.264 depth video | NPZ | Base64 and JSON | Sum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| robot | no | 87 | 0.58 | 0.28 | 0.64 (0.60 to 0.65) | 0.46 | — | 0.21 | 2.17 |
+| robot | yes | 87 | 0.58 | 0.52 | 0.61 (0.59 to 0.63) | 0.47 | 2.29 | 0.59 | 5.08 |
+| park | no | 124 | 1.11 | 0.16 | 0.35 (0.31 to 0.36) | 0.50 | — | 0.21 | 2.35 |
+| park | yes | 124 | 1.11 | 0.87 | 0.40 (0.32 to 0.44) | 0.55 | 2.04 | 0.58 | 5.56 |
+
+With `OMP_NUM_THREADS=1` (`final_commit/perf/stage_split_large11_omp1.json`):
+
+| Clip | Raw depth | Views | Forward | Upsampling | Decoding and preprocessing (range) | H.264 depth video | NPZ | Base64 and JSON | Sum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| robot | no | 87 | 0.58 | 0.28 | 0.72 (0.71 to 0.75) | 0.52 | — | 0.20 | 2.29 |
+| robot | yes | 87 | 0.58 | 0.55 | 0.71 (0.70 to 0.86) | 0.53 | 2.28 | 0.60 | 5.25 |
+| park | no | 124 | 1.11 | 0.18 | 0.51 (0.48 to 0.59) | 0.50 | — | 0.20 | 2.52 |
+| park | yes | 124 | 1.11 | 0.32 | 0.49 (0.48 to 0.79) | 0.47 | 2.04 | 0.53 | 4.98 |
+
+Without a thread limit, one thread per core (`final_commit/perf/stage_split_large11.json`, `stage_split_large11_first_attempt.json`), decoding and preprocessing took 0.5 to 8.2 s per call while the load average was 6 to 30 on 24 cores, and the other stages were as above. The default request of the measured run took 2.18 s (robot) and 2.31 s (park) over HTTP, which matches the sums with a thread limit.
 
 Depth head above 504 (`final_commit/capacity/head_chunk_memory_large11.json`), synthetic inputs at the view cap, FP16 autocast:
 

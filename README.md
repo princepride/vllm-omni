@@ -22,7 +22,7 @@ which shows the responses are byte-identical to the measured run's), and
 measurements that exist only there: a server started with `--dtype float32`
 (`server/small_fp32/`, compared with the reference in FP32), the 1.0
 repositories `DA3-LARGE` and `DA3-GIANT` over HTTP (`server/large/`,
-`server/giant/`), the stage split of a request (`perf/stage_split_*.json`)
+`server/giant/`), the stage split of a request (`perf/stage_split_*.json`; the `_omp1` and `_omp8` files ran with `OMP_NUM_THREADS` set to 1 and 8, the others without a limit)
 and the depth head's memory with and without the port's chunking
 (`capacity/head_chunk_memory_large11.json`), plus the tests and the
 documentation build on that commit (`checks/`). Other jobs used the node's

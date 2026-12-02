@@ -1,0 +1,300 @@
+{
+ "repo": "depth-anything/DA3-LARGE-1.1",
+ "precision": "FP16 autocast",
+ "environment": {
+  "gpu": "NVIDIA B300 SXM6 AC, 275040 MiB, 595.112.07",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "vllm": "0.34.0",
+  "av": "19.0.2",
+  "opencv": "5.1.0.95",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "cudnn_sdp_enabled": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false
+ },
+ "records": [
+  {
+   "clip": "robot",
+   "return_depth": false,
+   "repetitions": 5,
+   "median_seconds": {
+    "forward": 0.5778065333142877,
+    "upsample": 0.27633896423503757,
+    "decode_and_preprocess": 0.6437870184890926,
+    "encode_depth_video": 0.45960046676918864,
+    "base64_and_json": 0.21255217399448156,
+    "sum": 2.172732510138303
+   },
+   "views": 87,
+   "response_bytes": 505260,
+   "runs": [
+    {
+     "forward": 0.5781201566569507,
+     "upsample": 0.27633896423503757,
+     "decode_and_preprocess": 0.6444789632223547,
+     "encode_depth_video": 0.4535750560462475,
+     "base64_and_json": 0.2644036798737943,
+     "sum": 2.2169168200343847,
+     "views": 87,
+     "response_bytes": 505260
+    },
+    {
+     "forward": 0.5781626412644982,
+     "upsample": 0.28264143504202366,
+     "decode_and_preprocess": 0.6437870184890926,
+     "encode_depth_video": 0.46445268020033836,
+     "base64_and_json": 0.21255217399448156,
+     "sum": 2.1815959489904344,
+     "views": 87,
+     "response_bytes": 505260
+    },
+    {
+     "forward": 0.5773006598465145,
+     "upsample": 0.27109135314822197,
+     "decode_and_preprocess": 0.598561295773834,
+     "encode_depth_video": 0.46424004109576344,
+     "base64_and_json": 0.25430339062586427,
+     "sum": 2.165496740490198,
+     "views": 87,
+     "response_bytes": 505260
+    },
+    {
+     "forward": 0.5773194967769086,
+     "upsample": 0.2761823018081486,
+     "decode_and_preprocess": 0.6012989864684641,
+     "encode_depth_video": 0.45960046676918864,
+     "base64_and_json": 0.1924850675277412,
+     "sum": 2.1068863193504512,
+     "views": 87,
+     "response_bytes": 505260
+    },
+    {
+     "forward": 0.5778065333142877,
+     "upsample": 0.28225276013836265,
+     "decode_and_preprocess": 0.6475305096246302,
+     "encode_depth_video": 0.4581719213165343,
+     "base64_and_json": 0.20697078574448824,
+     "sum": 2.172732510138303,
+     "views": 87,
+     "response_bytes": 505260
+    }
+   ]
+  },
+  {
+   "clip": "robot",
+   "return_depth": true,
+   "repetitions": 5,
+   "median_seconds": {
+    "forward": 0.5773319508880377,
+    "upsample": 0.5162422987632453,
+    "decode_and_preprocess": 0.6134346495382488,
+    "encode_depth_video": 0.4701204909943044,
+    "encode_npz": 2.292351139243692,
+    "base64_and_json": 0.589154314249754,
+    "sum": 5.082191055174917
+   },
+   "views": 87,
+   "response_bytes": 112712782,
+   "runs": [
+    {
+     "forward": 0.5786680523306131,
+     "upsample": 0.5510832867585123,
+     "decode_and_preprocess": 0.6319655831903219,
+     "encode_depth_video": 0.4701204909943044,
+     "encode_npz": 2.3326256810687482,
+     "base64_and_json": 0.5462857787497342,
+     "sum": 5.110748873092234,
+     "views": 87,
+     "response_bytes": 112712782
+    },
+    {
+     "forward": 0.5776071329601109,
+     "upsample": 0.5278418245725334,
+     "decode_and_preprocess": 0.5988127375021577,
+     "encode_depth_video": 0.457133152987808,
+     "encode_npz": 2.275685745757073,
+     "base64_and_json": 0.6451104613952339,
+     "sum": 5.082191055174917,
+     "views": 87,
+     "response_bytes": 112712782
+    },
+    {
+     "forward": 0.5770422266796231,
+     "upsample": 0.5119956694543362,
+     "decode_and_preprocess": 0.5906369765289128,
+     "encode_depth_video": 0.4468704001046717,
+     "encode_npz": 2.3061098610050976,
+     "base64_and_json": 0.6699517099186778,
+     "sum": 5.102606843691319,
+     "views": 87,
+     "response_bytes": 112712782
+    },
+    {
+     "forward": 0.5773319508880377,
+     "upsample": 0.3122085207141936,
+     "decode_and_preprocess": 0.6189430700615048,
+     "encode_depth_video": 0.5149748995900154,
+     "encode_npz": 2.292351139243692,
+     "base64_and_json": 0.589154314249754,
+     "sum": 4.904963894747198,
+     "views": 87,
+     "response_bytes": 112712782
+    },
+    {
+     "forward": 0.5770982205867767,
+     "upsample": 0.5162422987632453,
+     "decode_and_preprocess": 0.6134346495382488,
+     "encode_depth_video": 0.5131263639777899,
+     "encode_npz": 2.27312173275277,
+     "base64_and_json": 0.5008111363276839,
+     "sum": 4.993834401946515,
+     "views": 87,
+     "response_bytes": 112712782
+    }
+   ]
+  },
+  {
+   "clip": "park",
+   "return_depth": false,
+   "repetitions": 5,
+   "median_seconds": {
+    "forward": 1.1061545298434794,
+    "upsample": 0.1642237207852304,
+    "decode_and_preprocess": 0.34653425589203835,
+    "encode_depth_video": 0.49955000821501017,
+    "base64_and_json": 0.2069172323681414,
+    "sum": 2.3457528250291944
+   },
+   "views": 124,
+   "response_bytes": 367437,
+   "runs": [
+    {
+     "forward": 1.1061271051876247,
+     "upsample": 0.16973484214395285,
+     "decode_and_preprocess": 0.34311950486153364,
+     "encode_depth_video": 0.4528253902681172,
+     "base64_and_json": 0.2069172323681414,
+     "sum": 2.27872407482937,
+     "views": 124,
+     "response_bytes": 367437
+    },
+    {
+     "forward": 1.1061545298434794,
+     "upsample": 0.1642237207852304,
+     "decode_and_preprocess": 0.3133575702086091,
+     "encode_depth_video": 0.4544832715764642,
+     "base64_and_json": 0.2916828584857285,
+     "sum": 2.3299019508995116,
+     "views": 124,
+     "response_bytes": 367437
+    },
+    {
+     "forward": 1.1061208341270685,
+     "upsample": 0.15419556898996234,
+     "decode_and_preprocess": 0.34653425589203835,
+     "encode_depth_video": 0.49955000821501017,
+     "base64_and_json": 0.26643713703379035,
+     "sum": 2.3728378042578697,
+     "views": 124,
+     "response_bytes": 367437
+    },
+    {
+     "forward": 1.106240759138018,
+     "upsample": 0.1533082900568843,
+     "decode_and_preprocess": 0.35189450392499566,
+     "encode_depth_video": 0.5997663699090481,
+     "base64_and_json": 0.13454290200024843,
+     "sum": 2.3457528250291944,
+     "views": 124,
+     "response_bytes": 367437
+    },
+    {
+     "forward": 1.1112130777910352,
+     "upsample": 0.5615630163811147,
+     "decode_and_preprocess": 0.35641468968242407,
+     "encode_depth_video": 0.5799406967125833,
+     "base64_and_json": 0.1543033942580223,
+     "sum": 2.7634348748251796,
+     "views": 124,
+     "response_bytes": 367437
+    }
+   ]
+  },
+  {
+   "clip": "park",
+   "return_depth": true,
+   "repetitions": 5,
+   "median_seconds": {
+    "forward": 1.1072322619147599,
+    "upsample": 0.8670363002456725,
+    "decode_and_preprocess": 0.39561384823173285,
+    "encode_depth_video": 0.5457671992480755,
+    "encode_npz": 2.040153294801712,
+    "base64_and_json": 0.5796554959379137,
+    "sum": 5.563459415920079
+   },
+   "views": 124,
+   "response_bytes": 100361487,
+   "runs": [
+    {
+     "forward": 1.1074186558835208,
+     "upsample": 0.8984823408536613,
+     "decode_and_preprocess": 0.39561384823173285,
+     "encode_depth_video": 0.5670787701383233,
+     "encode_npz": 2.040153294801712,
+     "base64_and_json": 0.575105587951839,
+     "sum": 5.583852497860789,
+     "views": 124,
+     "response_bytes": 100361487
+    },
+    {
+     "forward": 1.1074559050612152,
+     "upsample": 1.2147923838347197,
+     "decode_and_preprocess": 0.4429614101536572,
+     "encode_depth_video": 0.6799838291481137,
+     "encode_npz": 2.144009371753782,
+     "base64_and_json": 0.4216736280359328,
+     "sum": 6.010876527987421,
+     "views": 124,
+     "response_bytes": 100361487
+    },
+    {
+     "forward": 1.1069437703117728,
+     "upsample": 0.8670363002456725,
+     "decode_and_preprocess": 0.36364435823634267,
+     "encode_depth_video": 0.5396010694094002,
+     "encode_npz": 2.018368875142187,
+     "base64_and_json": 0.5832989257760346,
+     "sum": 5.47889329912141,
+     "views": 124,
+     "response_bytes": 100361487
+    },
+    {
+     "forward": 1.1072322619147599,
+     "upsample": 0.854143911972642,
+     "decode_and_preprocess": 0.41024615382775664,
+     "encode_depth_video": 0.5457671992480755,
+     "encode_npz": 2.042830305173993,
+     "base64_and_json": 0.6032395837828517,
+     "sum": 5.563459415920079,
+     "views": 124,
+     "response_bytes": 100361487
+    },
+    {
+     "forward": 1.1062233461998403,
+     "upsample": 0.8442858872003853,
+     "decode_and_preprocess": 0.3245715284720063,
+     "encode_depth_video": 0.5193701069802046,
+     "encode_npz": 2.038526725023985,
+     "base64_and_json": 0.5796554959379137,
+     "sum": 5.412633089814335,
+     "views": 124,
+     "response_bytes": 100361487
+    }
+   ]
+  }
+ ]
+}
