@@ -1,0 +1,1 @@
+vllm serve jetjodh/sam-3d-body-dinov3 --omni --host 127.0.0.1 --port 8434 --served-model-name sam-3d-body-dinov3 

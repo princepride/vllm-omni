@@ -28,7 +28,7 @@ ref = load("performance/reference.json")
 meta = port["meta"]
 print("## Environment\n")
 table(["Item", "Value", "File"], [
-    ["vLLM-Omni commit measured", f"`{open('logs/measured_commit.txt').read().strip()}`", "`logs/measured_commit.txt`, `meta.commit` of every JSON"],
+    ["vLLM-Omni commit measured", f"`{open('logs/measured_commit.txt').read().strip()}`", "`logs/measured_commit.txt`, `meta.commit` of the JSON files that carry one"],
     ["Reference implementation", f"`{ref['meta']['implementation']}`, `inference_type=\"{ref['meta']['inference_type']}\"`", "`performance/reference.json`, `reference/reference_run_meta.json`"],
     ["Checkpoint", f"`jetjodh/sam-3d-body-dinov3` revision `{meta['checkpoint_snapshot'].rsplit('/', 1)[-1]}` (ungated copy of `facebook/sam-3d-body-dinov3`)", "`performance/port.json`"],
     ["GPU, driver, memory", meta["gpu"], "`performance/port.json`"],
@@ -170,7 +170,8 @@ table(["Step", "Instances or bodies", "JSON (MiB)", "Seconds", "Longest stall (s
 
 print("## Offline `Omni.generate`\n")
 off = load("server/offline_generate.json")
-print("Source: `server/offline_generate.json`, `logs/offline_generate.log`.\n")
+print("Source: `server/offline_generate.json`, `logs/offline_generate.log`; the returned payloads are `offline/video_as_file_path.npz` (with meshes), "
+      "`offline/video_as_array.npz` and `offline/video_as_list_of_frames.npz`.\n")
 rows = [["file path (masks, meshes)", f"{off['seconds_first_call']:.2f}", f"{f(off['vs_reference_masks_default']['keypoints_3d']['max'])} mm vs the reference"]]
 rows += [[k, f"{v['seconds']:.2f}", f"{f(v['keypoints_3d_max_abs_mm_vs_file_path_call'])} mm vs the file-path call; fps {v['fps']}"] for k, v in off["other_video_inputs"].items()]
 table(["Video given as", "Seconds", "3D keypoints, largest difference"], rows)
@@ -189,3 +190,37 @@ for request, v in sb["requests"].items():
                  "{median_mm:.1f} / {p95_mm:.1f} / {max_mm:.1f}".format(**dev["given_boxes"]), "{median_mm:.1f} / {p95_mm:.1f} / {max_mm:.1f}".format(**dev["main_component_boxes"])])
 table(["Request", "Hip midpoint moved on the 39 stretched instances (mm): median / p95 / max", "Largest move on the other 172 (mm)",
        "Deviation from neighbouring frames, given boxes (mm): median / p95 / max", "The same with main-component boxes"], rows)
+
+print("## Server with `--dtype float32`\n")
+print("Sources: `server_float32/` (command, log, responses, timings, memory), `parity/server_float32_vs_reference.json`. Reference: the BF16 reference outputs.\n")
+print("```\n" + open("server_float32/command.txt").read().strip() + "\n" + open("server_float32/startup.txt").read().strip() + "\n" + open("server_float32/gpu_memory.log").read().strip() + "\n```\n")
+f32 = load("parity/server_float32_vs_reference.json")
+times = {}
+for row in csv.DictReader(open("server_float32/timings.tsv"), delimiter="\t"):
+    times.setdefault(row["request"], []).append((float(row["seconds"]), row["http"]))
+table(["Request", "HTTP", "Seconds per repetition", "3D keypoints vs BF16 reference (mm), max / mean", "2D keypoints (px)", "Translation (mm)"],
+      [[name, ",".join(sorted({v[1] for v in values})), ", ".join(f"{v[0]:.2f}" for v in values)] +
+       [f"{f(f32[f'{name} vs reference'][k]['max'])} / {f(f32[f'{name} vs reference'][k]['mean'])}" for k in ("keypoints_3d", "keypoints_2d", "camera_translation")] for name, values in times.items()])
+
+print("## Hub id instead of a local directory\n")
+print("Sources: `server_hub_id/command.txt`, `server_hub_id/serve.log`, `server_hub_id/startup.txt`, `provenance/hub_download_helpers.json`.\n")
+errors = [line.strip() for line in open("server_hub_id/serve.log") if line.startswith(("ValueError", "RuntimeError", "OSError"))]
+print("```\n" + open("server_hub_id/command.txt").read().strip() + "\n" + open("server_hub_id/startup.txt").read().strip() + "\n" + (errors[-1] if errors else "") + "\n```\n")
+print("The three Hub calls behind a repository id, run against the same repository outside the server with an empty cache:\n")
+hub = load("provenance/hub_download_helpers.json")
+table(["Call", "Seconds", "Bytes", "SHA-256"], [[f"`{name}`", f"{v['seconds']:.1f}", v["bytes"] if not isinstance(v["bytes"], list) else v["bytes"][0],
+                                                 v["sha256"] if not isinstance(v["sha256"], list) else v["sha256"][0]] for name, v in hub["calls"].items()])
+
+print("## Provenance\n")
+print("Rig asset against the MHR release (`provenance/mhr_rig.txt`, from `scripts/provenance_mhr_rig.py`):\n")
+print("```\n" + "".join(open("provenance/mhr_rig.txt").readlines()[:8]).strip() + "\n```\n")
+tree = load("provenance/hub_tree_comparison.json")
+print(f"Official repository against the ungated copy (`provenance/hub_tree_comparison.json`, from `scripts/provenance_hub_listing.py`; listings fetched anonymously): "
+      f"`{tree['official repository']['id']}` at `{tree['official repository']['revision']}` (gated: {tree['official repository']['gated']}), "
+      f"`{tree['copy repository']['id']}` at `{tree['copy repository']['revision']}` (gated: {tree['copy repository']['gated']}).\n")
+table(["File", "Official: bytes, git blob", "Copy: bytes, git blob", "Identical"],
+      [[f"`{path}`"] + [("not listed" if v[side] is None else f"{v[side]['size']}, `{v[side]['git_blob']}`") for side in ("official", "copy")] + [v["identical"]] for path, v in tree["files"].items()])
+print("For the two LFS files the blob is the LFS pointer, which holds the SHA-256 and size of the file; the Hub masks the SHA-256 itself for the gated repository. "
+      "The pointer blob id recomputed from the copy's SHA-256 and size equals both listings (`pointer_blob_recomputed_from_the_copy_sha256_and_size`).\n")
+print("Wheel contents (`provenance/wheel_sam_licensed_files.txt`):\n")
+print("```\n" + open("provenance/wheel_sam_licensed_files.txt").read().strip() + "\n```\n")

@@ -1,0 +1,50 @@
+[
+ {
+  "type": "directory",
+  "oid": "5561d131ec795bfe0bf1276f50db9f7151c12142",
+  "size": 0,
+  "path": "assets"
+ },
+ {
+  "type": "file",
+  "oid": "e58d758cc3d92e6d1a57b52f7e4d203d02a67e98",
+  "size": 8204,
+  "path": "LICENSE"
+ },
+ {
+  "type": "file",
+  "oid": "87854edda30f437223c3103f1c0d33b78815acef",
+  "size": 5761,
+  "path": "README.md"
+ },
+ {
+  "type": "file",
+  "oid": "6e67294a1b91c304465a0e3392ea8ab9c4d81af9",
+  "size": 696110248,
+  "lfs": {
+   "oid": "****************************************************************",
+   "size": 696110248,
+   "pointerSize": 134
+  },
+  "xetHash": "****************************************************************",
+  "path": "assets/mhr_model.pt"
+ },
+ {
+  "type": "file",
+  "oid": "245c34983d39a78fa4c1b42d2f5f60cf918fb102",
+  "size": 2109129346,
+  "lfs": {
+   "oid": "****************************************************************",
+   "size": 2109129346,
+   "pointerSize": 135
+  },
+  "xetHash": "****************************************************************",
+  "path": "model.ckpt"
+ },
+ {
+  "type": "file",
+  "oid": "c43c46e52f41c76094a6fdfe12aee0348213a82b",
+  "size": 1488,
+  "path": "model_config.yaml"
+ }
+]

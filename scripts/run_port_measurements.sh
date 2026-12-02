@@ -2,7 +2,8 @@
 # Every measurement of the vLLM-Omni side, on the checked-out commit of WORKTREE. Run from the evidence directory:
 #   WORKTREE=<vllm-omni checkout> PY=<python of an environment with vLLM-Omni's dependencies> \
 #   REFERENCE_PY=<python of the reference environment, see scripts/reference_common.py> REFERENCE_DIR=<its directory> \
-#   SAM3D_BODY_SNAPSHOT=<local snapshot of the checkpoint> CUDA_VISIBLE_DEVICES=<gpu> scripts/run_port_measurements.sh [port]
+#   SAM3D_BODY_SNAPSHOT=<local snapshot of the checkpoint> HUB_SCRATCH_CACHE=<empty directory> CUDA_VISIBLE_DEVICES=<gpu> \
+#   scripts/run_port_measurements.sh [port]
 # The reference-side files (reference/*.npz, performance/reference.json) come from scripts/reference_run.py and
 # scripts/perf_reference.py, which do not depend on the vLLM-Omni commit.
 set -u
@@ -37,4 +38,19 @@ step stretched_boxes    "$PY" -I scripts/stretched_boxes.py "$PORT"
 step server_compare     "$PY" -I scripts/server_compare.py
 step server_stats       "$PY" -I scripts/server_stats.py
 step overlays           "$PY" -I scripts/overlays.py
-echo "measurements done; the server on port $PORT is still running"
+PID=$(ss -ltnp | grep "127.0.0.1:$PORT " | grep -o 'pid=[0-9]*' | cut -d= -f2)
+kill "$PID"
+while kill -0 "$PID" 2> /dev/null; do sleep 1; done
+echo "server on port $PORT stopped"
+
+# --dtype float32 through the server (port + 1).
+step server_float32          scripts/server_variant.sh float32 "$((PORT + 1))" "$SAM3D_BODY_SNAPSHOT" --dtype float32
+step server_float32_compare  "$PY" -I scripts/server_variant_compare.py float32
+# A Hub id instead of a directory, with an empty cache and the network allowed (port + 2): resolution and download.
+HUB_CACHE=${HUB_SCRATCH_CACHE:?an empty directory for the Hub download}
+step server_hub_id           env -u HF_HUB_OFFLINE HF_HUB_CACHE="$HUB_CACHE" scripts/server_variant.sh hub_id "$((PORT + 2))" jetjodh/sam-3d-body-dinov3
+[ -f server_hub_id/boxes_default.json ] && step server_hub_id_compare "$PY" -I scripts/server_variant_compare.py hub_id
+# The Hub calls behind a repository id, outside the server, with a second empty cache.
+mkdir -p "${HUB_CACHE}_helpers"
+step hub_download_helpers    env -u HF_HUB_OFFLINE HF_HUB_CACHE="${HUB_CACHE}_helpers" "$PY" scripts/hub_download_helpers.py
+echo "measurements done"

@@ -1,0 +1,113 @@
+{
+ "requests": {
+  "official tree": {
+   "url": "https://huggingface.co/api/models/facebook/sam-3d-body-dinov3/tree/main?recursive=1",
+   "http": 200
+  },
+  "official info": {
+   "url": "https://huggingface.co/api/models/facebook/sam-3d-body-dinov3",
+   "http": 200
+  },
+  "copy tree": {
+   "url": "https://huggingface.co/api/models/jetjodh/sam-3d-body-dinov3/tree/main?recursive=1",
+   "http": 200
+  },
+  "copy info": {
+   "url": "https://huggingface.co/api/models/jetjodh/sam-3d-body-dinov3",
+   "http": 200
+  }
+ },
+ "official repository": {
+  "id": "facebook/sam-3d-body-dinov3",
+  "revision": "11aaa346c7204874a1cbafe3d39a979080b2c55a",
+  "gated": "manual",
+  "private": false
+ },
+ "copy repository": {
+  "id": "jetjodh/sam-3d-body-dinov3",
+  "revision": "1f026b2cc9076fd460243dae553cff9b0dcd199d",
+  "gated": false,
+  "private": false
+ },
+ "files": {
+  ".gitattributes": {
+   "official": null,
+   "copy": {
+    "size": 1519,
+    "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+   },
+   "identical": false
+  },
+  "LICENSE": {
+   "official": {
+    "size": 8204,
+    "git_blob": "e58d758cc3d92e6d1a57b52f7e4d203d02a67e98"
+   },
+   "copy": {
+    "size": 8204,
+    "git_blob": "e58d758cc3d92e6d1a57b52f7e4d203d02a67e98"
+   },
+   "identical": true
+  },
+  "README.md": {
+   "official": {
+    "size": 5761,
+    "git_blob": "87854edda30f437223c3103f1c0d33b78815acef"
+   },
+   "copy": {
+    "size": 5737,
+    "git_blob": "2902b4785610a2e457aabe32f091457edd05934a"
+   },
+   "identical": false
+  },
+  "assets/mhr_model.pt": {
+   "official": {
+    "size": 696110248,
+    "git_blob": "6e67294a1b91c304465a0e3392ea8ab9c4d81af9",
+    "lfs_sha256": "****************************************************************"
+   },
+   "copy": {
+    "size": 696110248,
+    "git_blob": "6e67294a1b91c304465a0e3392ea8ab9c4d81af9",
+    "lfs_sha256": "352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc"
+   },
+   "identical": true,
+   "pointer_blob_recomputed_from_the_copy_sha256_and_size": "6e67294a1b91c304465a0e3392ea8ab9c4d81af9"
+  },
+  "model.ckpt": {
+   "official": {
+    "size": 2109129346,
+    "git_blob": "245c34983d39a78fa4c1b42d2f5f60cf918fb102",
+    "lfs_sha256": "****************************************************************"
+   },
+   "copy": {
+    "size": 2109129346,
+    "git_blob": "245c34983d39a78fa4c1b42d2f5f60cf918fb102",
+    "lfs_sha256": "b5a2f9d305dd02626b967aa2e86021fba07065df66ce7a7e00ffb9664f150abf"
+   },
+   "identical": true,
+   "pointer_blob_recomputed_from_the_copy_sha256_and_size": "245c34983d39a78fa4c1b42d2f5f60cf918fb102"
+  },
+  "model_config.yaml": {
+   "official": {
+    "size": 1488,
+    "git_blob": "c43c46e52f41c76094a6fdfe12aee0348213a82b"
+   },
+   "copy": {
+    "size": 1488,
+    "git_blob": "c43c46e52f41c76094a6fdfe12aee0348213a82b"
+   },
+   "identical": true
+  }
+ },
+ "identical files": [
+  "LICENSE",
+  "assets/mhr_model.pt",
+  "model.ckpt",
+  "model_config.yaml"
+ ],
+ "files that differ or exist on one side only": [
+  ".gitattributes",
+  "README.md"
+ ]
+}

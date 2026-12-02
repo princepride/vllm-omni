@@ -1,30 +1,30 @@
-# mkdocs build --strict in a clone of the branch at bcbfc9532ea9e0f68db0af4b9cd5cbf923cf43c4
+# mkdocs build --strict in a clone of the branch at d22f52051b80312e74becef3bead3cfbafebd620
 
- │  Material for MkDocs reaches end of life on May 5, 2027.
- │  Critical fixes and security updates continue until that date.
- │
- │  Zensical is its maintained successor, built by the same team.
- │  Try it alongside MkDocs with your existing mkdocs.yml:
- │  https://zensical.org/docs/compatibility/mkdocs/migration/
- │
- │  A third-party plugin may print a separate notice recommending
- │  ProperDocs. That notice is not from the Material for MkDocs
- │  team and does not represent a recommendation from us.
+[33m │  [1mMaterial for MkDocs reaches end of life on May 5, 2027.[0m
+[33m │[0m  Critical fixes and security updates continue until that date.
+[33m │[0m
+[33m │[0m  Zensical is its maintained successor, built by the same team.
+[33m │[0m  Try it alongside MkDocs with your existing mkdocs.yml:
+[33m │[0m  [36m[4mhttps://zensical.org/docs/compatibility/mkdocs/migration/[0m
+[33m │[0m
+[33m │[0m  A third-party plugin may print a separate notice recommending
+[33m │[0m  ProperDocs. That notice is not from the Material for MkDocs
+[33m │[0m  team and does not represent a recommendation from us.
 
-  To disable this warning, set NO_MKDOCS_2_WARNING=1.
+[90m  To disable this warning, set NO_MKDOCS_2_WARNING=1.[0m
 
 ----------------------------------------------------------------
 
-WARNING: MkDocs may break support for all existing plugins and themes soon!
+[31m[1mWARNING[0m: MkDocs may break support for all existing plugins and themes soon!
 
-The owner of MkDocs has completely abandoned maintenance of the project, and instead is planning to publish a "version 2" which will not support any existing themes, plugins or even your configuration files. This v2 may eventually replace what you download with `pip install mkdocs`, suddenly breaking the build of your existing site.
+The owner of MkDocs has completely abandoned maintenance of the project, and instead is planning to publish a "version 2" which will not support any existing themes, plugins or even your configuration files. This v2 may eventually replace what you download with [33m[1m`pip install mkdocs`[0m, suddenly breaking the build of your existing site.
 
-To avoid these risks, switch to ProperDocs, a continuation of MkDocs 1.x and a drop-in replacement that supports your current MkDocs setup.
-Simply install it with `pip install properdocs` and build your site with `properdocs build` instead of the MkDocs equivalents.
+To avoid these risks, switch to [1mProperDocs[0m, a continuation of MkDocs 1.x and a drop-in replacement that supports your current MkDocs setup.
+Simply install it with [33m[1m`pip install properdocs`[0m and build your site with [33m[1m`properdocs build`[0m instead of the MkDocs equivalents.
 
-Alternatively, to just skip this warning in the future, you can set the environment variable `DISABLE_MKDOCS_2_WARNING=true`.
+Alternatively, to just skip this warning in the future, you can set the environment variable [33m[1m`DISABLE_MKDOCS_2_WARNING=true`[0m.
 
-For more info visit https://github.com/ProperDocs/properdocs/discussions/33 and https://properdocs.org/
+For more info visit [1mhttps://github.com/ProperDocs/properdocs/discussions/33[0m and [1mhttps://properdocs.org/[0m
 
 (This warning was initiated by one of the plugins that you depend on.)
 
@@ -36,11 +36,11 @@ INFO    -  Updated navigation file: docs/.nav.yml
 INFO    -  Generating vllm-omni argparse documentation
 INFO    -  Argparse generated: docs/generated/argparse_omni/omni_serve.inc.md
 INFO    -  Cleaning site directory
-INFO    -  Building documentation to directory: /mnt/scratch/sam3d-body-docs-build-final2-site
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-docs-build-final2/vllm_omni/diffusion/attention/ops
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-docs-build-final2/vllm_omni/diffusion/interaction/modality_handlers
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-docs-build-final2/vllm_omni/diffusion/models/mammoth_moda2
-INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-docs-build-final2/vllm_omni/benchmarks
+INFO    -  Building documentation to directory: /mnt/scratch/sam3d-body-scratch/clone/site
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-scratch/clone/vllm_omni/diffusion/attention/ops
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-scratch/clone/vllm_omni/diffusion/interaction/modality_handlers
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-scratch/clone/vllm_omni/diffusion/models/mammoth_moda2
+INFO    -  api-autonav: Skipping implicit namespace package (without an __init__.py file) at /mnt/scratch/sam3d-body-scratch/clone/vllm_omni/benchmarks
 INFO    -  api-autonav: Documenting 'vllm_omni' in virtual file: api/vllm_omni/index.md
 INFO    -  api-autonav: Documenting 'vllm_omni.attention' in virtual file: api/vllm_omni/attention/index.md
 INFO    -  api-autonav: Documenting 'vllm_omni.attention.fish_kvcache_attn' in virtual file: api/vllm_omni/attention/fish_kvcache_attn.md
@@ -2536,5 +2536,5 @@ INFO    -  Doc file 'api/vllm_omni/model_executor/models/minicpmo_4_5/minicpmo_4
 INFO    -  Doc file 'design/feature/attention_backend_selection.md' contains a link '../../user_guide/examples/online_serving/text_to_speech.md#ascend-stage-1-graph-regions', but the doc 'user_guide/examples/online_serving/text_to_speech.md' does not contain an anchor '#ascend-stage-1-graph-regions'.
 INFO    -  Doc file 'design/feature/sequence_parallel.md' contains a link 'diffusion_continuous_batching.md#layout-abstraction', but the doc 'design/feature/diffusion_continuous_batching.md' does not contain an anchor '#layout-abstraction'.
 INFO    -  Doc file 'user_guide/examples/offline_inference/qwen3_omni.md' contains a link '../online_serving/qwen3_omni.md#experimental-dflash-thinker-decoding', but the doc 'user_guide/examples/online_serving/qwen3_omni.md' does not contain an anchor '#experimental-dflash-thinker-decoding'.
-INFO    -  Documentation built in 173.30 seconds
+INFO    -  Documentation built in 180.46 seconds
 exit 0

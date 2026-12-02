@@ -2,9 +2,9 @@
 This typically happens in development mode before building.
 Using fallback version 'dev'.
   from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
-W1201 21:56:24.182000 99621 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
-W1201 21:56:24.182000 99621 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
-W1201 21:56:24.184000 99621 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 00:03:11.949000 264221 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 00:03:11.950000 264221 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 00:03:11.953000 264221 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
 FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
 Quack FP8 unavailable, using FlashInfer: No module named 'cutlass'
 ~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
@@ -20,9 +20,9 @@ Ignored kwargs: {'drop_path': 0.1}
 ~/vllm-omni/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
   warnings.warn(
 {'pytorch_default_kernels': {'crops': 211, 'feature_values': 276561920, 'differing_values': 0, 'max_abs_difference': 0.0}, 'vllm_process_setting': {'crops': 211, 'feature_values': 276561920, 'differing_values': 0, 'max_abs_difference': 0.0}}
-boxes_default: production pipeline (BF16, default kernels) vs reference | kp3d mm max 0.0029 mean 0.0001 | cam_t mm max 0.0048 | kp2d px max 0.0020
-boxes_default: network under vLLM's attention setting (BF16) vs reference | kp3d mm max 11.1330 mean 0.2552 | cam_t mm max 16.8076 | kp2d px max 6.5281
-masks_default: production pipeline (BF16, default kernels) vs reference | kp3d mm max 0.0196 mean 0.0008 | cam_t mm max 0.0310 | kp2d px max 0.0134
-masks_default: network under vLLM's attention setting (BF16) vs reference | kp3d mm max 11.1804 mean 0.2378 | cam_t mm max 14.8182 | kp2d px max 5.7062
-boxes_default: pipeline with FP32 backbone vs BF16 reference | kp3d mm max 32.6608 mean 0.3800 | cam_t mm max 17.9238 | kp2d px max 12.4171
-masks_default: pipeline with FP32 backbone vs BF16 reference | kp3d mm max 12.0651 mean 0.3578 | cam_t mm max 22.2378 | kp2d px max 6.1462
+boxes_default: production pipeline (BF16, default kernels) vs reference | kp3d mm max 0.0024 mean 0.0001 | cam_t mm max 0.0067 | kp2d px max 0.0017
+boxes_default: network under vLLM's attention setting (BF16) vs reference | kp3d mm max 11.1332 mean 0.2552 | cam_t mm max 16.8080 | kp2d px max 6.5282
+masks_default: production pipeline (BF16, default kernels) vs reference | kp3d mm max 0.0196 mean 0.0008 | cam_t mm max 0.0312 | kp2d px max 0.0134
+masks_default: network under vLLM's attention setting (BF16) vs reference | kp3d mm max 11.1803 mean 0.2378 | cam_t mm max 14.8201 | kp2d px max 5.7059
+boxes_default: pipeline with FP32 backbone vs BF16 reference | kp3d mm max 32.6604 mean 0.3800 | cam_t mm max 17.9229 | kp2d px max 12.4167
+masks_default: pipeline with FP32 backbone vs BF16 reference | kp3d mm max 12.0652 mean 0.3578 | cam_t mm max 22.2373 | kp2d px max 6.1465

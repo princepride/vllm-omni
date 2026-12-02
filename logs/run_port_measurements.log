@@ -6,10 +6,15 @@ mask_residual rc=0
 attribution rc=0
 event_loop_stall rc=0
 offline_generate rc=0
-server ready after 139 s
+server ready after 153 s
 server_requests rc=0
 stretched_boxes rc=0
 server_compare rc=0
 server_stats rc=0
 overlays rc=0
-measurements done; the server on port 8432 is still running
+server on port 8432 stopped
+server_float32 rc=0
+server_float32_compare rc=0
+server_hub_id rc=1
+hub_download_helpers rc=0
+measurements done

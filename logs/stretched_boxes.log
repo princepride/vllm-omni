@@ -53,84 +53,84 @@
   "masks_intrinsics": {
    "hip_midpoint_moved_by_the_remedy_on_stretched_instances": {
     "count": 39,
-    "median_mm": 12.582531897306966,
-    "p95_mm": 49.942330536564604,
-    "max_mm": 60.22233160504587
+    "median_mm": 12.58252582521061,
+    "p95_mm": 49.94258639259301,
+    "max_mm": 60.22196393820537
    },
    "hip_midpoint_moved_on_all_other_instances": {
     "count": 172,
-    "median_mm": 0.00035811551460019383,
-    "p95_mm": 0.0014119031888962955,
-    "max_mm": 0.0024921088463864577
+    "median_mm": 0.000332899607605271,
+    "p95_mm": 0.001308428107841105,
+    "max_mm": 0.0019239298973958102
    },
    "deviation_from_neighbouring_frames_on_stretched_instances": {
     "given_boxes": {
      "count": 39,
-     "median_mm": 9.680129028654301,
-     "p95_mm": 39.628972987980504,
-     "max_mm": 84.23188962945731
+     "median_mm": 9.680084594936398,
+     "p95_mm": 39.62868793120055,
+     "max_mm": 84.23189957722
     },
     "main_component_boxes": {
      "count": 39,
-     "median_mm": 11.539575319815917,
-     "p95_mm": 36.31723970733171,
-     "max_mm": 56.820548348320024
+     "median_mm": 11.538826759008394,
+     "p95_mm": 36.31660388343082,
+     "max_mm": 56.82082247873222
     }
    },
    "deviation_from_neighbouring_frames_on_all_instances": {
     "given_boxes": {
      "count": 207,
-     "median_mm": 12.363653507224146,
-     "p95_mm": 73.60381811854916,
-     "max_mm": 1198.1188654077932
+     "median_mm": 12.364026646458123,
+     "p95_mm": 73.60456267423946,
+     "max_mm": 1198.1190192246756
     },
     "main_component_boxes": {
      "count": 207,
-     "median_mm": 12.618282088874079,
-     "p95_mm": 70.17402914117645,
-     "max_mm": 1198.1190851050858
+     "median_mm": 12.618316656018626,
+     "p95_mm": 70.17452289640033,
+     "max_mm": 1198.1187238392347
     }
    }
   },
   "boxes_default": {
    "hip_midpoint_moved_by_the_remedy_on_stretched_instances": {
     "count": 39,
-    "median_mm": 25.362596933255162,
-    "p95_mm": 82.99728593479249,
-    "max_mm": 94.26174039702316
+    "median_mm": 25.362838353436516,
+    "p95_mm": 82.99631667010159,
+    "max_mm": 94.26144735446641
    },
    "hip_midpoint_moved_on_all_other_instances": {
     "count": 172,
-    "median_mm": 0.0004793687839678272,
-    "p95_mm": 0.002014984256376367,
-    "max_mm": 0.0040590520670296115
+    "median_mm": 0.0006008420455887398,
+    "p95_mm": 0.0020503433148918965,
+    "max_mm": 0.003051312474042696
    },
    "deviation_from_neighbouring_frames_on_stretched_instances": {
     "given_boxes": {
      "count": 39,
-     "median_mm": 16.167437440325276,
-     "p95_mm": 56.103756173762406,
-     "max_mm": 179.9897257061711
+     "median_mm": 16.167277969933725,
+     "p95_mm": 56.10302442434557,
+     "max_mm": 179.99003139675756
     },
     "main_component_boxes": {
      "count": 39,
-     "median_mm": 17.01075721574766,
-     "p95_mm": 51.62728682334648,
-     "max_mm": 121.26019813358347
+     "median_mm": 17.011174110557945,
+     "p95_mm": 51.62831294294624,
+     "max_mm": 121.26010707689314
     }
    },
    "deviation_from_neighbouring_frames_on_all_instances": {
     "given_boxes": {
      "count": 207,
-     "median_mm": 18.806424810399722,
-     "p95_mm": 101.84589788708048,
-     "max_mm": 1479.1184551946328
+     "median_mm": 18.806363498316603,
+     "p95_mm": 101.85019258416634,
+     "max_mm": 1479.118274573909
     },
     "main_component_boxes": {
      "count": 207,
-     "median_mm": 18.290709116860686,
-     "p95_mm": 101.84685013207871,
-     "max_mm": 1479.1188076677963
+     "median_mm": 18.29111369832259,
+     "p95_mm": 101.84773823004265,
+     "max_mm": 1479.1186659168607
     }
    }
   }

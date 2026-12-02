@@ -4,26 +4,17 @@ Raw inputs, outputs, logs and scripts behind the numbers of the pull request
 that adds `Sam3DBodyPipeline` and `POST /v1/videos/bodies` to vLLM-Omni.
 `numbers.md` lists every table with the file it comes from.
 
-Everything on the vLLM-Omni side was measured on the commit in
-`logs/measured_commit.txt` (`6fd05d9ee`) with a clean worktree
-(`logs/worktree_status_at_measurement.txt` is empty), by
-`scripts/run_port_measurements.sh`. Nothing was patched for the measurements:
-the pipeline is built by its own constructor and loaded through its own
-`load_weights`, with the production chunk size (64 crops per forward) and the
-production defaults.
-
-The final commit of the branch is in `checks/final_commit.txt`
-(`bcbfc9532`). It differs from the measured commit in text only:
-`checks/measured_to_final.diff` is the complete difference. The documentation
-figures that the measured run did not reproduce were corrected to it, the
-recipe's tolerance for concurrent requests was widened after the repeat below,
-and the five files under `sam_licensed/` state their provenance in the module
-docstring instead of a header comment. The checks in `checks/` ran on the
-final commit unless the table below says otherwise. The batch-invariance run
-and the server requests with their comparison against the reference were
-repeated once on `802e15e81`, which has the final code and differs from the
-final commit in one line of the recipe; the results are in
-`repeat_on_final_code/`.
+Everything on the vLLM-Omni side was measured on commit `d22f52051`
+(`logs/measured_commit.txt`) with a clean worktree
+(`logs/worktree_status_at_measurement.txt` is empty), by one run of
+`scripts/run_port_measurements.sh`, and the checks in `checks/` ran on it. The
+final commit of the branch (`checks/final_commit.txt`, `8c3f99e1b`) differs
+from it in three rows and one sentence of the recipe, which were widened to
+cover this run's port timings (`checks/measured_to_final.diff`);
+`checks/pre_commit_final_commit.txt` is `pre-commit` on the final commit. Nothing was patched for the
+measurements: the pipeline is built by its own constructor and loaded through
+its own `load_weights`, with the production chunk size (64 crops per forward)
+and the production defaults.
 
 ## Environment
 
@@ -36,7 +27,7 @@ final commit in one line of the recipe; the results are in
 | vLLM | 0.34.0 |
 | vLLM-Omni | commit in `logs/measured_commit.txt`, on `main` at `7680212cd` |
 | Reference implementation | `facebookresearch/sam-3d-body` at `b5c765a0d89d789985e186d396315e7590887b94`, unedited, `inference_type="body"` |
-| Checkpoint | `jetjodh/sam-3d-body-dinov3`, revision `1f026b2cc9076fd460243dae553cff9b0dcd199d`: an ungated copy of the gated `facebook/sam-3d-body-dinov3`, used from a local snapshot |
+| Checkpoint | `jetjodh/sam-3d-body-dinov3`, revision `1f026b2cc9076fd460243dae553cff9b0dcd199d`: an ungated repository whose `model.ckpt`, `model_config.yaml`, `assets/mhr_model.pt` and `LICENSE` equal those of the gated `facebook/sam-3d-body-dinov3` (`provenance/hub_tree_comparison.json`), used from a local snapshot |
 | Tracker (inputs only) | SAM 3, `jetjodh/sam3` revision `1aa50ce07302cb375f85d8084b68a0fb378b8d85`, served by vLLM-Omni from the same branch |
 
 The bundle holds no model weights and no file from the checkpoint repository.
@@ -84,34 +75,35 @@ commit and were produced once, on the same GPU.
 | `server/boxes_default.json`, `masks_default.json`, `masks_intrinsics.json`, `boxes_single_intrinsics.json`, `masks_intrinsics_vertices.json`, `still.json` | The server's responses: boxes only, with masks, with per-frame intrinsics, with one intrinsics matrix, with meshes, a still image | `scripts/server_requests.sh` |
 | `server/first_request_after_startup.json`, `concurrent_*.json`, `degenerate_boxes.json` | The first response after startup, three pairs of concurrent requests, a one-pixel box and a box that collapses in float32 | `scripts/server_requests.sh` |
 | `server/timings.tsv`, `server/gpu_memory.log`, `server/errors.txt` | Time of every request, `nvidia-smi` memory after startup and after the requests, the answers to eight invalid requests | `scripts/server_requests.sh` |
-| `server/offline_generate.json` | `Omni.generate` with the video as a path, an array and a list of frames | `scripts/offline_generate.py` |
+| `offline/video_as_file_path.npz`, `offline/video_as_array.npz`, `offline/video_as_list_of_frames.npz`, `server/offline_generate.json` | The payloads `Omni.generate` returned with the video as a path (with meshes), an array and a list of frames, and their summary | `scripts/offline_generate.py` |
+| `server_float32/` | A server started with `--dtype float32`: `command.txt`, `serve.log`, `startup.txt`, the responses to the boxes-only and the boxes-and-masks request, `timings.tsv`, `gpu_memory.log`; compared with the BF16 reference in `parity/server_float32_vs_reference.json` | `scripts/server_variant.sh`, `scripts/server_variant_compare.py` |
+| `server_hub_id/` | A server started with the Hub id `jetjodh/sam-3d-body-dinov3` and an empty cache: `command.txt`, `serve.log` and `startup.txt`. It exits at startup, because that id is not recognized as a SAM 3D Body checkpoint | `scripts/server_variant.sh` |
 | `parity/server_vs_reference.json` | The server's responses against the reference outputs, field by field; float16 meshes against float32 reference vertices with the rounding separated; concurrent against sequential; still against video | `scripts/server_compare.py` |
 | `parity/server_stats.json` | Effect of the focal length; frame-to-frame jitter | `scripts/server_stats.py` |
 | `parity/stretched_boxes.json`, `inputs/frames_main_component_boxes.json`, `server/masks_intrinsics_main_component_boxes.json`, `server/boxes_default_main_component_boxes.json` | Which tracker boxes are stretched by stray mask pixels, the requests repeated with those boxes replaced by the box of the mask's largest connected component, and how far the bodies move | `scripts/stretched_boxes.py` |
 | `overlays/contact_sheet.png`, `overlays/overlay.mp4` | The server's response with masks, intrinsics and meshes drawn onto the clip: request boxes, skeleton, mesh vertices, distance | `scripts/overlays.py` |
-| `logs/*.log` | Output of each script; `logs/run_port_measurements.log` is the driver's summary, `logs/worktree_status_at_measurement.txt` the (empty) `git status --short` of the measured tree | |
-| `numbers.md` | Every table for the pull request with its file, and the documentation's figures against this run | `scripts/make_numbers.py` prints the tables |
+| `logs/*.log` | Output of each script; `logs/run_port_measurements.log` is the driver's summary, `logs/worktree_status_at_measurement.txt` the (empty) `git status --short` of the measured tree, `logs/node_load.txt` the node's load average during the second half of the run | |
+| `numbers.md` | Every table for the pull request with its file, the documentation's figures against this run, and the checks | `scripts/make_numbers_md.py`; `scripts/make_numbers.py` prints the tables |
 
-## Checks on the final commit (`checks/`)
+## Checks (`checks/`)
 
 | File | Content |
 | --- | --- |
-| `final_commit.txt` | The final commit |
-| `measured_to_final.diff` | `git diff` from the measured commit to the final commit |
-| `added_comments.txt` | `python scripts/check_added_comments.py <repo> 7680212cd` on the final commit: comments added by `git diff 7680212cd...HEAD` outside Markdown, license headers and tool directives exempt |
-| `docstrings.txt` | `python scripts/check_docstrings.py <repo>` on the final commit: classes and functions of the new files without a docstring |
-| `pytest_final_commit.txt` | On the final commit: the new tests with the API server guards, alignment, output formatter, Video Depth Anything and video server suites |
-| `pytest_new_tests.txt`, `pytest_wider_set.txt` | On the measured commit: the new tests, and a wider set around the shared files the change touches (commands in `numbers.md`) |
-| `pre_commit.txt`, `mypy_preexisting.txt` | `pre-commit run --from-ref origin/main --to-ref HEAD` on the final commit, and `git blame` for the lines `mypy-3.10` reports |
-| `mkdocs_build_strict.log` | `mkdocs build --strict` in a clone of the branch at the final commit |
+| `final_commit.txt`, `measured_to_final.diff`, `pre_commit_final_commit.txt` | The final commit, its difference from the measured commit, and `pre-commit` on it; the other files below ran on the measured commit |
+| `added_comments.txt` | `python scripts/check_added_comments.py <repo> 7680212cd`: comments added by `git diff 7680212cd...HEAD` outside Markdown, license headers and tool directives exempt |
+| `docstrings.txt` | `python scripts/check_docstrings.py <repo>`: classes and functions of the new files without a docstring |
+| `pytest_new_tests.txt`, `pytest_wider_set.txt` | The new tests, and a wider set around the shared files the change touches (commands in `numbers.md`) |
+| `pre_commit.txt`, `mypy_preexisting.txt` | `pre-commit run --from-ref origin/main --to-ref HEAD`, and `git blame` for the lines `mypy-3.10` reports |
+| `mkdocs_build_strict.log` | `mkdocs build --strict` in a clone of the branch |
 
-## Repeat on the final code (`repeat_on_final_code/`)
+## Provenance (`provenance/`)
 
-`measured_commit.txt` names the commit. `batch_invariance.json` and
-`server_vs_reference.json` are the outputs of `scripts/batch_invariance.py`
-and `scripts/server_compare.py`; `timings.tsv`, `errors.txt`, `startup.txt`,
-`gpu_memory.log` and `serve.log` those of the server started as above and of
-`scripts/server_requests.sh`. The responses themselves were not kept.
+| File | Content | Script |
+| --- | --- | --- |
+| `mhr_rig.txt` | The URL and SHA-256 of the MHR release v1.2.2 archive, the SHA-256 of `assets/mhr_model.pt` inside it and of the checkpoint's asset, and the archive's listing and license header | `scripts/provenance_mhr_rig.py` |
+| `hub_tree_facebook__sam-3d-body-dinov3.json`, `hub_tree_jetjodh__sam-3d-body-dinov3.json`, `hub_tree_comparison.json` | The Hub's public file listings of the gated official repository and of the ungated copy, fetched anonymously, and their comparison by size and git blob id | `scripts/provenance_hub_listing.py` |
+| `hub_download_helpers.json` | The three Hub calls the pipeline and its loader make for a repository id, run against the ungated copy outside the server with an empty cache: what each downloaded, with SHA-256 | `scripts/hub_download_helpers.py` |
+| `wheel_sam_licensed_files.txt`, `wheel_build.log` | The files under `sam_licensed/` in a wheel built from a clone of the final commit, and the build log | commands in the file |
 
 ## Reproducing
 
@@ -123,9 +115,16 @@ export CUDA_VISIBLE_DEVICES=0 HF_HUB_CACHE=<hub cache holding the checkpoint sna
 export REFERENCE_DIR=<reference environment> SAM3D_BODY_SNAPSHOT=<snapshot directory>
 $REFERENCE_DIR/venv/bin/python scripts/reference_run.py   > logs/reference_run.log 2>&1
 $REFERENCE_DIR/venv/bin/python scripts/perf_reference.py  > logs/perf_reference.log 2>&1
-WORKTREE=<vllm-omni checkout> PY=<its python> REFERENCE_PY=$REFERENCE_DIR/venv/bin/python scripts/run_port_measurements.sh 8432
-python scripts/make_numbers.py   # the tables of numbers.md
+WORKTREE=<vllm-omni checkout> PY=<its python> REFERENCE_PY=$REFERENCE_DIR/venv/bin/python \
+  HUB_SCRATCH_CACHE=<empty directory> scripts/run_port_measurements.sh 8432
+python scripts/make_numbers_md.py                       # numbers.md (calls scripts/make_numbers.py for the tables)
+python scripts/provenance_mhr_rig.py <scratch directory>   # provenance/mhr_rig.txt, downloads the MHR release archive
+python scripts/provenance_hub_listing.py                # provenance/hub_tree_*.json, anonymous Hub listings
 ```
+
+`scripts/run_port_measurements.sh` also starts the two server variants
+(`scripts/server_variant.sh`: `--dtype float32`, and the Hub id with the empty
+cache `HUB_SCRATCH_CACHE`) and runs `scripts/hub_download_helpers.py`.
 
 `scripts/attribution.py` needs one interpreter that imports both
 implementations: here the reference venv, which sees vLLM-Omni's packages.
@@ -145,10 +144,16 @@ python scripts/prepare_inputs.py
 ## What was not run
 
 - The official gated repository id `facebook/sam-3d-body-dinov3`: no access
-  token was available. The ungated copy was used from a local directory, so
-  resolving and downloading a Hub id through the server was not exercised.
-- `--dtype float32` through the server: FP32 was measured in-process only
-  (`parity/attribution.json`, `capacity/forward_capacity_float32.json`).
+  token was available.
+- Resolving and downloading a Hub id through the server: the only ungated
+  repository, `jetjodh/sam-3d-body-dinov3`, is not recognized as a SAM 3D Body
+  checkpoint, so a server started with it exits (`server_hub_id/`). The three
+  Hub calls behind a repository id were run against it outside the server
+  (`provenance/hub_download_helpers.json`); every server ran from a local
+  directory.
+- `--dtype float32` beyond the two requests in `server_float32/` and the
+  in-process measurements (`parity/attribution.json`,
+  `capacity/forward_capacity_float32.json`).
 - The reference at batch sizes other than its own (the people of one frame):
   its `process_one_image` takes one image.
 - More than one clip, more than two people per frame, other resolutions, and
@@ -158,23 +163,34 @@ python scripts/prepare_inputs.py
 - Displacements of more than a few centimetres from stretched tracker boxes:
   on this clip the stretched boxes move the body by at most 6 cm with masks
   and 9 cm without (`parity/stretched_boxes.json`).
-- Repetitions of the whole run: the bundle holds one run, plus the partial
-  repeat in `repeat_on_final_code/`. Timings on this node varied between runs
-  by a few percent while other jobs used it; `numbers.md` compares the
-  documentation's figures with the measured run and with the repeat.
+- Repetitions of the whole run: the bundle holds one run. Timings on this
+  node vary between runs by a few percent while other jobs use it; the
+  documentation gives ranges, and `numbers.md` sets them against this run.
+- Repetitions of a server request beyond the first: every repetition is timed
+  (`server/timings.tsv`), the first response of each request is kept.
 - Transformers versions other than 5.22.2.
 - The repository's full test suite and CI levels above the local runs listed
   under `checks/`.
 
 ## Notes
 
-- Home-directory prefixes in logs were replaced by `~`; no other output was
-  edited.
+- Home-directory prefixes in logs were replaced by `~` and the scratch
+  directory in `provenance/wheel_build.log` by `<scratch>`; no other output
+  was edited.
+- The reference-side files were produced several hours before the vLLM-Omni
+  run, on the same GPU. During the vLLM-Omni run other jobs were using the
+  node's CPUs and two other GPUs. `scripts/perf_port.py` ran first, and its small-batch timings in
+  `performance/port.json` are slower than in earlier runs; `numbers.md` marks
+  the documentation figures this run falls outside of. The two sides of the
+  performance table were therefore not measured under the same load.
+  `logs/node_load.txt` holds the load average from 00:01:54 UTC on, sampled
+  every 30 s; it was above 60 at that time.
 - Two scripts differ from what ran in one respect: `scripts/reference_common.py`
   had the reference directory as a built-in default when the reference files
   were produced and now reads it from `REFERENCE_DIR`, and
   `scripts/reference_env/common.py` is the reference environment's loader
   without its helpers for other clips and their local paths.
 - `scripts/check_added_comments.py` and `scripts/check_docstrings.py` produce
-  `checks/added_comments.txt` and `checks/docstrings.txt`.
+  `checks/added_comments.txt` and `checks/docstrings.txt`;
+  `scripts/make_numbers_md.py` writes `numbers.md`.
 - `SHA256SUMS` covers every other file: `sha256sum -c SHA256SUMS`.

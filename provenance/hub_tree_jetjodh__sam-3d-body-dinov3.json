@@ -1,0 +1,56 @@
+[
+ {
+  "type": "directory",
+  "oid": "5561d131ec795bfe0bf1276f50db9f7151c12142",
+  "size": 0,
+  "path": "assets"
+ },
+ {
+  "type": "file",
+  "oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+  "size": 1519,
+  "path": ".gitattributes"
+ },
+ {
+  "type": "file",
+  "oid": "e58d758cc3d92e6d1a57b52f7e4d203d02a67e98",
+  "size": 8204,
+  "path": "LICENSE"
+ },
+ {
+  "type": "file",
+  "oid": "2902b4785610a2e457aabe32f091457edd05934a",
+  "size": 5737,
+  "path": "README.md"
+ },
+ {
+  "type": "file",
+  "oid": "6e67294a1b91c304465a0e3392ea8ab9c4d81af9",
+  "size": 696110248,
+  "lfs": {
+   "oid": "352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc",
+   "size": 696110248,
+   "pointerSize": 134
+  },
+  "xetHash": "85afba0f986bfee499ee8d22025881073d8cc3aba209722087dc75367ba5532a",
+  "path": "assets/mhr_model.pt"
+ },
+ {
+  "type": "file",
+  "oid": "245c34983d39a78fa4c1b42d2f5f60cf918fb102",
+  "size": 2109129346,
+  "lfs": {
+   "oid": "b5a2f9d305dd02626b967aa2e86021fba07065df66ce7a7e00ffb9664f150abf",
+   "size": 2109129346,
+   "pointerSize": 135
+  },
+  "xetHash": "a3313d723c4e6da76f9f5d5967a9ed55fc3f6979dc665b2a7c2f1149053669f2",
+  "path": "model.ckpt"
+ },
+ {
+  "type": "file",
+  "oid": "c43c46e52f41c76094a6fdfe12aee0348213a82b",
+  "size": 1488,
+  "path": "model_config.yaml"
+ }
+]

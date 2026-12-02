@@ -1,50 +1,50 @@
-boxes_default vs reference: n=211 kp3d mm 0.00249/0.00010  kp2d px 0.00173  cam_t mm 0.00672  rot 4.3e-06 pose 2.4e-06 hand 9.8e-07 shape 3.1e-06 scale 8.9e-06
-masks_default vs reference: n=211 kp3d mm 0.01953/0.00077  kp2d px 0.01344  cam_t mm 0.03124  rot 1.3e-05 pose 4.3e-05 hand 1.3e-05 shape 3.9e-05 scale 5.5e-05
-masks_intrinsics vs reference: n=211 kp3d mm 0.01574/0.00077  kp2d px 0.01449  cam_t mm 0.02278  rot 1.5e-05 pose 3.9e-05 hand 1.3e-05 shape 4.3e-05 scale 5.8e-05
-boxes_single_intrinsics vs reference: n=211 kp3d mm 0.00929/0.00010  kp2d px 0.00369  cam_t mm 0.00256  rot 3.2e-05 pose 4.3e-06 hand 9.4e-07 shape 4.4e-06 scale 8.3e-06
-masks_intrinsics_vertices (JSON part) vs reference: n=211 kp3d mm 0.01576/0.00077  kp2d px 0.01439  cam_t mm 0.02258  rot 1.5e-05 pose 3.9e-05 hand 1.3e-05 shape 4.4e-05 scale 5.8e-05
-still image vs reference on the same image: n=2 kp3d mm 0.00029/0.00008  kp2d px 0.00014  cam_t mm 0.00079  rot 2.4e-07 pose 6.8e-07 hand 3.8e-07 shape 1.4e-06 scale 9.8e-07
+boxes_default vs reference: n=211 kp3d mm 0.00206/0.00010  kp2d px 0.00188  cam_t mm 0.00470  rot 8.2e-06 pose 2.6e-06 hand 9.7e-07 shape 4.0e-06 scale 1.1e-05
+masks_default vs reference: n=211 kp3d mm 0.01955/0.00077  kp2d px 0.01344  cam_t mm 0.03104  rot 1.3e-05 pose 4.3e-05 hand 1.3e-05 shape 3.8e-05 scale 5.6e-05
+masks_intrinsics vs reference: n=211 kp3d mm 0.01572/0.00077  kp2d px 0.01439  cam_t mm 0.02268  rot 1.7e-05 pose 3.9e-05 hand 1.3e-05 shape 4.3e-05 scale 5.8e-05
+boxes_single_intrinsics vs reference: n=211 kp3d mm 0.01065/0.00010  kp2d px 0.00439  cam_t mm 0.00258  rot 3.8e-05 pose 4.6e-06 hand 1.0e-06 shape 3.9e-06 scale 7.4e-06
+masks_intrinsics_vertices (JSON part) vs reference: n=211 kp3d mm 0.01589/0.00077  kp2d px 0.01439  cam_t mm 0.02278  rot 1.7e-05 pose 3.9e-05 hand 1.3e-05 shape 4.3e-05 scale 5.8e-05
+still image vs reference on the same image: n=2 kp3d mm 0.00039/0.00006  kp2d px 0.00010  cam_t mm 0.00079  rot 1.0e-07 pose 1.0e-06 hand 2.5e-07 shape 1.1e-06 scale 1.3e-06
 {
  "still image vs reference on the same image": {
   "bodies": 2,
   "keypoints_3d": {
-   "max": 0.00029455000400552267,
-   "mean": 7.669208810795132e-05,
+   "max": 0.0003946339282995259,
+   "mean": 5.944654664024914e-05,
    "unit": "mm"
   },
   "keypoints_2d": {
-   "max": 0.00013828124997417035,
-   "mean": 2.257447335688921e-05,
+   "max": 0.00010256347655968057,
+   "mean": 1.9730604772456265e-05,
    "unit": "px"
   },
   "camera_translation": {
    "max": 0.0007893066404918159,
-   "mean": 0.00018073804208355396,
+   "mean": 0.000273040695113654,
    "unit": "mm"
   },
   "global_rotation": {
-   "max": 2.425469970701588e-07,
-   "mean": 7.20196796439593e-08,
+   "max": 1.025469970605819e-07,
+   "mean": 3.6639522616275837e-08,
    "unit": "rad"
   },
   "body_pose": {
-   "max": 6.757593345591006e-07,
-   "mean": 6.848537270665638e-08,
+   "max": 1.0133423976876887e-06,
+   "mean": 7.411968209906334e-08,
    "unit": ""
   },
   "hand_pose": {
-   "max": 3.772835540649666e-07,
-   "mean": 8.010193098537398e-08,
+   "max": 2.472835540778817e-07,
+   "mean": 8.199587689650352e-08,
    "unit": ""
   },
   "shape": {
-   "max": 1.3714854431023937e-06,
-   "mean": 2.341730046068143e-07,
+   "max": 1.0732580566497063e-06,
+   "mean": 2.847528066223393e-07,
    "unit": ""
   },
   "scale": {
-   "max": 9.8081970212327e-07,
-   "mean": 2.794695486597447e-07,
+   "max": 1.3117790222116898e-06,
+   "mean": 2.0270773099585859e-07,
    "unit": ""
   },
   "focal_length": {
@@ -90,7 +90,7 @@ still image vs reference on the same image: n=2 kp3d mm 0.00029/0.00008  kp2d px
   },
   "api float16 vertices vs reference float32 vertices (mm)": {
    "max": 0.4906654357910156,
-   "mean": 0.0765405878933275
+   "mean": 0.07654042669875946
   },
   "float16 rounding alone: reference rounded to float16 vs reference (mm)": {
    "max": 0.48828125,
@@ -98,7 +98,7 @@ still image vs reference on the same image: n=2 kp3d mm 0.00029/0.00008  kp2d px
   },
   "api float16 vertices vs reference rounded to float16": {
    "values": 11671887,
-   "differing_values": 204900,
+   "differing_values": 202818,
    "max_mm": 0.9765625
   },
   "vertices_abs_max_m": 1.7737317085266113
@@ -106,178 +106,178 @@ still image vs reference on the same image: n=2 kp3d mm 0.00029/0.00008  kp2d px
  "concurrent vs sequential (max abs; m, px, m)": {
   "repetition 0": {
    "masks_default": {
-    "keypoints_3d": 6.999999999646178e-07,
-    "keypoints_2d": 0.0005999999998493877,
-    "camera_translation": 3.999999998782755e-06
+    "keypoints_3d": 8.134999999998525e-07,
+    "keypoints_2d": 0.0006099999999946704,
+    "camera_translation": 4.000000000559112e-06
    },
    "boxes_single_intrinsics": {
-    "keypoints_3d": 8.000000000230045e-07,
-    "keypoints_2d": 0.0006999999999379725,
-    "camera_translation": 1.8999999999991246e-06
+    "keypoints_3d": 2.2900000000158904e-06,
+    "keypoints_2d": 0.0010700000000269938,
+    "camera_translation": 2.400000000513103e-06
    }
   },
   "repetition 1": {
    "masks_default": {
-    "keypoints_3d": 8.300000000072139e-07,
-    "keypoints_2d": 0.0005999999999630745,
-    "camera_translation": 4.000000000559112e-06
+    "keypoints_3d": 8.000000000230045e-07,
+    "keypoints_2d": 0.0006000000000767614,
+    "camera_translation": 3.5000000000451337e-06
    },
    "boxes_single_intrinsics": {
-    "keypoints_3d": 1.1099999999708565e-06,
-    "keypoints_2d": 0.0007299999999759166,
-    "camera_translation": 2.600000000185787e-06
+    "keypoints_3d": 1.580000000001025e-06,
+    "keypoints_2d": 0.0007000000000516593,
+    "camera_translation": 2.000000000279556e-06
    }
   },
   "repetition 2": {
    "masks_default": {
-    "keypoints_3d": 8.000000000230045e-07,
-    "keypoints_2d": 0.00046000000003232344,
-    "camera_translation": 2.600000000185787e-06
+    "keypoints_3d": 7.000000001866624e-07,
+    "keypoints_2d": 0.0007600000000138607,
+    "camera_translation": 4.50000000107309e-06
    },
    "boxes_single_intrinsics": {
-    "keypoints_3d": 1.239999999985697e-06,
-    "keypoints_2d": 0.0008599999999887586,
-    "camera_translation": 2.4999999999053557e-06
+    "keypoints_3d": 1.2000000000067512e-06,
+    "keypoints_2d": 0.0006599999999821193,
+    "camera_translation": 2.9000000001389026e-06
    }
   }
  },
- "still image vs frame 40 of the vid
+ "still image vs frame 40 of th
 {
  "boxes_default": {
   "repetitions": 5,
-  "seconds_median": 1.86085,
-  "seconds_min": 1.841685,
-  "seconds_max": 1.88823,
+  "seconds_median": 1.900676,
+  "seconds_min": 1.868731,
+  "seconds_max": 1.909222,
   "http": [
    "200"
   ],
-  "response_bytes": 1600985
+  "response_bytes": 1600997
  },
  "boxes_single_intrinsics": {
   "repetitions": 5,
-  "seconds_median": 1.880533,
-  "seconds_min": 1.858207,
-  "seconds_max": 1.891229,
+  "seconds_median": 1.887744,
+  "seconds_min": 1.848041,
+  "seconds_max": 1.951452,
   "http": [
    "200"
   ],
-  "response_bytes": 1601439
+  "response_bytes": 1601645
  },
  "concurrent_boxes_single_intrinsics_0": {
   "repetitions": 1,
-  "seconds_median": 1.964347,
-  "seconds_min": 1.964347,
-  "seconds_max": 1.964347,
+  "seconds_median": 2.013412,
+  "seconds_min": 2.013412,
+  "seconds_max": 2.013412,
   "http": [
    "200"
   ],
-  "response_bytes": 1601107
+  "response_bytes": 1601454
  },
  "concurrent_boxes_single_intrinsics_1": {
   "repetitions": 1,
-  "seconds_median": 1.944715,
-  "seconds_min": 1.944715,
-  "seconds_max": 1.944715,
+  "seconds_median": 2.040895,
+  "seconds_min": 2.040895,
+  "seconds_max": 2.040895,
   "http": [
    "200"
   ],
-  "response_bytes": 1601566
+  "response_bytes": 1601798
  },
  "concurrent_boxes_single_intrinsics_2": {
   "repetitions": 1,
-  "seconds_median": 1.967134,
-  "seconds_min": 1.967134,
-  "seconds_max": 1.967134,
+  "seconds_median": 2.009203,
+  "seconds_min": 2.009203,
+  "seconds_max": 2.009203,
   "http": [
    "200"
   ],
-  "response_bytes": 1601614
+  "response_bytes": 1601580
  },
  "concurrent_masks_default_0": {
   "repetitions": 1,
-  "seconds_median": 3.794453,
-  "seconds_min": 3.794453,
-  "seconds_max": 3.794453,
+  "seconds_median": 3.833411,
+  "seconds_min": 3.833411,
+  "seconds_max": 3.833411,
   "http": [
    "200"
   ],
-  "response_bytes": 1600692
+  "response_bytes": 1601036
  },
  "concurrent_masks_default_1": {
   "repetitions": 1,
-  "seconds_median": 3.753341,
-  "seconds_min": 3.753341,
-  "seconds_max": 3.753341,
+  "seconds_median": 3.87085,
+  "seconds_min": 3.87085,
+  "seconds_max": 3.87085,
   "http": [
    "200"
   ],
-  "response_bytes": 1601046
+  "response_bytes": 1600769
  },
  "concurrent_masks_default_2": {
   "repetitions": 1,
-  "seconds_median": 3.784581,
-  "seconds_min": 3.784581,
-  "seconds_max": 3.784581,
+  "seconds_median": 3.839784,
+  "seconds_min": 3.839784,
+  "seconds_max": 3.839784,
   "http": [
    "200"
   ],
-  "response_bytes": 1600708
+  "response_bytes": 1600898
  },
  "degenerate_boxes": {
   "repetitions": 1,
-  "seconds_median": 0.146179,
-  "seconds_min": 0.146179,
-  "seconds_max": 0.146179,
+  "seconds_median": 0.147934,
+  "seconds_min": 0.147934,
+  "seconds_max": 0.147934,
   "http": [
    "200"
   ],
-  "response_bytes": 17504
+  "response_bytes": 17520
  },
  "first_request_after_startup": {
   "repetitions": 1,
-  "seconds_median": 2.733969,
-  "seconds_min": 2.733969,
-  "seconds_max": 2.733969,
+  "seconds_median": 2.701173,
+  "seconds_min": 2.701173,
+  "seconds_max": 2.701173,
   "http": [
    "200"
   ],
-  "response_bytes": 1600663
+  "response_bytes": 1600872
  },
  "masks_default": {
   "repetitions": 5,
-  "seconds_median": 1.960291,
-  "seconds_min": 1.916477,
-  "seconds_max": 1.9753,
+  "seconds_median": 1.956298,
+  "seconds_min": 1.929399,
+  "seconds_max": 2.035865,
   "http": [
    "200"
   ],
-  "response_bytes": 1600677
+  "response_bytes": 1601178
  },
  "masks_intrinsics": {
   "repetitions": 5,
-  "seconds_median": 1.927626,
-  "seconds_min": 1.914361,
-  "seconds_max": 1.969918,
+  "seconds_median": 1.98619,
+  "seconds_min": 1.962511,
+  "seconds_max": 2.020999,
   "http": [
    "200"
   ],
-  "response_bytes": 1601692
+  "response_bytes": 1602005
  },
  "masks_intrinsics_vertices": {
   "repetitions": 5,
-  "seconds_median": 2.613691,
-  "seconds_min": 2.577141,
-  "seconds_max": 2.665341,
+  "seconds_median": 2.667227,
+  "seconds_min": 2.607899,
+  "seconds_max": 2.679454,
   "http": [
    "200"
   ],
-  "response_bytes": 27674687
+  "response_bytes": 27674421
  },
  "still": {
   "repetitions": 5,
-  "seconds_median": 0.120244,
-  "seconds_min": 0.11701,
-  "seconds_max": 0.211689,
+  "seconds_median": 0.122367,
+  "seconds_min": 0.118442,
+  "seconds_max": 0.244035,
   "http": [
    "200"
   ],

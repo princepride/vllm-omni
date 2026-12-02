@@ -1,0 +1,36 @@
+W1202 00:18:42.321000 311998 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 00:18:42.322000 311998 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 00:18:42.322000 311998 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "repository": "jetjodh/sam-3d-body-dinov3",
+ "commit": "d22f52051b80312e74becef3bead3cfbafebd620",
+ "calls": {
+  "get_hf_file_bytes(model_config.yaml)": {
+   "seconds": 0.0836237077601254,
+   "bytes": 1488,
+   "sha256": "1012fc3f39cb5e90e3f8fbadf7bded31604bfafdce0321d17a7c1a2d3f08b88d"
+  },
+  "download_weights_from_hf_specific(assets/mhr_model.pt)": {
+   "seconds": 1.3489330657757819,
+   "bytes": 696110248,
+   "sha256": "352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc",
+   "snapshot": "1f026b2cc9076fd460243dae553cff9b0dcd199d"
+  },
+  "DiffusersPipelineLoader._prepare_weights(model.ckpt)": {
+   "seconds": 5.576994301751256,
+   "files": [
+    "model.ckpt"
+   ],
+   "bytes": [
+    2109129346
+   ],
+   "sha256": [
+    "b5a2f9d305dd02626b967aa2e86021fba07065df66ce7a7e00ffb9664f150abf"
+   ],
+   "use_safetensors": false,
+   "snapshot": "1f026b2cc9076fd460243dae553cff9b0dcd199d"
+  }
+ }
+}

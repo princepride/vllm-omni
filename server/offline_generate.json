@@ -1,7 +1,8 @@
 {
- "commit": "6fd05d9ee40ebe8c9f354967beecdb97d76271b8",
+ "commit": "d22f52051b80312e74becef3bead3cfbafebd620",
  "call": "Omni(model=<snapshot>).generate({'prompt': '', 'multi_modal_data': {'video': <path>}}, OmniDiffusionSamplingParams(extra_args={'frames': ..., 'use_masks': True, 'return_vertices': True}))",
- "seconds_first_call": 2.789177894126624,
+ "seconds_first_call": 3.688578988891095,
+ "payload": "offline/video_as_file_path.npz",
  "payload_layout": {
   "width": 480,
   "height": 832,
@@ -110,43 +111,43 @@
  "vs_reference_masks_default": {
   "bodies": 211,
   "keypoints_3d": {
-   "max": 0.01955777406692505,
-   "mean": 0.0007658521203960713,
+   "max": 0.019609928131103516,
+   "mean": 0.000765579669199294,
    "unit": "mm"
   },
   "keypoints_2d": {
-   "max": 0.0135498046875,
-   "mean": 0.00019630891855455527,
+   "max": 0.013671875,
+   "mean": 0.00019670046094146708,
    "unit": "px"
   },
   "camera_translation": {
-   "max": 0.031232833862304688,
-   "mean": 0.0010282478014251443,
+   "max": 0.030994415283203125,
+   "mean": 0.0010095742688548133,
    "unit": "mm"
   },
   "global_rotation": {
-   "max": 1.615285873413086e-05,
-   "mean": 1.0911087935594003e-06,
+   "max": 1.2785196304321289e-05,
+   "mean": 1.07242519763853e-06,
    "unit": "rad"
   },
   "body_pose": {
-   "max": 4.279613494873047e-05,
-   "mean": 8.706023970911118e-07,
+   "max": 4.312396049499512e-05,
+   "mean": 8.697927671551601e-07,
    "unit": ""
   },
   "hand_pose": {
-   "max": 1.3135373592376709e-05,
-   "mean": 1.4865329688838662e-06,
+   "max": 1.3120472431182861e-05,
+   "mean": 1.4872217697552567e-06,
    "unit": ""
   },
   "shape": {
-   "max": 3.802776336669922e-05,
-   "mean": 4.2036361109588944e-06,
+   "max": 3.7729740142822266e-05,
+   "mean": 4.1983105053928035e-06,
    "unit": ""
   },
   "scale": {
-   "max": 5.5417418479919434e-05,
-   "mean": 5.7580935540681575e-06,
+   "max": 5.345046520233154e-05,
+   "mean": 5.753074335448252e-06,
    "unit": ""
   },
   "focal_length": {
@@ -162,16 +163,18 @@
  },
  "other_video_inputs": {
   "uint8 array [T, H, W, 3]": {
-   "seconds": 1.7164805079810321,
+   "payload": "offline/video_as_array.npz",
+   "seconds": 1.964802490081638,
    "fps": null,
    "num_frames": 124,
-   "keypoints_3d_max_abs_mm_vs_file_path_call": 0.0010095536708831787
+   "keypoints_3d_max_abs_mm_vs_file_path_call": 0.0006854534149169922
   },
   "list of uint8 arrays [H, W, 3]": {
-   "seconds": 1.701408721972257,
+   "payload": "offline/video_as_list_of_frames.npz",
+   "seconds": 1.719189721159637,
    "fps": null,
    "num_frames": 124,
-   "keypoints_3d_max_abs_mm_vs_file_path_call": 0.0008344650268554688
+   "keypoints_3d_max_abs_mm_vs_file_path_call": 0.0006183981895446777
   }
  }
 }

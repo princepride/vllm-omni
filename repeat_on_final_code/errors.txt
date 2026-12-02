@@ -1,8 +1,0 @@
-no_frames -> 400 {"error":{"message":"Provide 'frames': the people to reconstruct, as JSON.","type":"Bad Request","param":null,"code":400}}
-frame_out_of_range -> 400 {"error":{"message":"SAM 3D Body frame_index 124 is outside the 124-frame video","type":"Bad Request","param":null,"code":400}}
-mask_size_mismatch -> 400 {"error":{"message":"SAM 3D Body frame 0: mask size [2, 2] does not match the 480x832 video (expected [832, 480])","type":"Bad Request","param":null,"code":400}}
-not_a_video -> 400 {"error":{"message":"SAM 3D Body input has no video stream","type":"Bad Request","param":null,"code":400}}
-id_beyond_int32 -> 400 {"error":{"message":"SAM 3D Body frame 0: id 4294967296 does not fit in 32 bits","type":"Bad Request","param":null,"code":400}}
-huge_box -> 400 {"error":{"message":"SAM 3D Body frame 0: box [0, 0, 1e+30, 1e+30] has a coordinate beyond 1e+06 pixels","type":"Bad Request","param":null,"code":400}}
-infinite_focal -> 400 {"error":{"message":"SAM 3D Body intrinsics must be a pinhole matrix [[fx, 0, cx], [0, fy, cy], [0, 0, 1]] without skew, with focal lengths from 1 to 1e+07 pixels and a principal point within 1e+07 pixels, got [[1e+300, 0, 240], [0, 1e+300, 416], [0, 0, 1]]","type":"Bad Request","param":null,"code":400}}
-colliding_intrinsics -> 400 {"error":{"message":"SAM 3D Body intrinsics list frame 0 more than once","type":"Bad Request","param":null,"code":400}}

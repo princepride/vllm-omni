@@ -1,0 +1,12 @@
+wheel: vllm_omni-0.34.0rc2.dev423+gd22f52051-py3-none-any.whl (2736 files), built from a clone of the final commit in a scratch directory with
+  git clone --shared -b model/sam-3d-body <worktree> <scratch>/clone && cd <scratch>/clone && uv build --wheel --out-dir <scratch>/wheel/dist .
+(build log: provenance/wheel_build.log; the version string carries the commit)
+
+files under vllm_omni/diffusion/models/sam3d_body/sam_licensed/ in the wheel (bytes, sha256, path):
+    8191  45000ae4936d9555b4958ba37e657ef49f199bba36b0dda03a813533384aa579  vllm_omni/diffusion/models/sam3d_body/sam_licensed/LICENSE
+    4569  201fb8581a3fd7e0250873b3393c854881d42113caeeefd68f60cd2e9346049b  vllm_omni/diffusion/models/sam3d_body/sam_licensed/NOTICE
+     488  43b92666b33360b730e6114e3ce1b33d689157ec706ce9a359ae4572efb68834  vllm_omni/diffusion/models/sam3d_body/sam_licensed/__init__.py
+    2890  1aff46e442c5df84197a430a897b481c2c89d98eca2d86735f9bc8e5dc792369  vllm_omni/diffusion/models/sam3d_body/sam_licensed/keypoints.py
+    7919  ff0884f0fd3d46a1d43f770cccacbc68745375a67f49d0fc9c8887f7e3d0b607  vllm_omni/diffusion/models/sam3d_body/sam_licensed/mhr_params.py
+   39827  8bb93b09f0721dda77643883a219ad98965fac6291225b1a95d48140c96ad49a  vllm_omni/diffusion/models/sam3d_body/sam_licensed/sam3d_body_model.py
+    4304  df10be141c93121c695992e3b621589cbebb1f478932da244cdba08c48ffded3  vllm_omni/diffusion/models/sam3d_body/sam_licensed/transforms.py

@@ -4,8 +4,8 @@
   "instances": 4096,
   "json_mib": 6.871953964233398,
   "kb_per_instance": 1.75922021484375,
-  "seconds": 0.2610707953572273,
-  "longest_loop_stall_s": 0.09236433019861578,
+  "seconds": 0.31211735075339675,
+  "longest_loop_stall_s": 0.1057588610611856,
   "repetition": 0
  },
  {
@@ -13,8 +13,8 @@
   "instances": 4096,
   "json_mib": 6.871953964233398,
   "kb_per_instance": 1.75922021484375,
-  "seconds": 0.2570240739732981,
-  "longest_loop_stall_s": 0.08299769589677453,
+  "seconds": 0.25725119933485985,
+  "longest_loop_stall_s": 0.08145944111049175,
   "repetition": 1
  },
  {
@@ -22,8 +22,8 @@
   "instances": 4096,
   "json_mib": 6.871953964233398,
   "kb_per_instance": 1.75922021484375,
-  "seconds": 0.24561438569799066,
-  "longest_loop_stall_s": 0.07717560173943638,
+  "seconds": 0.2513263770379126,
+  "longest_loop_stall_s": 0.0818232911452651,
   "repetition": 2
  },
  {
@@ -31,8 +31,8 @@
   "instances": 4096,
   "json_mib": 16.919498443603516,
   "kb_per_instance": 4.3313916015625,
-  "seconds": 0.630930608138442,
-  "longest_loop_stall_s": 0.2019211001507938,
+  "seconds": 0.635452798102051,
+  "longest_loop_stall_s": 0.2024237996712327,
   "repetition": 0
  },
  {
@@ -40,8 +40,8 @@
   "instances": 4096,
   "json_mib": 16.919498443603516,
   "kb_per_instance": 4.3313916015625,
-  "seconds": 0.6277360310778022,
-  "longest_loop_stall_s": 0.20053740812465548,
+  "seconds": 0.6303162281401455,
+  "longest_loop_stall_s": 0.194662032071501,
   "repetition": 1
  },
  {
@@ -49,8 +49,8 @@
   "instances": 4096,
   "json_mib": 16.919498443603516,
   "kb_per_instance": 4.3313916015625,
-  "seconds": 1.1510230666026473,
-  "longest_loop_stall_s": 0.5345129309035838,
+  "seconds": 1.18409086111933,
+  "longest_loop_stall_s": 0.5634070331044495,
   "repetition": 2
  },
  {
@@ -58,8 +58,8 @@
   "instances": 4096,
   "json_mib": 36.07119941711426,
   "kb_per_instance": 9.23422705078125,
-  "seconds": 1.3264984828419983,
-  "longest_loop_stall_s": 0.4291401867568493,
+  "seconds": 1.3462050016969442,
+  "longest_loop_stall_s": 0.4406474217586219,
   "repetition": 0
  },
  {
@@ -67,8 +67,8 @@
   "instances": 4096,
   "json_mib": 36.07119941711426,
   "kb_per_instance": 9.23422705078125,
-  "seconds": 1.3156452188268304,
-  "longest_loop_stall_s": 0.4277169391326606,
+  "seconds": 1.3253457662649453,
+  "longest_loop_stall_s": 0.42631774896755814,
   "repetition": 1
  },
  {
@@ -76,56 +76,56 @@
   "instances": 4096,
   "json_mib": 36.07119941711426,
   "kb_per_instance": 9.23422705078125,
-  "seconds": 1.314917340874672,
-  "longest_loop_stall_s": 0.42217283498495817,
+  "seconds": 1.3430607849732041,
+  "longest_loop_stall_s": 0.44387314504012465,
   "repetition": 2
  },
  {
   "step": "render response",
   "bodies": 211,
   "response_mib": 1.5518856048583984,
-  "seconds": 0.10908800922334194,
-  "longest_loop_stall_s": 0.014067861605435609,
+  "seconds": 0.11129573825746775,
+  "longest_loop_stall_s": 0.01435315178707242,
   "repetition": 0
  },
  {
   "step": "render response",
   "bodies": 211,
   "response_mib": 1.5518856048583984,
-  "seconds": 0.10608777310699224,
-  "longest_loop_stall_s": 0.01352705981582403,
+  "seconds": 0.10681605385616422,
+  "longest_loop_stall_s": 0.013881559837609529,
   "repetition": 1
  },
  {
   "step": "render response",
   "bodies": 211,
   "response_mib": 1.5518856048583984,
-  "seconds": 0.1271343920379877,
-  "longest_loop_stall_s": 0.04779691331088543,
+  "seconds": 0.11880360078066587,
+  "longest_loop_stall_s": 0.013592003267258405,
   "repetition": 2
  },
  {
   "step": "render response",
   "bodies": 4096,
   "response_mib": 30.089150428771973,
-  "seconds": 3.5419193860143423,
-  "longest_loop_stall_s": 0.6253824079222977,
+  "seconds": 3.685679762158543,
+  "longest_loop_stall_s": 0.7263537430018187,
   "repetition": 0
  },
  {
   "step": "render response",
   "bodies": 4096,
   "response_mib": 30.089150428771973,
-  "seconds": 3.4891082448884845,
-  "longest_loop_stall_s": 0.6122375017777085,
+  "seconds": 3.7258133059367537,
+  "longest_loop_stall_s": 0.7203324072808027,
   "repetition": 1
  },
  {
   "step": "render response",
   "bodies": 4096,
   "response_mib": 30.089150428771973,
-  "seconds": 3.6343235038220882,
-  "longest_loop_stall_s": 0.7328772599622607,
+  "seconds": 3.552951213903725,
+  "longest_loop_stall_s": 0.7059231729991734,
   "repetition": 2
  }
 ]

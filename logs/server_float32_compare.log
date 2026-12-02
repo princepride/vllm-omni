@@ -1,0 +1,110 @@
+{
+ "server": "vllm serve /mnt/scratch/hf-hub/models--jetjodh--sam-3d-body-dinov3/snapshots/1f026b2cc9076fd460243dae553cff9b0dcd199d --omni --host 127.0.0.1 --port 8433 --served-model-name sam-3d-body-dinov3 --dtype float32",
+ "reference": "reference/<request>.npz (BF16 backbone)",
+ "boxes_default vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 32.66087241214752,
+   "mean": 0.3800246216130598,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 12.41694453125001,
+   "mean": 0.12432098971027734,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 17.923799102783633,
+   "mean": 0.8446900473390782,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 0.05418160404968253,
+   "mean": 0.0010709984450668261,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 0.03974100906135558,
+   "mean": 0.0004007085592518739,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 0.03360878935844419,
+   "mean": 0.0007565559186798411,
+   "unit": ""
+  },
+  "shape": {
+   "max": 0.09714981652297972,
+   "mean": 0.002604022910593718,
+   "unit": ""
+  },
+  "scale": {
+   "max": 0.1844963716888428,
+   "mean": 0.0037081268486517586,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 3.1250000347426976e-06,
+   "mean": 3.1250000347426976e-06,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ },
+ "masks_default vs reference": {
+  "bodies": 211,
+  "keypoints_3d": {
+   "max": 12.065291331178667,
+   "mean": 0.3577917104477943,
+   "unit": "mm"
+  },
+  "keypoints_2d": {
+   "max": 6.146201562499982,
+   "mean": 0.09747733598172335,
+   "unit": "px"
+  },
+  "camera_translation": {
+   "max": 22.238289538574207,
+   "mean": 0.793488880795723,
+   "unit": "mm"
+  },
+  "global_rotation": {
+   "max": 0.04814370528907774,
+   "mean": 0.0010694206857165384,
+   "unit": "rad"
+  },
+  "body_pose": {
+   "max": 0.03936380410163881,
+   "mean": 0.0003873073896122509,
+   "unit": ""
+  },
+  "hand_pose": {
+   "max": 0.03212291932945249,
+   "mean": 0.0007431684559722208,
+   "unit": ""
+  },
+  "shape": {
+   "max": 0.09975948884780883,
+   "mean": 0.0025590291205078476,
+   "unit": ""
+  },
+  "scale": {
+   "max": 0.18286663085464483,
+   "mean": 0.0036267652096583004,
+   "unit": ""
+  },
+  "focal_length": {
+   "max": 3.1250000347426976e-06,
+   "mean": 3.1250000347426976e-06,
+   "unit": "px"
+  },
+  "box": {
+   "max": 0.0,
+   "mean": 0.0,
+   "unit": "px"
+  }
+ }
+}

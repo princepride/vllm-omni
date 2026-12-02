@@ -1,0 +1,84 @@
+W1202 00:17:07.273000 309281 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 00:17:07.274000 309281 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 00:17:07.275000 309281 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+~/vllm-omni/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
+[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
+[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
+[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
+[0;36m(MainProcess pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[logo.py:52][0m 
+[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[startup.py:38][0m vLLM server version 0.34.0, serving model jetjodh/sam-3d-body-dinov3
+[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:26[0m [90m[startup.py:96][0m non-default args: {'model_tag': 'jetjodh/sam-3d-body-dinov3', 'host': '127.0.0.1', 'port': 8434, 'model': 'jetjodh/sam-3d-body-dinov3', 'served_model_name': ['sam-3d-body-dinov3']}
+[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:27[0m [90m[weight_utils.py:58][0m Using model weights format ['*']
+[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:33[0m [90m[weight_utils.py:90][0m Time spent downloading weights for jetjodh/sam-3d-body-dinov3: 6.005756 seconds
+[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:33[0m [90m[omni_base.py:220][0m [AsyncOmni] Initializing with model jetjodh/sam-3d-body-dinov3
+[0;36m(APIServer pid=309281)[0;0m [32mINFO[0m [90m12-02 00:18:33[0m [90m[omni_engine_base.py:207][0m [OmniEngine] Initializing with model jetjodh/sam-3d-body-dinov3
+Traceback (most recent call last):
+  File "~/vllm-omni/.venv/bin/vllm", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 40, in main
+    if maybe_run_omni():
+       ^^^^^^^^^^^^^^^^
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 34, in maybe_run_omni
+    omni_main()
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/main.py", line 77, in main
+    args.dispatch_function(args)
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/cli/serve.py", line 204, in cmd
+    uvloop.run(omni_run_server(args))
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+    return __asyncio.run(
+           ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "~/vllm-omni/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 297, in omni_run_server
+    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 428, in omni_run_server_worker
+    async with (
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 727, in build_async_omni
+    async_omni = await stack.enter_async_context(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/openai/api_server.py", line 846, in build_async_omni_from_stage_config
+    async_omni = AsyncOmni(model=model, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni.py", line 137, in __init__
+    AsyncOmniBase.__init__(self, *args, model=model, **kwargs)
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni_base.py", line 121, in __init__
+    OmniBase.__init__(self, model=model, **kwargs)
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/omni_base.py", line 227, in __init__
+    self.engine = self._create_engine(
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/entrypoints/async_omni.py", line 133, in _create_engine
+    return AsyncOmniEngine(**engine_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 307, in __init__
+    self.config_path, self.stage_configs = self._resolve_stage_configs(
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 763, in _resolve_stage_configs
+    load_and_resolve_stage_configs(
+  File "~/vo-worktrees/sam3d-body/vllm_omni/engine/omni_engine_base.py", line 123, in load_and_resolve_stage_configs
+    return resolve_omni_config(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/vo-worktrees/sam3d-body/vllm_omni/config/resolver.py", line 256, in resolve_omni_config
+    raise ValueError(
+ValueError: Model 'jetjodh/sam-3d-body-dinov3' did not resolve to a registered Omni pipeline or a supported diffusion model.

@@ -1,0 +1,10 @@
+server ready after 103 s
+after startup: 14280 MiB
+boxes_default	0	200	9.167595	1601218
+masks_default	0	200	8.650396	1600896
+boxes_default	1	200	8.500742	1600720
+masks_default	1	200	8.584669	1600599
+boxes_default	2	200	8.473765	1601020
+masks_default	2	200	8.638784	1600879
+after the requests: 14352 MiB
+server stopped

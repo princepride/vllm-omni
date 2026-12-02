@@ -1,0 +1,37 @@
+release archive: https://github.com/facebookresearch/MHR/releases/download/v1.2.2/assets.zip
+sha256 of the archive (198943157 bytes): e4f4f205cd87c0fa106577ba1de4fc763e4eb197c924461d2ef7e6944e9d6b94
+
+sha256 of assets/mhr_model.pt in the archive (696110248 bytes):
+  352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc
+sha256 of assets/mhr_model.pt in the checkpoint snapshot 1f026b2cc9076fd460243dae553cff9b0dcd199d (696110248 bytes):
+  352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc
+identical: True
+
+archive members (bytes, name):
+           0  assets/
+  2651004394  assets/corrective_blendshapes_lod0.npz
+   663804298  assets/corrective_blendshapes_lod1.npz
+   176364298  assets/corrective_blendshapes_lod3.npz
+   383796298  assets/corrective_blendshapes_lod2.npz
+    21420298  assets/corrective_blendshapes_lod6.npz
+       31179  assets/compact_v6_1.model
+   696110248  assets/mhr_model.pt
+    34956298  assets/corrective_blendshapes_lod5.npz
+    88596298  assets/corrective_blendshapes_lod4.npz
+    30376016  assets/lod0.fbx
+     7884560  assets/lod1.fbx
+     2181136  assets/lod3.fbx
+     3313540  assets/corrective_activation.npz
+     4354768  assets/lod2.fbx
+      661456  assets/lod6.fbx
+      932048  assets/lod5.fbx
+     1289120  assets/lod4.fbx
+       11358  assets/LICENSE.txt
+
+first lines of assets/LICENSE.txt in the archive:
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
