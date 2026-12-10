@@ -784,12 +784,65 @@ def test_residency_and_conditioning_cache_defaults_follow_the_variant(tmp_path, 
         ("keep_models_resident", "yes", "keep_models_resident must be a boolean"),
         ("conditioning_cache_size", -1, "conditioning_cache_size must be a non-negative integer"),
         ("conditioning_cache_size", True, "conditioning_cache_size must be a non-negative integer"),
+        ("lossless_memory_fusions", "yes", "lossless_memory_fusions must be a boolean"),
+        ("moe_weight_prepack", "fc2", "moe_weight_prepack must be off or all"),
+        ("moe_weight_prepack", "all", "moe_weight_prepack=all requires avatar-pro"),
     ],
 )
-def test_pipeline_rejects_invalid_residency_and_cache_options(od_config, option, value, message):
+def test_pipeline_rejects_invalid_model_options(od_config, option, value, message):
     od_config.model_config[option] = value
     with pytest.raises(ValueError, match=message):
         ViduS3Pipeline(od_config=od_config)
+
+
+def test_lossless_memory_fusions_require_avatar(tmp_path):
+    config = _config_for(tmp_path, "editing-mini")
+    config.model_config["lossless_memory_fusions"] = True
+    with pytest.raises(ValueError, match="lossless_memory_fusions requires an Avatar model"):
+        ViduS3Pipeline(od_config=config)
+
+
+@pytest.mark.parametrize(("grid", "reuse"), [((32, 32), True), ((90, 90), False)])
+def test_avatar_pro_bounds_attention_workspace_per_rank(grid, reuse):
+    from vllm_omni.diffusion.models.vidu_s3.moe_backbone import ViduS3MoEBackbone
+    from vllm_omni.diffusion.models.vidu_s3.utils import ViduS3AvatarBackboneRequest
+
+    layer_count = 30
+    history_video = torch.empty(19 * grid[0] * grid[1], 8, 128, device="meta", dtype=torch.bfloat16)
+    history_audio = torch.empty(158, 8, 128, device="meta", dtype=torch.bfloat16)
+    workspaces = []
+
+    def forward(video, *args, avatar_workspaces, **kwargs):
+        workspaces.append(avatar_workspaces)
+        return torch.zeros_like(video)
+
+    model = SimpleNamespace(
+        task="avatar",
+        generator=torch.Generator().manual_seed(42),
+        prompt=torch.empty(4096, 16, device="meta"),
+        caption_cache=[],
+        avatar_reference_inputs=None,
+        patch_embed=[SimpleNamespace(in_features=16)],
+        grid=grid,
+        prepare_audio=lambda *_: torch.empty(1, 16, 25),
+        prepare_references=lambda *_: (),
+        chunk_index=7,
+        sink_frames=4,
+        device=torch.device("cpu"),
+        reuse_avatar_kv=True,
+        history=([(history_video, history_video, history_audio, history_audio)],) * layer_count,
+        timesteps=(0.0, 0.75, 0.953125, 1.0),
+        vidu_blocks=(None,) * layer_count,
+        forward_with_context=forward,
+    )
+
+    ViduS3MoEBackbone.infer(model, ViduS3AvatarBackboneRequest())
+
+    assert len(workspaces) == 3
+    assert all(workspace is workspaces[0] for workspace in workspaces)
+    assert (workspaces[0] is not None) == reuse
+    if reuse:
+        assert len(workspaces[0]) == layer_count
 
 
 class _Stage:
@@ -798,6 +851,32 @@ class _Stage:
 
     def reset(self) -> None:
         self.resets += 1
+
+
+def test_preexpanded_backbone_does_not_publish_when_peer_runs_out_of_memory(tmp_path, monkeypatch):
+    from vllm_omni.diffusion.models.vidu_s3 import moe_backbone
+
+    config = _config_for(tmp_path, "avatar-pro", DiffusionParallelConfig(tensor_parallel_size=4))
+    config.model_config.update(moe_weight_prepack="all", keep_models_resident=True)
+    pipeline = ViduS3Pipeline(od_config=config)
+    world = SimpleNamespace(cpu_group=object(), device_group=object())
+    monkeypatch.setattr(pipeline_vidu_s3, "get_world_group", lambda: world)
+
+    def build(**kwargs):
+        assert kwargs["preexpand_moe_weights"]
+        return _Stage()
+
+    def peer_oom(status, op, group):
+        assert status.device.type == "cpu"
+        assert status.item() == 0
+        assert group is world.cpu_group
+        status.fill_(1)
+
+    monkeypatch.setattr(moe_backbone, "ViduS3MoEBackbone", build)
+    monkeypatch.setattr(torch.distributed, "all_reduce", peer_oom)
+    with pytest.raises(torch.OutOfMemoryError, match="another rank ran out of memory"):
+        pipeline.stage_model("backbone")
+    assert pipeline.resident_models == {}
 
 
 def _pipeline_with_stage_doubles(od_config, monkeypatch, *, resident: bool, by_default: bool = False):
