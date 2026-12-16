@@ -23,7 +23,7 @@ from vllm.lora.utils import (
     get_supported_lora_modules,
     replace_submodule,
 )
-from vllm.model_executor.layers.linear import MergedColumnParallelLinear, QKVParallelLinear
+from vllm.model_executor.layers.linear import LinearBase, MergedColumnParallelLinear, QKVParallelLinear
 
 from vllm_omni.lora.binding import (
     MOE_LORA_UNAVAILABLE_ERROR,
@@ -63,6 +63,12 @@ def repack_lora_weights(
         )
 
     return composed_loras
+
+
+def _lora_weights_rank(weights: LoRALayerWeights | PackedLoRALayerWeights) -> int:
+    """The buffer rank ``weights`` needs: the most rows of any of its A factors."""
+    factors = weights.lora_a if isinstance(weights, PackedLoRALayerWeights) else [weights.lora_a]
+    return max((int(a.shape[0]) for a in factors if a is not None), default=0)
 
 
 def invalidate_denoise_graphs(reason: str) -> None:
@@ -138,6 +144,14 @@ class LoRAManager:
     _merged_bank: MergedLinearWeights | None = None
     _merged_spec: MergedLoRASpec | None = None
     _defer_moe_wrap: bool = False
+    # Per-layer buffer sizing. ``_layer_rank_needs`` holds, for each dense layer
+    # an adapter was checked against, the largest rank any adapter binds there
+    # (0 when none targets it). ``_layer_buffer_ranks`` holds the rank each
+    # wrapper's buffers were allocated at. A layer without a recorded need is
+    # sized at ``_max_lora_rank``. None until first use, so a manager built
+    # without __init__ starts empty.
+    _layer_rank_needs: dict[str, int] | None = None
+    _layer_buffer_ranks: dict[str, int] | None = None
 
     def __init__(
         self,
@@ -216,6 +230,8 @@ class LoRAManager:
         self._lora_modules: dict[str, BaseLayerWithLoRA] = {}
         # Track the maximum LoRA rank we've allocated buffers for.
         self._max_lora_rank: int = 0
+        self._layer_rank_needs = {}
+        self._layer_buffer_ranks = {}
         # Lazily created token-to-slot mapping shared by all MoE wrappers.
         self._moe_punica_wrapper = None
         self._merged_adapters: dict[int, MergedLoRAWeights] = {}
@@ -607,7 +623,7 @@ class LoRAManager:
         self._registered_adapters[composed_id] = composed_model
         self._touch_adapter_info(composed_id)
         try:
-            self._replace_layers_with_lora(peft_helper)
+            self._replace_layers_with_lora(peft_helper, lora_model=composed_model)
         except Exception:
             # As in add_adapter: a stack the layers cannot hold must not stay cached.
             self._registered_adapters.pop(composed_id, None)
@@ -758,7 +774,7 @@ class LoRAManager:
         if not math.isfinite(scale):
             raise ValueError("Merged LoRA scale must be finite")
         model, config = self._load_adapter(request)
-        self._replace_layers_with_lora(config)
+        self._replace_layers_with_lora(config, lora_model=model)
         try:
             self._bind_adapter_weights(model, scale)
             prepared = self._merged_bank.prepare(self._lora_modules)
@@ -929,6 +945,16 @@ class LoRAManager:
 
         return lora_model, peft_helper
 
+    def _select_packed_modules(self, full_module_name: str, module: nn.Module) -> list[str]:
+        """The packed-module list a layer is wrapped with, after the pipeline's override."""
+        packed_modules_list = self._get_packed_modules_list(module)
+        select_packed = getattr(self.pipeline, "_get_diffusion_lora_packed_modules", None)
+        if callable(select_packed):
+            selected = select_packed(full_module_name, module)
+            if selected is not None:
+                packed_modules_list = selected
+        return packed_modules_list
+
     def _get_packed_modules_list(self, module: nn.Module) -> list[str]:
         """Return a packed_modules_list suitable for vLLM LoRA can_replace_layer().
 
@@ -1010,28 +1036,44 @@ class LoRAManager:
                 ):
                     raise RuntimeError(MOE_LORA_UNAVAILABLE_ERROR)
 
-    def _replace_layers_with_lora(self, peft_helper: PEFTHelper) -> None:
+    def _replace_layers_with_lora(self, peft_helper: PEFTHelper, lora_model: LoRAModel | None = None) -> None:
         """Wrap the layers ``peft_helper`` targets, growing the buffers to its rank first.
 
-        All or nothing: when a wrapper cannot be built (its buffers are
-        allocated at the maximum rank, and rank 768 or 1024 can run out of
-        memory partway), the wrappers this call installed are removed and the
-        previous rank is restored. Otherwise the next adapter, whatever its
-        rank, would allocate the remaining layers at the rank that just failed.
+        With ``lora_model``, each dense layer's buffers are sized for the rank
+        this adapter (or an earlier one) binds at that layer rather than for
+        the adapter's largest rank, so one high-rank projection does not raise
+        what every wrapped layer reserves.
+
+        All or nothing: when a wrapper cannot be built (rank 768 or 1024 can
+        run out of memory partway), the wrappers this call installed are
+        removed and the previous ranks are restored. Otherwise the next
+        adapter, whatever its rank, would allocate the remaining layers at the
+        rank that just failed.
         """
         self._validate_adapter_targets(peft_helper)
+        # Reject a rank no buffer can hold before anything is recorded or allocated.
+        self._get_smallest_valid_max_rank(peft_helper.r)
         previous_rank = self._max_lora_rank
+        previous_needs = dict(self._layer_rank_needs or {})
         installed: list[tuple[str, nn.Module, str]] = []
         try:
-            self._ensure_max_lora_rank(peft_helper.r)
+            if isinstance(lora_model, LoRAModel):
+                self._note_layer_ranks(lora_model)
+            self._ensure_max_lora_rank(peft_helper.r, previous_needs=previous_needs)
             self._install_lora_layers(peft_helper, installed)
         except Exception:
             for full_module_name, component, module_name in reversed(installed):
                 lora_layer = self._lora_modules.pop(full_module_name)
+                if self._layer_buffer_ranks is not None:
+                    self._layer_buffer_ranks.pop(full_module_name, None)
                 if self.lora_application == "runtime":
                     replace_submodule(component, module_name, lora_layer.base_layer)
-            if self._max_lora_rank != previous_rank:
-                self._restore_max_lora_rank(previous_rank)
+            self._layer_rank_needs = previous_needs
+            if self._max_lora_rank != previous_rank or any(
+                self._allocated_rank(name, previous_rank) != self._layer_buffer_rank(name)
+                for name in self._lora_modules
+            ):
+                self._restore_max_lora_rank(previous_rank, previous_needs)
             elif installed:
                 invalidate_denoise_graphs("LoRA layer installation failed")
             raise
@@ -1042,9 +1084,6 @@ class LoRAManager:
             getattr(peft_helper, "target_modules", None),
             allow_none=self.lora_application != "merged",
         )
-
-        # dummy lora config
-        lora_config = self._buffer_lora_config()
 
         for component_name, component in self._iter_lora_components():
             # Collect replacements first to avoid mutating the module tree
@@ -1071,12 +1110,7 @@ class LoRAManager:
                     logger.debug("Layer %s already replaced, skipping", full_module_name)
                     continue
 
-                packed_modules_list = self._get_packed_modules_list(module)
-                select_packed = getattr(self.pipeline, "_get_diffusion_lora_packed_modules", None)
-                if callable(select_packed):
-                    selected = select_packed(full_module_name, module)
-                    if selected is not None:
-                        packed_modules_list = selected
+                packed_modules_list = self._select_packed_modules(full_module_name, module)
 
                 # Match MoE targets by logical projection names, not the runner name.
                 is_moe_runner = isinstance(module, MoERunner)
@@ -1119,10 +1153,11 @@ class LoRAManager:
                         getattr(module, "quant_method", None), UnquantizedLinearMethod
                     ):
                         raise ValueError(f"Merged LoRA requires unquantized linear layers: {full_module_name}")
+                buffer_rank = self._layer_buffer_rank(full_module_name)
                 lora_layer = from_layer(
                     layer=module,
                     max_loras=1,
-                    lora_config=lora_config,
+                    lora_config=self._buffer_lora_config(buffer_rank),
                     packed_modules_list=packed_modules_list,
                     model_config=None,
                     max_num_batched_tokens=self._max_num_batched_tokens,
@@ -1137,6 +1172,7 @@ class LoRAManager:
                     if self.lora_application == "runtime":
                         replace_submodule(component, module_name, lora_layer)
                     self._lora_modules[full_module_name] = lora_layer
+                    self._record_buffer_rank(full_module_name, buffer_rank)
                     installed.append((full_module_name, component, module_name))
                     logger.debug("Replaced layer: %s -> %s", full_module_name, type(lora_layer).__name__)
 
@@ -1194,6 +1230,7 @@ class LoRAManager:
                         set_buffer_device(self._resident_lora_device)
                     replace_submodule(component, module_name, lora_layer)
                     self._lora_modules[full_module_name] = lora_layer
+                    self._record_buffer_rank(full_module_name, lora_config.max_lora_rank)
                     logger.debug("Replaced MoE runner: %s -> %s", full_module_name, type(lora_layer).__name__)
 
     @staticmethod
@@ -1210,46 +1247,57 @@ class LoRAManager:
             config.max_lora_rank = max_lora_rank
         return config
 
-    def _buffer_lora_config(self) -> LoRAConfig:
-        """The config per-layer LoRA buffers are allocated from: one slot at the current maximum rank."""
+    def _buffer_lora_config(self, rank: int | None = None) -> LoRAConfig:
+        """The config per-layer LoRA buffers are allocated from: one slot at ``rank``.
+
+        ``rank`` defaults to the current maximum rank.
+        """
         return self._lora_config(
-            self._max_lora_rank,
+            self._max_lora_rank if rank is None else rank,
             max_loras=1,
             max_cpu_loras=self.max_cached_adapters,
             lora_dtype=self.dtype,
             fully_sharded_loras=False,
         )
 
-    def _ensure_max_lora_rank(self, min_rank: int) -> None:
+    def _ensure_max_lora_rank(self, min_rank: int, *, previous_needs: dict[str, int] | None = None) -> None:
         """Ensure LoRA buffers can accommodate adapters up to `min_rank`.
 
         We allocate per-layer LoRA buffers once when we first replace layers.
-        If a later adapter has a larger rank, we need to reinitialize those
-        buffers and re-apply the currently active adapter.
+        If a later adapter has a larger rank, overall or at a layer whose need
+        ``_note_layer_ranks`` raised, we need to reinitialize the buffers that
+        are now too small and re-apply the currently active adapter.
+
+        Args:
+            min_rank: The adapter's rank; raises the maximum rank if larger.
+            previous_needs: Per-layer needs to restore if a reallocation fails.
         """
-        if min_rank <= self._max_lora_rank:
-            return
-
-        valid_max_rank = self._get_smallest_valid_max_rank(min_rank)
-
-        logger.info("Increasing max LoRA rank: %d -> %d", self._max_lora_rank, valid_max_rank)
         previous_rank = self._max_lora_rank
-        self._max_lora_rank = valid_max_rank
-        self._moe_punica_wrapper = None
+        if min_rank > previous_rank:
+            valid_max_rank = self._get_smallest_valid_max_rank(min_rank)
+            logger.info("Increasing max LoRA rank: %d -> %d", previous_rank, valid_max_rank)
+            self._max_lora_rank = valid_max_rank
+            self._moe_punica_wrapper = None
 
-        if not self._lora_modules:
+        # Layers allocated before per-layer records existed are taken to be at
+        # the previous maximum rank.
+        stale = [
+            (name, layer)
+            for name, layer in self._lora_modules.items()
+            if self._allocated_rank(name, previous_rank) < self._layer_buffer_rank(name)
+        ]
+        if not stale:
             return
 
-        # Recreate per-layer buffers with the new maximum rank. The previous
-        # upload is gone, so nothing may be re-armed afterwards.
+        # Recreate the buffers that are too small. Their upload is gone, so
+        # nothing may be re-armed afterwards.
         try:
-            lora_config = self._buffer_lora_config()
-            for lora_layer in self._lora_modules.values():
-                lora_layer.create_lora_weights(max_loras=1, lora_config=lora_config, model_config=None)
+            for name, lora_layer in stale:
+                self._allocate_lora_buffers(name, lora_layer)
         except Exception:
             # A growth that fails partway (an allocation at rank 768 or 1024 can)
             # leaves layers at two ranks.
-            self._restore_max_lora_rank(previous_rank)
+            self._restore_max_lora_rank(previous_rank, previous_needs)
             raise
         self._suspended_adapter_id = None
         invalidate_denoise_graphs("LoRA buffers reallocated")
@@ -1263,21 +1311,100 @@ class LoRAManager:
         else:
             self._publish_moe_lora_context()
 
-    def _restore_max_lora_rank(self, previous_rank: int) -> None:
-        """Put every wrapped layer back at ``previous_rank`` with nothing uploaded.
+    def _restore_max_lora_rank(self, previous_rank: int, previous_needs: dict[str, int] | None = None) -> None:
+        """Put every wrapped layer back at its previous rank with nothing uploaded.
 
         A retry then grows again from a consistent state instead of binding
         into buffers of another rank.
+
+        Args:
+            previous_rank: The maximum rank before the failed growth.
+            previous_needs: The per-layer needs before it, if they changed.
         """
         self._max_lora_rank = previous_rank
+        if previous_needs is not None:
+            self._layer_rank_needs = dict(previous_needs)
         self._moe_punica_wrapper = None
         self._suspended_adapter_id = None
         self._active_adapter_id = None
         if previous_rank > 0:
-            lora_config = self._buffer_lora_config()
-            for lora_layer in self._lora_modules.values():
-                lora_layer.create_lora_weights(max_loras=1, lora_config=lora_config, model_config=None)
+            for name, lora_layer in self._lora_modules.items():
+                self._allocate_lora_buffers(name, lora_layer)
         invalidate_denoise_graphs("LoRA buffer growth failed")
+
+    def _layer_buffer_rank(self, full_module_name: str) -> int:
+        """The rank ``full_module_name``'s buffers should have.
+
+        A layer whose need was recorded gets the smallest valid rank holding
+        it (the smallest valid rank when no adapter targets it); any other
+        layer gets the maximum rank.
+        """
+        need = (self._layer_rank_needs or {}).get(full_module_name)
+        if need is None:
+            return self._max_lora_rank
+        if need <= 0:
+            return min(self._VALID_MAX_RANKS)
+        return self._get_smallest_valid_max_rank(need)
+
+    def _allocated_rank(self, full_module_name: str, default: int) -> int:
+        """The rank ``full_module_name``'s buffers were allocated at, or ``default`` if unrecorded."""
+        return (self._layer_buffer_ranks or {}).get(full_module_name, default)
+
+    def _record_buffer_rank(self, full_module_name: str, rank: int) -> None:
+        if self._layer_buffer_ranks is None:
+            self._layer_buffer_ranks = {}
+        self._layer_buffer_ranks[full_module_name] = rank
+
+    def _allocate_lora_buffers(self, full_module_name: str, lora_layer: BaseLayerWithLoRA) -> None:
+        """(Re)create ``lora_layer``'s buffers at its target rank; this drops any upload."""
+        rank = self._layer_buffer_rank(full_module_name)
+        lora_layer.create_lora_weights(max_loras=1, lora_config=self._buffer_lora_config(rank), model_config=None)
+        self._record_buffer_rank(full_module_name, rank)
+
+    def _note_layer_ranks(self, lora_model: LoRAModel) -> None:
+        """Raise each dense layer's recorded need to the rank ``lora_model`` binds there.
+
+        Layers are found as binding finds them, before or after wrapping. MoE
+        runners keep the maximum rank: their wrappers share one token mapping.
+        """
+        from vllm.model_executor.layers.fused_moe import MoERunner
+
+        needs = dict(self._layer_rank_needs or {})
+        for component_name, component in self._iter_lora_components():
+            for module_name, module in component.named_modules(remove_duplicate=False):
+                if "base_layer" in module_name.split("."):
+                    continue
+                full_module_name = f"{component_name}.{module_name}" if component_name else module_name
+                if isinstance(module, BaseLayerWithLoRA):
+                    if isinstance(getattr(module, "base_layer", None), MoERunner):
+                        continue
+                    n_slices = int(getattr(module, "n_slices", 1))
+                elif isinstance(module, LinearBase):
+                    n_slices = max(1, len(self._select_packed_modules(full_module_name, module)))
+                else:
+                    continue
+                rank = self._adapter_rank_at(lora_model, full_module_name, n_slices)
+                needs[full_module_name] = max(needs.get(full_module_name, 0), rank)
+        self._layer_rank_needs = needs
+
+    def _adapter_rank_at(self, lora_model: LoRAModel, full_module_name: str, n_slices: int) -> int:
+        """The rank ``lora_model`` binds at one layer, resolved as ``_bind_adapter_weights`` resolves it; 0 if none."""
+        lora_weights = self._get_lora_weights(lora_model, full_module_name)
+        if lora_weights is not None:
+            return _lora_weights_rank(lora_weights)
+        if n_slices <= 1:
+            return 0
+        prefix, _, packed_suffix = full_module_name.rpartition(".")
+        sub_suffixes = self._get_packed_sublayer_suffixes(packed_suffix, n_slices)
+        if sub_suffixes is None:
+            return 0
+        rank = 0
+        for sub_suffix in sub_suffixes:
+            sub_lora = self._get_lora_weights(lora_model, f"{prefix}.{sub_suffix}" if prefix else sub_suffix)
+            # Binding ignores packed weights found under a sub-layer name.
+            if sub_lora is not None and not isinstance(sub_lora, PackedLoRALayerWeights):
+                rank = max(rank, _lora_weights_rank(sub_lora))
+        return rank
 
     @classmethod
     def _get_smallest_valid_max_rank(cls, min_rank: int) -> int:
@@ -1911,7 +2038,7 @@ class LoRAManager:
         self._registered_adapters[adapter_id] = lora_model
 
         try:
-            self._replace_layers_with_lora(peft_helper)
+            self._replace_layers_with_lora(peft_helper, lora_model=lora_model)
         except Exception:
             # An adapter the buffers cannot hold must not stay cached: a retry
             # would skip loading and fail while binding instead.

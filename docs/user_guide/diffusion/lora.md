@@ -132,9 +132,13 @@ Constraints:
 
 - The rank of one adapter, and the summed rank of stacked adapters, must not
   exceed **1024** per layer. Two or three typical LoRAs (rank 4-64) fit
-  comfortably. Per-layer LoRA buffers are allocated at the largest rank seen so
-  far, rounded up to 1, 8, 16, 32, 64, 128, 256, 320, 512, 768 or 1024, so one
-  high-rank adapter raises the memory every wrapped layer reserves.
+  comfortably. Each wrapped layer's LoRA buffers are allocated at the largest
+  rank any loaded adapter has bound to that layer, rounded up to 1, 8, 16, 32,
+  64, 128, 256, 320, 512, 768 or 1024; buffers grow but do not shrink when an
+  adapter is removed. A high-rank projection therefore raises only that
+  layer's reservation: Pika HD (rank 768 on MiniMax-H3's fused QKV, 256
+  elsewhere) reserves about 4.6 GiB of bf16 buffers instead of 8.1 GiB. MoE
+  runners keep one shared rank, the largest seen.
 - Adapters with a scale of approximately 0 are skipped.
 - Packed-projection stacking requires a compatible loader and packed-module mapping; MiniMax-H3 supports its fused QKV and MLP projections.
 - MiniMax-H3 accepts ordinary adapter stacks and at most one compatible Turbo adapter. Native distilled adapters such as FlashGen and PDD acceleration adapters cannot be composed with other adapters.

@@ -1394,7 +1394,7 @@ def test_lora_manager_evicts_lru_adapter_when_cache_full(monkeypatch):
         return lora_model, peft_helper
 
     monkeypatch.setattr(manager, "_load_adapter", _fake_load)
-    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft: None)
+    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft, **_kwargs: None)
     monkeypatch.setattr(manager, "_activate_adapter", lambda _adapter_id, scale: None)
 
     req1 = _dummy_lora_request(1)
@@ -1426,7 +1426,7 @@ def test_lora_manager_does_not_evict_pinned_adapter(monkeypatch):
         return lora_model, peft_helper
 
     monkeypatch.setattr(manager, "_load_adapter", _fake_load)
-    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft: None)
+    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft, **_kwargs: None)
     monkeypatch.setattr(manager, "_activate_adapter", lambda _adapter_id, scale: None)
 
     manager.set_active_adapter(_dummy_lora_request(1), lora_scale=1.0)
@@ -1452,7 +1452,7 @@ def test_lora_manager_warns_when_all_adapters_pinned(monkeypatch):
         return lora_model, peft_helper
 
     monkeypatch.setattr(manager, "_load_adapter", _fake_load)
-    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft: None)
+    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft, **_kwargs: None)
     monkeypatch.setattr(manager, "_activate_adapter", lambda _adapter_id, scale: None)
 
     manager.set_active_adapter(_dummy_lora_request(1), lora_scale=1.0)
@@ -2338,7 +2338,7 @@ def _composed_harness(monkeypatch, max_cached_adapters: int = 4):
 
     activations: list[tuple[int, float]] = []
     monkeypatch.setattr(manager, "_load_adapter", _fake_load)
-    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft: None)
+    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft, **_kwargs: None)
     monkeypatch.setattr(manager, "_activate_adapter", lambda aid, scale: activations.append((aid, scale)))
     return manager, models, load_calls, activations
 
@@ -2720,3 +2720,126 @@ def test_failed_installation_keeps_earlier_wrappers_at_their_rank(monkeypatch):
     assert pipeline.transformer.b is layers["b"]
     # The buffers were rebuilt at the previous rank, so nothing is uploaded any more.
     assert manager._active_adapter_id is None
+
+
+def _rank_lora_model(adapter_id: int, ranks: dict[str, int]) -> LoRAModel:
+    """An adapter of ``ranks[name]`` at each fake layer ``name``; contents are irrelevant to sizing."""
+    return LoRAModel(
+        adapter_id,
+        max(ranks.values()),
+        {
+            name: LoRALayerWeights(name, rank, rank, torch.zeros(rank, 4), torch.zeros(4, rank))
+            for name, rank in ranks.items()
+        },
+    )
+
+
+def test_buffers_are_sized_per_layer_and_restored_with_their_needs(monkeypatch):
+    """A layer's buffers hold the largest rank bound there; a failed growth restores every layer's own rank."""
+    manager, pipeline, layers, state = _install_harness(monkeypatch, ("a", "b", "c"), fail_layer=None)
+    manager._replace_layers_with_lora(
+        type("PH", (), {"r": 64, "target_modules": ["a", "b"]})(),
+        lora_model=_rank_lora_model(1, {"a": 3, "b": 64}),
+    )
+    wrapped = manager._lora_modules
+    assert manager._max_lora_rank == 64
+    assert {name: layer.rank for name, layer in wrapped.items()} == {"transformer.a": 8, "transformer.b": 64}
+
+    # A second adapter only regrows the layer whose need rose; the maximum rank is unchanged.
+    manager._replace_layers_with_lora(
+        type("PH", (), {"r": 16, "target_modules": ["a"]})(),
+        lora_model=_rank_lora_model(2, {"a": 16}),
+    )
+    assert manager._max_lora_rank == 64
+    assert {name: layer.rank for name, layer in wrapped.items()} == {"transformer.a": 16, "transformer.b": 64}
+
+    # Growing "a" to 768 succeeds, then wrapping "c" runs out of memory: "a" returns to its previous need.
+    state["fail_layer"] = "c"
+    with pytest.raises(torch.OutOfMemoryError):
+        manager._replace_layers_with_lora(
+            type("PH", (), {"r": 768, "target_modules": ["a", "c"]})(),
+            lora_model=_rank_lora_model(3, {"a": 768, "c": 128}),
+        )
+    assert manager._max_lora_rank == 64
+    assert {name: layer.rank for name, layer in wrapped.items()} == {"transformer.a": 16, "transformer.b": 64}
+    assert pipeline.transformer.c is layers["c"]
+    assert manager._layer_rank_needs == {"transformer.a": 16, "transformer.b": 64, "transformer.c": 0}
+
+
+def test_real_layers_bind_adapters_into_buffers_of_their_own_rank(monkeypatch):
+    """Real QKV, merged-column and row-parallel wrappers: buffers follow each layer's rank and deltas stay exact."""
+    from vllm.config import VllmConfig, set_current_vllm_config
+    from vllm.lora.peft_helper import PEFTHelper
+    from vllm.model_executor import parameter
+    from vllm.model_executor.layers import linear
+
+    def cpu_unquantized_gemm(_layer, inputs, weight, bias=None):
+        return torch.nn.functional.linear(inputs, weight, bias)
+
+    monkeypatch.setattr(linear, "dispatch_unquantized_gemm", lambda *_args, **_kwargs: cpu_unquantized_gemm)
+    for module in (linear, parameter):
+        monkeypatch.setattr(module, "get_tensor_model_parallel_world_size", lambda: 1)
+        monkeypatch.setattr(module, "get_tensor_model_parallel_rank", lambda: 0)
+
+    out_rows = {"qkv": 16, "fc1": 12, "out": 8}
+    adapters = {1: {"qkv": 20, "fc1": 3, "out": 5}, 2: {"qkv": 4, "out": 40}}
+    generator = torch.Generator().manual_seed(0)
+    factors = {
+        adapter_id: {
+            name: (torch.randn(rank, 8, generator=generator), torch.randn(out_rows[name], rank, generator=generator))
+            for name, rank in ranks.items()
+        }
+        for adapter_id, ranks in adapters.items()
+    }
+
+    class _Pipeline(torch.nn.Module):
+        def _load_diffusion_lora_adapter(self, *, lora_request, lora_path, dtype):
+            loras = {
+                f"transformer.{name}": LoRALayerWeights(f"transformer.{name}", a.shape[0], a.shape[0], a, b)
+                for name, (a, b) in factors[lora_request.lora_int_id].items()
+            }
+            rank = max(lora.rank for lora in loras.values())
+            helper = PEFTHelper.from_dict({"r": rank, "lora_alpha": rank, "target_modules": sorted(loras)})
+            return LoRAModel(lora_request.lora_int_id, rank, loras), helper
+
+    with set_current_vllm_config(VllmConfig()):
+        pipeline = _Pipeline()
+        pipeline.transformer = torch.nn.Module()
+        pipeline.transformer.qkv = linear.QKVParallelLinear(8, 2, 4, 2, bias=False, params_dtype=torch.float32)
+        pipeline.transformer.fc1 = linear.MergedColumnParallelLinear(8, [6, 6], bias=False, params_dtype=torch.float32)
+        pipeline.transformer.out = linear.RowParallelLinear(8, 8, bias=False, params_dtype=torch.float32)
+        for name in out_rows:
+            getattr(pipeline.transformer, name).weight.data.zero_()
+        manager = DiffusionLoRAManager(pipeline, torch.device("cpu"), torch.float32, max_cached_adapters=2)
+        x = torch.randn(3, 8, generator=generator)
+
+        def buffer_ranks() -> dict[str, int]:
+            return {
+                name: {stacked.shape[2] for stacked in getattr(pipeline.transformer, name).lora_a_stacked}.pop()
+                for name in out_rows
+            }
+
+        def check(adapter_id: int) -> None:
+            with torch.inference_mode():
+                for name in out_rows:
+                    a, b = factors[adapter_id].get(name, (torch.zeros(1, 8), torch.zeros(out_rows[name], 1)))
+                    torch.testing.assert_close(getattr(pipeline.transformer, name).apply(x), (x @ a.T) @ b.T)
+
+        request = {i: LoRARequest(lora_name=f"r{i}", lora_int_id=i, lora_path="/unused") for i in adapters}
+        monkeypatch.setattr("vllm_omni.lora.manager.get_adapter_absolute_path", lambda path: path)
+
+        manager.set_active_adapter(request[1])
+        assert manager._max_lora_rank == 32
+        assert buffer_ranks() == {"qkv": 32, "fc1": 8, "out": 8}
+        check(1)
+
+        # Loading adapter 2 while 1 is active regrows "out" alone and re-applies adapter 1.
+        manager.add_adapter(request[2])
+        assert manager._max_lora_rank == 64
+        assert buffer_ranks() == {"qkv": 32, "fc1": 8, "out": 64}
+        check(1)
+
+        manager.set_active_adapter(request[2])
+        check(2)
+        manager.set_active_adapter(request[1])
+        check(1)

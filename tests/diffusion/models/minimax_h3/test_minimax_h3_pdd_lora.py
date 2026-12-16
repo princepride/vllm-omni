@@ -416,7 +416,7 @@ def _managed_pipeline(monkeypatch, adapter_path, max_cached_adapters=1):
 
     monkeypatch.setattr(manager, "_load_adapter", load)
     monkeypatch.setattr(manager, "_validate_adapter_targets", lambda _peft: None)
-    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft: None)
+    monkeypatch.setattr(manager, "_replace_layers_with_lora", lambda _peft, **_kwargs: None)
     monkeypatch.setattr(manager, "_activate_adapter", lambda _adapter_id, _scale: None)
     monkeypatch.setattr(
         manager,
@@ -484,7 +484,7 @@ def test_pdd_heads_leave_with_the_adapter_entry(monkeypatch, adapter):
     pipeline._active_turbo_spec(idle)
     assert pipeline._turbo_lora_specs == {}
 
-    def fail(_peft):
+    def fail(_peft, **_kwargs):
         raise torch.OutOfMemoryError("buffer allocation failed")
 
     monkeypatch.setattr(manager, "_replace_layers_with_lora", fail)
