@@ -43,6 +43,7 @@ import torch.nn.functional as F
 from vllm.logger import init_logger
 from vllm.model_executor.layers.linear import LinearBase, UnquantizedLinearMethod
 from vllm.model_executor.layers.quantization.base_config import QuantizationConfig
+from vllm.model_executor.parameter import BasevLLMParameter
 
 from vllm_omni.diffusion.layers.norm import RMSNorm as DiffusionRMSNorm
 from vllm_omni.diffusion.models.minimax_h3.qwen3vl_offload import Qwen3VLBlockOffloader
@@ -84,10 +85,10 @@ def _tp_range(group: Any) -> tuple[int, int]:
 
 
 _QKV_PROJECTION_RE = re.compile(
-    r"^(layers\.\d+\.self_attn\.)(?P<part>[qkv])_proj\.(?P<kind>weight(?:_packed|_scale)?)$"
+    r"^(layers\.\d+\.self_attn\.)(?P<part>[qkv])_proj\.(?P<kind>weight(?:_packed|_scale|_type)?)$"
 )
 _GATE_UP_PROJECTION_RE = re.compile(
-    r"^(layers\.\d+\.mlp\.)(?P<part>gate|up)_proj\.(?P<kind>weight(?:_packed|_scale)?)$"
+    r"^(layers\.\d+\.mlp\.)(?P<part>gate|up)_proj\.(?P<kind>weight(?:_packed|_scale|_type)?)$"
 )
 _MINIMAX_H3_TEXT_LAYER_PREFIX = "text_encoder.text_model.layers"
 
@@ -152,6 +153,11 @@ class MiniMaxH3Qwen3VLVocabParallelEmbedding(nn.Module):
         param.data.copy_(loaded_weight.narrow(0, start_idx, shard_size))
 
 
+def _column_shard(loaded_weight: torch.Tensor, tp_rank: int, shard_size: int) -> torch.Tensor:
+    """Take this encoder rank's output rows; scalar metadata applies to every rank."""
+    return loaded_weight if loaded_weight.ndim == 0 else loaded_weight.narrow(0, tp_rank * shard_size, shard_size)
+
+
 class MiniMaxH3Qwen3VLMergedColumnParallelLinear(LinearBase):
     """Packed gate/up projection sharded along the output dimension."""
 
@@ -208,6 +214,25 @@ class MiniMaxH3Qwen3VLMergedColumnParallelLinear(LinearBase):
             param.data[shard_size : 2 * shard_size].copy_(loaded_weight.narrow(0, start_idx, shard_size))
         else:  # gate_proj
             param.data[0:shard_size].copy_(loaded_weight.narrow(0, start_idx, shard_size))
+
+    def weight_loader_v2(
+        self, param: BasevLLMParameter, loaded_weight: torch.Tensor, loaded_shard_id: int | None = None
+    ) -> None:
+        """Load through the vLLM parameter API for methods with their own parameter classes (GGUF).
+
+        The rows are already this encoder rank's shard, so the parameter is told
+        rank 0 and must not shard them again with the DiT TP group.
+        """
+        if loaded_shard_id not in (0, 1):
+            raise ValueError(f"unexpected gate/up shard id {loaded_shard_id!r}")
+        shard_size = self.intermediate_size_per_partition
+        param.load_merged_column_weight(
+            loaded_weight=_column_shard(loaded_weight, self._tp_rank, shard_size),
+            shard_id=loaded_shard_id,
+            shard_offset=loaded_shard_id * shard_size,
+            shard_size=shard_size,
+            tp_rank=0,
+        )
 
 
 class MiniMaxH3Qwen3VLQKVParallelLinear(LinearBase):
@@ -283,6 +308,25 @@ class MiniMaxH3Qwen3VLQKVParallelLinear(LinearBase):
             param.data[q_local + kv_local : q_local + 2 * kv_local].copy_(loaded_weight.narrow(0, start_idx, kv_local))
         else:
             raise ValueError(f"unexpected QKV shard id {loaded_shard_id!r}")
+
+    def weight_loader_v2(
+        self, param: BasevLLMParameter, loaded_weight: torch.Tensor, loaded_shard_id: str | None = None
+    ) -> None:
+        """Load through the vLLM parameter API; see the gate/up projection."""
+        q_local = self.local_num_heads * self.head_dim
+        kv_local = self.local_num_kv_heads * self.head_dim
+        offsets = {"q": (0, q_local), "k": (q_local, kv_local), "v": (q_local + kv_local, kv_local)}
+        if loaded_shard_id not in offsets:
+            raise ValueError(f"unexpected QKV shard id {loaded_shard_id!r}")
+        shard_offset, shard_size = offsets[loaded_shard_id]
+        param.load_qkv_weight(
+            loaded_weight=_column_shard(loaded_weight, self._tp_rank, shard_size),
+            shard_id=loaded_shard_id,
+            shard_offset=shard_offset,
+            shard_size=shard_size,
+            num_heads=1,
+            tp_rank=0,
+        )
 
 
 # A fused weight is filled from several checkpoint tensors, so a partial load leaves
@@ -387,6 +431,19 @@ class MiniMaxH3Qwen3VLRowParallelLinear(LinearBase):
             )
         start_idx = self._tp_rank * shard_size
         param.data.copy_(loaded_weight.narrow(1, start_idx, shard_size))
+
+    def weight_loader_v2(
+        self, param: BasevLLMParameter, loaded_weight: torch.Tensor, loaded_shard_id: str | None = None
+    ) -> None:
+        """Load through the vLLM parameter API; see the gate/up projection."""
+        del loaded_shard_id
+        if self._tp_size > 1:
+            # vLLM parameter classes shard input columns with the DiT TP group,
+            # which is not the encoder group.
+            raise NotImplementedError(
+                f"{type(self.quant_method).__name__} text encoder weights require text_encoder_tp_size=1"
+            )
+        param.load_row_parallel_weight(loaded_weight=loaded_weight)
 
 
 # ---------------------------------------------------------------------------
