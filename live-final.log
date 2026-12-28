@@ -1,0 +1,31 @@
+{"manifest": "sha256:c4cfb1efda2cc8b965c99fa739db5320e80dc01792701e853e2e2017afb6cb5d", "reference": "dm1-flash", "layers": 54, "source_files": 3144, "full_sha256_recheck": false, "status": "verified"}
+/opt/dm1-flash/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0] 0.36.0 2.14.0+cu132 NVIDIA H200 /opt/dm1-flash/vllm_omni/__init__.py
+DM1FlashPipeline
+....                                                                     [100%]
+4 passed, 55 deselected, 20 warnings in 11.38s
+      "median_ms": 37.27159206755459,
+      "p95_ms": 38.124422170221806,
+      "median_ms": 31.026988057419658,
+      "p95_ms": 31.17678384296596,
+    "normalized_max_abs": 0.0,
+  "dexinf_checked": false,
+  "passed": true
+      "median_ms": 2369.121836964041,
+      "p95_ms": 2387.3728591483086,
+      "median_ms": 878.9803823456168,
+      "p95_ms": 880.4395309649408,
+    "normalized_max_abs": 0.0,
+  "dexinf_checked": false,
+  "passed": true
+Starting ['vllm', 'serve', '/models/dm1-flash', '--omni', '--deploy-config', '/opt/dm1-flash/vllm_omni/deploy/dm1_flash.yaml', '--host', '127.0.0.1', '--port', '48885']
+Health 200
+Seed 42, two matching observations, actions (50, 14), float32
+.
+1 passed, 2 warnings in 1.90s
+Seed 42, two matching observations, actions (50, 14), float32
+Max TCP difference against offline policy 0.0
+Max TCP difference against offline policy 0.0
